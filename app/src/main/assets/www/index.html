@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13203b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="인증관리">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>제품 인증 관리 프로그램 (CE·KC·FCC·CCC·UL)</title>
+<style>
+:root{--bg:#f2f4f8;--panel:#fff;--line:#e2e6ee;--text:#1c2333;--muted:#6b7385;--side:#13203b;--side2:#1e2e52;--accent:#2f6fed;--accentb:#e8f0ff;
+--ok:#1f9d55;--okb:#e2f6e9;--warn:#d98200;--warnb:#fff3da;--bad:#d64545;--badb:#fde7e7;--hold:#7a7f8c;--holdb:#eef0f3;--wait:#8a93a6;--waitb:#f0f2f6}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+button,input,select,textarea{font-family:inherit;font-size:13px}
+input,select,textarea{border:1px solid #cfd5e1;border-radius:6px;padding:7px 9px;background:#fff;color:var(--text);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #bcd0ff;border-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto}
+input[type=range]{padding:0;border:0}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:10px}
+label>input,label>select,label>textarea{margin-top:4px}
+.btn{border:1px solid #cfd5e1;background:#fff;color:var(--text);padding:7px 13px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f5f7fb}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#2560d6}
+.btn.red{color:var(--bad);border-color:#f0c4c4}
+.btn.sm{padding:4px 8px;font-size:12px}
+.lnk{border:0;background:none;color:var(--accent);cursor:pointer;padding:0 4px;font-size:12px}
+.ib{border:0;background:none;cursor:pointer;padding:3px 5px;border-radius:4px;font-size:13px}
+.ib:hover{background:#eef1f6}
+.login{min-height:100vh;min-height:100dvh;padding:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#13203b,#2a4a8a)}
+.lbox{background:#fff;width:380px;max-width:92vw;border-radius:14px;padding:34px 30px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.lbox h1{margin:0 0 4px;font-size:22px}.lbox p{margin:0 0 22px;color:var(--muted);font-size:13px}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:10px;background:var(--side);color:#fff;font-weight:800;font-size:15px;margin-bottom:14px;letter-spacing:-1px}
+.lerr{color:var(--bad);font-size:12px;min-height:18px;margin-bottom:6px}
+.app{display:flex;height:100vh}
+.side{width:220px;flex-shrink:0;background:var(--side);color:#c9d3ea;display:flex;flex-direction:column}
+.brand{padding:18px 18px 16px;display:flex;gap:10px;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand .logo{width:34px;height:34px;font-size:12px;margin:0;background:var(--accent)}
+.brand b{color:#fff;font-size:15px;display:block}.brand small{font-size:10.5px;opacity:.7}
+.menu{padding:10px 8px;flex:1;overflow:auto}
+.mi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:2px;font-size:14px}
+.mi:hover{background:var(--side2)}
+.mi.on{background:var(--accent);color:#fff}
+.mi .bdg{margin-left:auto;background:var(--bad);color:#fff;border-radius:10px;font-size:11px;padding:1px 7px}
+.sfoot{padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.sfoot button{background:none;border:1px solid rgba(255,255,255,.25);color:#c9d3ea;border-radius:6px;padding:4px 10px;cursor:pointer}
+.mainwrap{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{display:flex;align-items:flex-end;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px 0;overflow-x:auto;flex-shrink:0}
+.tab{padding:9px 16px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;color:var(--muted);font-size:13px;display:flex;gap:7px;align-items:center}
+.tab:hover{background:#f5f7fb}
+.tab.on{background:var(--bg);border-color:var(--line);color:var(--text);font-weight:700;margin-bottom:-1px}
+.tab .tp{font-size:11px;background:var(--accentb);color:var(--accent);border-radius:9px;padding:0 6px;font-weight:600}
+.tab.add{color:var(--accent)}
+main{flex:1;overflow:auto;padding:20px 24px 40px}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.ph h2{margin:0;font-size:19px}.ph .sub{color:var(--muted);font-size:13px}
+.ph .sp{flex:1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.panel h3{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:8px}
+.panel h3 .sp{flex:1}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.grid2 .panel{margin-bottom:0}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;border-left:4px solid var(--wait)}
+.card .k{font-size:12px;color:var(--muted)}.card .v{font-size:26px;font-weight:800;margin-top:4px}.card .v small{font-size:13px;font-weight:400;color:var(--muted);margin-left:3px}
+.card.prog{border-left-color:var(--accent)}.card.ok{border-left-color:var(--ok)}.card.bad{border-left-color:var(--bad)}.card.warn{border-left-color:var(--warn)}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--muted);font-weight:600;text-align:left;padding:8px;border-bottom:1px solid var(--line);background:#fafbfd;white-space:nowrap}
+td{padding:8px;border-bottom:1px solid #eef1f5;vertical-align:middle;font-size:13px}
+tr.click{cursor:pointer}tr.click:hover td{background:#f7f9fd}
+tr.grp td{background:#f7f9fc;font-weight:700;font-size:12px}
+.chip{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.c-prog{background:var(--accentb);color:var(--accent)}.c-ok{background:var(--okb);color:var(--ok)}.c-bad{background:var(--badb);color:var(--bad)}
+.c-hold{background:var(--holdb);color:var(--hold)}.c-wait{background:var(--waitb);color:var(--wait)}.c-warn{background:var(--warnb);color:var(--warn)}
+.ct{display:inline-block;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700;margin-right:3px;vertical-align:1px;white-space:nowrap}
+.bar{height:9px;background:#e8ecf3;border-radius:5px;overflow:hidden;position:relative;min-width:80px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.bar.ok>i{background:var(--ok)}
+.pct{font-size:12px;font-weight:700;min-width:36px;text-align:right}
+.flexc{display:flex;align-items:center;gap:8px}
+.sqs{display:flex;gap:3px;flex-wrap:wrap;max-width:260px}
+.sq{width:14px;height:14px;border-radius:3px;display:inline-block}
+.sq.prog{background:var(--accent)}.sq.ok{background:var(--ok)}.sq.bad{background:var(--bad)}.sq.hold{background:#b5bac4}.sq.wait{background:#dde2ea}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:5px}
+.empty{color:var(--muted);text-align:center;padding:26px 10px;font-size:13px}
+.muted{color:var(--muted)}.small{font-size:12px}
+.dd{font-weight:700;font-size:12px}.dd.bad{color:var(--bad)}.dd.warn{color:var(--warn)}
+.cchart{position:relative;height:250px;margin:6px 0 0 34px;border-left:1px solid #cfd5e1;border-bottom:1px solid #cfd5e1}
+.cchart .gl{position:absolute;left:0;right:0;border-top:1px dashed #e3e7ee}
+.cchart .gl span{position:absolute;left:-34px;top:-8px;font-size:11px;color:var(--muted);width:28px;text-align:right}
+.cbars{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-around;padding:0 6px;overflow-x:auto}
+.cgrp{display:flex;align-items:flex-end;gap:4px;height:100%;min-width:56px;justify-content:center;position:relative;cursor:pointer}
+.cb{width:20px;border-radius:4px 4px 0 0;position:relative;transition:height .4s}
+.cb.plan{background:repeating-linear-gradient(45deg,#c9cfdb,#c9cfdb 3px,#dfe3ea 3px,#dfe3ea 6px)}
+.cb.act{background:var(--accent)}.cb.act.late{background:var(--bad)}.cb.act.done{background:var(--ok)}
+.cb em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;white-space:nowrap}
+.cx{display:flex;justify-content:space-around;margin-left:34px;padding:6px 6px 0}
+.cx div{min-width:56px;text-align:center;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px}
+.donut{width:150px;height:150px;border-radius:50%;position:relative;margin:4px auto 14px}
+.donut::after{content:"";position:absolute;inset:28px;background:#fff;border-radius:50%}
+.donut b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;font-size:22px}
+.donut b small{font-size:11px;color:var(--muted);font-weight:400}
+.ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),#e6ebf3 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ring span{width:92px;height:92px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.ring span small{font-size:11px;font-weight:400;color:var(--muted)}
+.mhead{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.minfo{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:8px 24px;flex:1}
+.minfo div{font-size:13px}.minfo div span{display:block;font-size:11px;color:var(--muted)}
+.hbar-row{display:grid;grid-template-columns:220px 1fr 44px 70px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.hbar-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-top:4px}
+.track .dot{width:24px;height:24px;border-radius:50%;border:2px solid #cfd5e1;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted);background:#fff;cursor:pointer}
+.track .dot.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.track .dot.cur{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px #cfe0ff}
+.track .dot.na{border-style:dashed;opacity:.5}
+.track .ln{width:12px;height:2px;background:#cfd5e1}
+.track .ln.done{background:var(--ok)}
+.ctrack{padding:10px 0;border-bottom:1px solid #eef1f5}.ctrack:last-child{border-bottom:0}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.ctab{padding:8px 14px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;font-size:13px;display:flex;gap:6px;align-items:center}
+.ctab small{font-weight:400;color:var(--muted);font-size:11px}
+.ctab.on{border-color:var(--cc);background:var(--cc);color:#fff}.ctab.on small{color:#e8eefc}
+.flow{display:flex;gap:6px;align-items:stretch;overflow-x:auto;padding-bottom:6px}
+.phase{flex:1;min-width:170px;background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px}
+.phase .phh{font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:4px 8px;margin-bottom:10px;text-align:center}
+.parrow{display:flex;align-items:center;color:#a2abbd;font-size:20px}
+.pnode{background:#fff;border:2px solid #d8dee9;border-radius:9px;padding:9px 10px 9px 38px;position:relative;cursor:pointer;min-height:66px}
+.pnode:hover{border-color:#9fb8ef}
+.pnode.sel{box-shadow:0 0 0 3px #cfe0ff}
+.pnode.done{border-color:var(--ok);background:#f4fbf6}
+.pnode.cur{border-color:var(--accent);background:#f3f7ff}
+.pnode.na{border-style:dashed;opacity:.55}
+.pnode .pchk{position:absolute;left:9px;top:10px;width:21px;height:21px;border-radius:5px;border:2px solid #b9c2d3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800;background:#fff}
+.pnode.done .pchk{background:var(--ok);border-color:var(--ok)}
+.pnode .pno{font-size:10px;color:var(--muted);font-weight:700}
+.pnode .pname{font-size:13px;font-weight:700;line-height:1.3;margin:2px 0}
+.pnode .psub{font-size:11px;color:var(--muted)}
+.pnode .pcur{position:absolute;right:6px;top:6px;background:var(--accent);color:#fff;font-size:10px;border-radius:8px;padding:1px 6px}
+.pnode .popt{font-size:10px;color:var(--warn)}
+.down{text-align:center;color:#a2abbd;font-size:14px;line-height:16px}
+.pdetail{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--text);margin:0}
+.chk:hover{background:#f5f7fb}.chk input{margin-top:2px}
+.chk.on span{text-decoration:line-through;color:var(--muted)}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.mx .y{color:var(--ok);font-weight:800}.mx .p{color:var(--warn);font-weight:700}.mx .n{color:#c3c9d4}.mx .cur{background:#e8f0ff;border-radius:5px;padding:2px 5px;color:var(--accent);font-weight:800}
+.gantt{position:relative;min-width:760px}
+.ghead,.grow{display:grid;grid-template-columns:270px 1fr}
+.ghead{position:sticky;top:-20px;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
+.gmonths{position:relative;height:30px}
+.gmonths div{position:absolute;top:0;height:100%;border-left:1px solid var(--line);font-size:11px;color:var(--muted);padding:8px 5px 0;white-space:nowrap;overflow:hidden}
+.grow{border-bottom:1px solid #f0f2f6;min-height:32px}
+.grow .gl{padding:7px 8px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grow.mrow{background:#f7f9fc}.grow.mrow .gl{font-weight:700;font-size:13px}
+.garea{position:relative}
+.gbar{position:absolute;top:8px;height:16px;border-radius:4px;background:#dde3ee;overflow:hidden;cursor:pointer;min-width:4px}
+.gbar i{display:block;height:100%}
+.gbar.prog i{background:var(--accent)}.gbar.ok i{background:var(--ok)}.gbar.bad{background:#f6cdcd}.gbar.bad i{background:var(--bad)}.gbar.hold i{background:#b5bac4}.gbar.wait i{background:#a9b3c6}
+.gbar.mb{height:10px;top:11px;background:#b9c7e6}.gbar.mb i{background:var(--side)}
+.gtoday{position:absolute;top:0;bottom:0;width:2px;background:var(--bad);z-index:1;pointer-events:none}
+.gtoday span{position:absolute;top:-1px;left:3px;font-size:10px;color:var(--bad);font-weight:700;white-space:nowrap}
+.gvl{position:absolute;top:0;bottom:0;border-left:1px solid #f0f2f6}
+.mbg{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.mbox{background:#fff;border-radius:12px;width:640px;max-width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mbox.wide{width:860px}
+.mh{padding:15px 20px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;display:flex;align-items:center}
+.mh .x{margin-left:auto;border:0;background:none;font-size:17px;cursor:pointer;color:var(--muted)}
+.mb{padding:16px 20px;overflow:auto}
+.mf{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.memo{border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:13px;line-height:1.5}
+.memo .mmh{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:3px}
+.memo .mmh b{color:var(--text)}
+.memolist{margin-top:6px;max-height:340px;overflow:auto}
+.lastmemo{font-size:11px;color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1c2333;color:#fff;padding:10px 18px;border-radius:8px;z-index:99;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dirs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.dirs label{display:flex;gap:5px;align-items:center;color:var(--text);font-size:13px;margin:0}
+.tag{display:inline-block;background:#eef1f6;border-radius:4px;padding:1px 6px;font-size:11px;margin:1px 2px 1px 0;color:#4a5263}
+.note{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;color:#4a5263;line-height:1.6}
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}
+.mcard:hover{border-color:#9fb8ef}
+.certpick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 4px}
+.cp{border:2px solid var(--line);border-radius:8px;padding:9px 10px;cursor:pointer;color:var(--text);margin:0;display:block;font-size:12px}
+.cp b{font-size:15px}.cp small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.cp.on{border-color:var(--cc);background:#f6f8fd}
+.cprev{margin-top:8px;display:grid;gap:8px}
+.cprev div{border-left:4px solid var(--cc);background:#f7f9fc;border-radius:4px;padding:7px 10px;font-size:12px;color:#4a5263;line-height:1.55}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fchip{border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 12px;font-size:12px;cursor:pointer}
+.fchip.on{background:var(--side);color:#fff;border-color:var(--side)}
+.certrow{display:grid;grid-template-columns:70px 1fr 44px 90px;gap:10px;align-items:center;padding:7px 0;font-size:13px}
+@media (max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.grid2,.pdetail{grid-template-columns:1fr}.minfo{grid-template-columns:repeat(2,1fr)}.certpick{grid-template-columns:repeat(3,1fr)}}
+.bnav,.mtop{display:none}
+.lopt{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:-2px 0 12px}
+.lopt label{display:flex;gap:6px;align-items:center;margin:0;color:var(--text);font-size:12px}
+.sheet-item{display:flex;align-items:center;gap:12px;padding:14px 6px;border-bottom:1px solid #eef1f5;font-size:15px;cursor:pointer}
+.sheet-item:last-child{border-bottom:0}
+@media (max-width:760px){
+ input,select,textarea{font-size:16px}
+ .app{height:100vh;height:100dvh;flex-direction:column}
+ .side{display:none}
+ .mtop{display:flex;align-items:center;gap:10px;background:var(--side);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;flex-shrink:0}
+ .mtop .logo{width:30px;height:30px;font-size:10px;margin:0;background:var(--accent)}
+ .mtop b{font-size:16px;flex:1}
+ .mtop button{background:none;border:0;color:#fff;font-size:20px;position:relative;padding:4px 6px;cursor:pointer}
+ .mtop .bdg{position:absolute;top:-2px;right:-4px;background:var(--bad);color:#fff;border-radius:9px;font-size:10px;padding:0 5px}
+ .tabs{padding:8px 10px 0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+ .tab{padding:8px 12px}
+ main{padding:14px 12px calc(84px + env(safe-area-inset-bottom))}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+ .bnav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);padding:4px 0;border-radius:8px;position:relative;cursor:pointer}
+ .bnav div span:first-child{font-size:20px;line-height:1.1}
+ .bnav div.on{color:var(--accent);font-weight:700;background:var(--accentb)}
+ .bnav .bdg{position:absolute;top:0;right:20%;background:var(--bad);color:#fff;border-radius:9px;font-size:10px;padding:0 5px}
+ .ph{gap:8px}.ph h2{font-size:17px;width:100%}.ph .sp{display:none}.ph .btn{flex:1 1 auto;padding:9px 10px}
+ .panel{padding:14px 12px;border-radius:12px}
+ .cards{grid-template-columns:repeat(2,1fr);gap:8px}.card{padding:10px 12px}.card .v{font-size:22px}
+ .cards .card:first-child{grid-column:1/-1}
+ .row2,.row3{grid-template-columns:1fr;gap:0}
+ .minfo{grid-template-columns:1fr 1fr}
+ .mhead{justify-content:center}
+ .hbar-row{grid-template-columns:1fr 70px 40px}.hbar-row>span:last-child{display:none}
+ .certrow{grid-template-columns:56px 1fr 40px}.certrow>span:last-child{display:none}
+ .certpick{grid-template-columns:repeat(2,1fr)}
+ .flow{flex-direction:column}.phase{min-width:0}.parrow{justify-content:center;transform:rotate(90deg);height:22px}
+ .btn{padding:9px 13px}.btn.sm{padding:6px 10px}
+ .ib{font-size:16px;padding:6px 8px}
+ .chk{padding:10px 8px;font-size:14px}
+ .mbg{align-items:flex-end;padding:0}
+ .mbox,.mbox.wide{width:100%;max-height:92vh;max-height:92dvh;border-radius:16px 16px 0 0}
+ .mf{padding-bottom:calc(12px + env(safe-area-inset-bottom))}.mf .btn{flex:1}
+ .rt,.rt tbody{display:block}
+ .rt thead{display:none}
+ .rt tr{display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:6px 12px;background:#fff}
+ .rt tr.click:hover td{background:none}
+ .rt td{display:flex;gap:10px;align-items:center;border:0;padding:5px 0;flex-wrap:wrap}
+ .rt td::before{content:attr(data-l);flex:0 0 74px;font-size:11px;color:var(--muted);font-weight:600}
+ .rt td:not([data-l])::before,.rt td[data-l=""]::before{display:none}
+ .rt td>.flexc,.rt td>.bar,.rt td>.sqs{flex:1}
+ .rt tr.grp{background:#eef2f9;padding:8px 12px}
+ .rt .lastmemo{max-width:100%;flex-basis:100%}
+ .panel h3 .sp~.small{display:none}
+ .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+ .gantt{min-width:640px}.ghead,.grow{grid-template-columns:150px 1fr}
+ .donut{width:130px;height:130px}
+}
+@media print{.side,.tabs,.ph .btn{display:none}main{overflow:visible}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<datalist id="peopleList"></datalist>
+
+<script>
+/* =========================================================
+   제품 인증 관리 프로그램 (CE · KC · FCC · CCC · UL)
+   단일 HTML · 설치 불필요 · 데이터는 이 PC 브라우저(localStorage)에 저장
+   ========================================================= */
+const LS_KEY='ceMgr.v1', SS_KEY='ceMgr.session', KEEP_KEY='ceMgr.keep';
+const STATUS=['대기','진행중','완료','보류'];
+const MSTATUS=['자동','준비','진행중','완료','보류'];
+const DIRECTIVES=['LVD','EMC','RED','RoHS','WEEE','배터리','REACH','GPSR','ErP','기타'];
+const ST_CLS={'대기':'wait','준비':'wait','진행중':'prog','완료':'ok','보류':'hold','지연':'bad'};
+const PHASE_COLOR={'준비':'#5b6b8c','시험':'#2f6fed','심사':'#c2410c','문서':'#7b4fd6','선언':'#d98200','사후':'#1f9d55'};
+
+/* ===== 인증별 실제 프로세스 정의 ===== */
+const CERTS={
+CE:{region:'유럽(EU)',color:'#2563eb',desc:'EU 신법체계(NLF) – 지침별 조화규격 시험 후 제조자 자기적합선언(DoC), 필요 시 인증기관(NB) 개입',
+ tpl:[['적용 지침·조화규격 검토',7],['시험기관 선정·계약',7],['시료·기술자료 준비',14],['EMC 시험',14],['안전(LVD) 시험',14],['무선(RF)·사이버보안 시험',21],['시험성적서 검토·보완',10],['기술문서(TF) 작성',14],['DoC 작성·CE 마크 부착',5]],
+ steps:[
+ {id:'p1',phase:'준비',name:'적용 지침(Directive) 식별',desc:'제품 특성(전원, 무선 기능, 배터리 등)에 따라 적용되는 EU 지침·규정을 확인합니다.',
+  items:['LVD 2014/35/EU (AC 50~1000V / DC 75~1500V)','EMC 2014/30/EU','RED 2014/53/EU (Wi-Fi·BT·LTE 등 무선기능)','RoHS 2011/65/EU + (EU) 2015/863','WEEE 2012/19/EU · 배터리 규정 (EU) 2023/1542','REACH (EC) 1907/2006 (SVHC)','GPSR (EU) 2023/988 일반제품안전']},
+ {id:'p2',phase:'준비',name:'필수 요구사항 · 조화규격 선정',desc:'각 지침의 필수 요구사항을 확인하고 적합성 추정을 위한 조화규격(hEN)을 선정합니다.',
+  items:['안전: EN 62368-1','EMC 방출: EN 55032, EN 61000-3-2 / -3-3','EMC 내성: EN 55035','무선: EN 300 328 / EN 301 893 / EN 301 489-1·-17','RF 노출: EN 62311 / EN 62479','RED 사이버보안: EN 18031-1/-2/-3 (2025.8.1 시행)','RoHS 기술문서: EN IEC 63000']},
+ {id:'p3',phase:'준비',name:'적합성 평가 절차(Module) 결정',desc:'자기적합선언(Module A) 가능 여부 또는 인증기관(NB) 개입 필요 여부를 결정합니다.',
+  items:['Module A (내부 생산관리·자기선언) 적용 가능 여부','조화규격 미적용/부분적용 시 NB 필요 (RED: Module B+C)','EU 내 수입자·대리인(AR)·GPSR 책임자 확인']},
+ {id:'p4',phase:'시험',name:'시험기관 / 인증기관 선정·계약',desc:'ISO/IEC 17025 공인 시험소와 필요 시 NB를 선정하고 일정·비용을 확정합니다.',
+  items:['시험소 견적 비교 (ISO/IEC 17025 공인)','NB 선정 – EU NANDO DB에서 지정 범위 확인','시험 일정 · 비용 확정 및 계약']},
+ {id:'p5',phase:'시험',name:'시료 및 시험 자료 준비',desc:'시험용 시료와 시험에 필요한 설계·부품 자료를 준비합니다.',
+  items:['시험 시료 (정상품 / RF 컨덕티드 샘플)','회로도 · PCB · BOM · 주요 부품 인증서(CB 등)','사용설명서 · 라벨 초안','시험 모드 펌웨어 / 설정 방법']},
+ {id:'p6',phase:'시험',name:'제품 시험 수행',desc:'선정한 조화규격에 따라 각 항목 시험을 수행합니다.',
+  items:['EMC 시험 (방출/내성)','안전(LVD) 시험','무선(RF) 시험','RF 노출(MPE/SAR) 평가','RoHS 성분 분석 / 공급사 자료','사이버보안(EN 18031) 평가']},
+ {id:'p7',phase:'시험',name:'시험성적서 검토 / 개선',desc:'부적합 항목을 분석·개선하고 최종 시험성적서를 확보합니다.',
+  items:['부적합 항목 분석','설계 개선 및 재시험','최종 시험성적서(Test Report) 수령']},
+ {id:'p8',phase:'문서',name:'기술문서(Technical File) 작성',desc:'적합성을 입증하는 기술문서를 작성합니다. (시장감시기관 요청 시 제출)',
+  items:['제품 설명 · 설계/제조 도면','위험성 평가(Risk Assessment)','적용 규격 목록 · 시험성적서','사용설명서 · 안전정보 (판매국 언어)','RoHS 적합성 자료']},
+ {id:'p9',phase:'문서',name:'NB 심사 · EU 형식시험 증명서',desc:'NB 개입이 필요한 경우에만 해당합니다. 해당 없으면 "해당없음"을 체크하세요.',optional:true,
+  items:['NB 기술문서 심사','EU-Type Examination Certificate 수령']},
+ {id:'p10',phase:'선언',name:'EU 적합성 선언서(DoC) 작성·서명',desc:'제조자가 적용 지침·규격을 명시한 EU DoC를 작성하고 서명합니다.',
+  items:['제조자 정보 · 제품 식별(모델/시리얼)','적용 지침 및 규격 기재','NB 번호 · 증명서 번호 (해당 시)','책임자 서명 및 일자']},
+ {id:'p11',phase:'선언',name:'CE 마크 부착 · 표시사항',desc:'제품/포장/설명서에 CE 마크와 필수 표시사항을 부착합니다.',
+  items:['CE 마크 (높이 5mm 이상, 비율 준수)','제조자 · 수입자 명칭/주소','모델명 · 시리얼, WEEE 마크','간이 DoC 또는 DoC 동봉']},
+ {id:'p12',phase:'사후',name:'출시 및 사후관리',desc:'출시 후 기술문서 보관과 규격 변경 대응 등 사후관리를 수행합니다.',
+  items:['기술문서 · DoC 10년 보관','규격 개정 / 설계 변경 모니터링','시장감시 · 고객 이슈 대응 체계']}]},
+KC:{region:'한국',color:'#0f766e',desc:'전파법 방송통신기자재 적합성평가(적합인증·적합등록) + 전기생활용품안전법(해당 시)',
+ tpl:[['적용 법령·기술기준 검토',5],['지정시험기관 선정·국내대리인',5],['시료·서류 준비',10],['EMC·무선 시험',21],['시험성적서 검토·보완',7],['적합성평가 신청(전파누리)',10],['필증 발급·KC 표시',5]],
+ steps:[
+ {id:'k1',phase:'준비',name:'적용 법령·대상 확인',desc:'전파법(방송통신기자재 적합성평가)과 전기생활용품안전법 적용 대상 여부를 확인합니다.',
+  items:['전파법 적합성평가 대상 여부 (EMC·무선)','적합인증 / 적합등록 / 잠정인증 구분','전기생활용품안전법 (안전인증·안전확인·공급자적합성확인) 해당 여부','어댑터·배터리 등 부속품 KC 인증 확인']},
+ {id:'k2',phase:'준비',name:'기술기준·시험규격 결정',desc:'국립전파연구원(RRA) 고시 기술기준 등 적용 시험규격을 확정합니다.',
+  items:['EMC: KS C 9832 (방출) / KS C 9835 (내성)','무선: 무선설비 기술기준 (Wi-Fi·BT 등)','전자파 인체보호기준 (SAR/전자파강도, 해당 시)','전기안전: KC 62368-1 (해당 시)']},
+ {id:'k3',phase:'시험',name:'지정시험기관 선정·신청',desc:'RRA 지정시험기관을 선정합니다. 해외 제조사는 국내 대리인(수입자)이 필요합니다.',
+  items:['지정시험기관 견적·선정','국내 대리인 지정 (해외 제조 시)','시험 일정·비용 확정']},
+ {id:'k4',phase:'시험',name:'시료·제출 서류 준비',desc:'시험 시료와 적합성평가 신청 서류를 준비합니다.',
+  items:['시험 시료 (정상품/컨덕티드)','한글 사용설명서','외관도 · 제품 사진','회로도 · 부품배치도 · 블록도']},
+ {id:'k5',phase:'시험',name:'시험 수행',desc:'EMC·무선·인체보호·안전 시험을 수행합니다.',
+  items:['EMC 시험 (KS C 9832/9835)','무선 시험 (기술기준)','전자파 인체보호 평가 (해당 시)','전기안전 시험 (해당 시)']},
+ {id:'k6',phase:'시험',name:'시험성적서 검토·보완',desc:'부적합 항목을 개선하고 시험성적서를 확보합니다.',
+  items:['부적합 항목 개선·재시험','시험성적서 수령']},
+ {id:'k7',phase:'문서',name:'적합성평가 신청',desc:'적합인증은 RRA(전파누리)에 신청하고, 적합등록은 시험성적서를 근거로 등록합니다.',
+  items:['전파누리 신청서 작성','시험성적서·구비서류 첨부','수수료 납부']},
+ {id:'k8',phase:'문서',name:'인증서(필증) 발급',desc:'기준을 충족하면 인증번호가 부여된 필증이 발급됩니다.',
+  items:['인증번호 확인 (R-C-… 적합인증 / R-R-… 적합등록)','필증 보관']},
+ {id:'k9',phase:'선언',name:'KC 마크·인증정보 표시',desc:'제품에 KC 마크와 인증정보를 표시합니다.',
+  items:['KC 마크 + 인증번호 표시','상호·모델명·제조연월·제조국 표시','e-라벨 적용 여부 검토','사용자 안내문 (A급/B급 기기, 무선 경고문)']},
+ {id:'k10',phase:'사후',name:'사후관리',desc:'변경 시 신고하고 사후관리 조사에 대응합니다.',
+  items:['부품·외관 변경 시 변경신고','사후관리 시험 대응','관련 서류 보관']}]},
+FCC:{region:'미국',color:'#4338ca',desc:'FCC 47 CFR Part 15 – 의도 방사체는 TCB를 통한 Certification(FCC ID), 비의도 방사체는 SDoC',
+ tpl:[['Rule·승인절차 검토',5],['FRN·Grantee Code 등록',7],['시료·기술자료 준비',10],['Part 15 시험',21],['시험성적서 검토·보완',7],['TCB 신청·검토',14],['Grant 발급·라벨 반영',5]],
+ steps:[
+ {id:'f1',phase:'준비',name:'장비 분류·적용 Rule 확인',desc:'제품의 방사체 구분과 적용 Rule, 승인 절차(Certification/SDoC)를 확인합니다.',
+  items:['Part 15 Subpart B (비의도 방사체)','Part 15 Subpart C / E (Wi-Fi·BT 등 의도 방사체)','Class A / Class B 디지털 기기 구분','승인 절차: Certification(TCB) / SDoC 결정']},
+ {id:'f2',phase:'준비',name:'FRN · Grantee Code 확보',desc:'FCC CORES에서 FRN을 등록하고 Certification 대상은 Grantee Code를 신청합니다.',
+  items:['FCC CORES FRN 등록','Grantee Code 신청 (Certification 시)','SDoC 시 미국 내 책임자(Responsible Party) 지정']},
+ {id:'f3',phase:'시험',name:'인정 시험소 · TCB 선정',desc:'FCC 인정 시험소(Accredited Test Firm)와 TCB를 선정합니다.',
+  items:['FCC 인정 시험소 견적·선정','TCB 선정','시험 일정·비용 확정']},
+ {id:'f4',phase:'시험',name:'시료·기술자료 준비',desc:'시험 시료와 TCB 제출용 기술자료를 준비합니다.',
+  items:['시험 시료 (정상품/컨덕티드)','회로도 · 블록도 · 부품배치도','동작 설명서(Theory of Operation)','사용설명서 · 라벨 도면 · 내/외부 사진']},
+ {id:'f5',phase:'시험',name:'시험 수행',desc:'적용 Rule과 ANSI C63 시험법에 따라 시험합니다.',
+  items:['Part 15B 방사/전도 방출 (ANSI C63.4)','Part 15C/E 무선 시험 (ANSI C63.10)','RF 노출 평가 (§1.1310 / §2.1093, KDB 447498)','DFS 시험 (U-NII 5GHz 해당 시)']},
+ {id:'f6',phase:'시험',name:'시험성적서 검토·보완',desc:'부적합 항목을 개선하고 최종 시험성적서를 확보합니다.',
+  items:['부적합 항목 개선·재시험','최종 시험성적서 수령']},
+ {id:'f7',phase:'문서',name:'TCB 승인 신청',desc:'Certification 대상은 TCB에 신청서(Form 731 정보)와 자료를 제출합니다. SDoC 대상은 해당없음 처리할 수 있습니다.',optional:true,
+  items:['신청서(Form 731 정보) · 대리인 위임장','기밀유지 요청서 (Short/Long-term Confidentiality)','시험성적서 · 기술자료 업로드','TCB 검토 질의 대응']},
+ {id:'f8',phase:'문서',name:'FCC ID Grant 발급 / SDoC 작성',desc:'Grant가 발급되어 FCC 데이터베이스에 등재되거나, SDoC 대상은 적합성 문서를 작성합니다.',
+  items:['FCC ID Grant 발급 확인 (EAS DB)','SDoC 대상: 적합성 선언 정보 작성·보관']},
+ {id:'f9',phase:'선언',name:'라벨 · 사용자 정보 표시',desc:'FCC ID 라벨과 Part 15 필수 문구를 표시합니다.',
+  items:['FCC ID 라벨 (또는 e-label)','§15.19 준수 문구','§15.21 / §15.105 사용자 정보','SDoC 시 FCC 로고(선택)·책임자 정보']},
+ {id:'f10',phase:'사후',name:'사후관리',desc:'설계 변경 시 Permissive Change를 진행하고 기록을 보관합니다.',
+  items:['변경 시 Class I / II Permissive Change','시험·승인 기록 보관','시장 감시 대응']}]},
+CCC:{region:'중국',color:'#b45309',desc:'중국 강제인증(CCC) – 지정시험소 형식시험 + 공장심사 후 인증서, 무선기능은 SRRC 형식승인 별도',
+ tpl:[['CCC 대상·SRRC 검토',7],['인증기관(CQC) 신청',7],['시료·중국어 자료 준비',14],['지정시험소 형식시험',30],['초기 공장심사',14],['인증서 발급',14],['CCC 마크 부착',7]],
+ steps:[
+ {id:'c1',phase:'준비',name:'CCC 대상 여부 확인',desc:'CNCA 강제인증 목록에 해당하는지와 관련 인증(SRRC 등) 필요 여부를 확인합니다.',
+  items:['CNCA 강제인증 목록(품목) 해당 여부','제3자 인증 / 자기선언 방식 구분','무선 기능 시 SRRC 형식승인 별도 진행','China RoHS 표시 · 에너지효율 표시 해당 여부']},
+ {id:'c2',phase:'준비',name:'인증기관 신청',desc:'CQC 등 지정 인증기관에 인증을 신청합니다.',
+  items:['신청서 제출 (CQC 등)','제조자·생산공장 정보 등록','인증 단위(Unit) · 시리즈 모델 구분']},
+ {id:'c3',phase:'시험',name:'시료·서류 준비',desc:'지정시험소로 보낼 시료와 중국어 자료를 준비합니다.',
+  items:['시험 시료 송부 (지정시험소)','중국어 사용설명서 · 명판','주요 부품 목록(CDF) · 부품 인증서','회로도 · PCB 레이아웃']},
+ {id:'c4',phase:'시험',name:'형식시험',desc:'지정시험소에서 중국 국가표준(GB)에 따라 형식시험을 수행합니다.',
+  items:['안전: GB 4943.1','EMC: GB/T 9254.1','고조파 전류: GB 17625.1','부품·재질 확인']},
+ {id:'c5',phase:'시험',name:'시험보고서 검토·보완',desc:'부적합 항목을 개선하고 시험보고서를 확정합니다.',
+  items:['부적합 항목 개선·재시험','시험보고서 확정']},
+ {id:'c6',phase:'심사',name:'초기 공장심사',desc:'생산공장의 품질보증 능력과 제품 일치성을 심사합니다.',
+  items:['공장 품질보증능력 심사','제품 일치성 검사','부적합 시정 조치']},
+ {id:'c7',phase:'문서',name:'CCC 인증서 발급',desc:'시험·심사 결과를 평가하여 인증서가 발급됩니다.',
+  items:['인증서 발급 · 정보 확인','인증서 유효성 관리']},
+ {id:'c8',phase:'선언',name:'CCC 마크 표시',desc:'승인된 방식으로 CCC 마크를 제품에 표시합니다.',
+  items:['CCC 마크 인쇄/구매 승인','명판 · 포장 표시 확인']},
+ {id:'c9',phase:'사후',name:'사후관리(감시심사)',desc:'정기 공장 감시심사와 변경 신청으로 인증을 유지합니다.',
+  items:['정기 감시심사(Follow-up) 대응','설계·부품 변경 신청','인증서 유지·갱신']}]},
+UL:{region:'미국·캐나다',color:'#9333ea',desc:'UL Listing(NRTL) – 규격 평가·시험 후 인증 리포트와 FUS Procedure 발행, 초기 공장검사 후 마크 사용',
+ tpl:[['규격·인증 범위 결정',7],['UL 프로젝트 신청·계약',7],['시료·CCL 제출',14],['제품 평가·시험',30],['평가 결과 보완',14],['리포트·FUS Procedure',14],['초기 공장검사(IPI)',7],['UL 마크 부착',5]],
+ steps:[
+ {id:'u1',phase:'준비',name:'적용 규격·인증 범위 결정',desc:'적용 UL 규격과 인증 범위(미국/캐나다, Listing/Recognition)를 결정합니다.',
+  items:['UL 62368-1 / CSA C22.2 No. 62368-1','Listing(완제품) / Recognition(부품) 구분','US 단독 / cULus (미국·캐나다) 범위']},
+ {id:'u2',phase:'준비',name:'프로젝트 신청·견적',desc:'UL Solutions에 프로젝트를 신청하고 견적·계약을 진행합니다.',
+  items:['프로젝트 신청서 제출','견적 확인·계약','기존 UL Recognized 부품 활용 검토']},
+ {id:'u3',phase:'시험',name:'시료·기술자료 제출',desc:'평가에 필요한 시료와 기술자료를 제출합니다.',
+  items:['시험 시료','회로도 · BOM · Critical Component List','외함 재질 · 난연 등급 정보','라벨 · 사용설명서 초안']},
+ {id:'u4',phase:'시험',name:'제품 평가·시험',desc:'구조 평가와 전기 안전 시험을 수행합니다.',
+  items:['구조 평가 (Construction Review)','온도 상승 · 절연내력 · 누설전류 시험','이상/고장 시험 (Abnormal/Fault)','부품 적합성 확인']},
+ {id:'u5',phase:'시험',name:'평가 결과 검토·보완',desc:'부적합 사항을 보완하고 평가를 완료합니다.',
+  items:['부적합 사항 보완·재시험','평가 완료 확인']},
+ {id:'u6',phase:'문서',name:'인증 리포트·FUS Procedure 발행',desc:'인증 리포트와 공장 사후검사용 Procedure가 발행됩니다.',
+  items:['인증 리포트 수령','Follow-Up Service Procedure 발행','File Number 확인']},
+ {id:'u7',phase:'심사',name:'초기 공장검사(IPI)',desc:'양산 전 생산공장에서 초기 공장검사를 받습니다.',
+  items:['Initial Production Inspection 수검','생산라인 시험(Production Line Test) 확인']},
+ {id:'u8',phase:'선언',name:'UL 마크 부착',desc:'승인된 UL 마크와 정보를 제품에 표시합니다.',
+  items:['UL / cULus Listing 마크 표시','File Number · 제조자 표시','라벨 재질 · 인쇄 승인']},
+ {id:'u9',phase:'사후',name:'Follow-Up Service',desc:'정기 공장 방문 검사와 변경 시 재평가로 인증을 유지합니다.',
+  items:['정기 공장 방문 검사(FUS) 대응','설계·부품 변경 시 재평가','연간 유지비 관리']}]}
+};
+const CERT_KEYS=Object.keys(CERTS);
+const steps=c=>CERTS[c].steps;
+const ctag=c=>c?`<span class="ct" style="background:${CERTS[c]?CERTS[c].color:'#8a93a6'}">${esc(c)}</span>`:'<span class="ct" style="background:#8a93a6">공통</span>';
+
+/* ---------- utils ---------- */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+function today(){const d=new Date();d.setHours(0,0,0,0);return d}
+function pd(s){if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function fmt(d){if(!d)return '';const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+function addDays(s,n){const d=pd(s);d.setDate(d.getDate()+n);return fmt(d)}
+function diffDays(a,b){return Math.round((pd(b)-pd(a))/86400000)}
+function daysFromToday(s){return Math.round((pd(s)-today())/86400000)}
+function dday(s){if(!s)return '';const n=daysFromToday(s);return n===0?'D-Day':n>0?'D-'+n:'D+'+(-n)}
+function nowStr(){const d=new Date(),z=n=>String(n).padStart(2,'0');return fmt(d)+' '+z(d.getHours())+':'+z(d.getMinutes())}
+function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
+const IS_MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function blobToB64(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(b)})}
+async function download(name,data,type){const b=data instanceof Blob?data:new Blob([data],{type});
+ if(window.AndroidApp){try{const r=AndroidApp.saveFile(name,await blobToB64(b),b.type||type||'application/octet-stream');toast(r==='OK'?'다운로드 폴더에 저장했습니다.':r)}catch(e){alert('저장 실패: '+e.message)}return}
+ if(IS_MOBILE&&navigator.canShare){try{const f=new File([b],name,{type:b.type||type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+const chip=st=>`<span class="chip c-${ST_CLS[st]||'wait'}">${esc(st)}</span>`;
+const v=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+
+/* ---------- data ---------- */
+let DB, UI={menu:'dashboard',model:'all',procSel:null,cert:null,stageCert:'all'};
+function defaultDB(){return{ver:2,auth:{id:'camera',pw:'qwe123'},people:[{id:uid(),name:'홍길동',email:'hong@example.com',dept:'인증팀'},{id:uid(),name:'김민수',email:'kim@example.com',dept:'개발팀'}],
+ mail:{method:'mailto',serviceId:'',templateId:'',publicKey:'',fromName:'제품 인증 관리',autoSend:false,defaultDays:3},models:[]}}
+function newProc(c){const p={};steps(c).forEach(s=>p[s.id]={items:s.items.map(()=>false),done:false,date:'',note:'',na:false});return p}
+function ensureCert(m,c){const base=newProc(c);m.proc[c]=Object.assign(base,m.proc[c]||{});if(!m.curStep[c]||!steps(c).some(s=>s.id===m.curStep[c]))m.curStep[c]=steps(c)[0].id}
+function tplStages(cert,start,assignee,email,days){let cur=start;return CERTS[cert].tpl.map(([n,d])=>{const s={id:uid(),cert,name:n,start:cur,end:addDays(cur,d-1),assignee:assignee||'',email:email||'',status:'대기',progress:0,notifyDays:days??3,memos:[],notifiedAt:null};cur=addDays(cur,d);return s})}
+function newModel(data,certs,gen){const m={id:uid(),...data,certs:certs.slice(),proc:{},curStep:{},stages:[]};certs.forEach(c=>{ensureCert(m,c);if(gen)m.stages.push(...tplStages(c,data.start||fmt(today()),data.owner,data.ownerEmail,DB?DB.mail.defaultDays:3))});return m}
+function seed(db){
+ const t=fmt(today());
+ const m1=newModel({name:'CAM-X100',code:'X100',category:'4K 네트워크 카메라',directives:['LVD','EMC','RED','RoHS','WEEE'],owner:'홍길동',ownerEmail:'hong@example.com',start:addDays(t,-40),target:addDays(t,75),status:'자동',note:'샘플 데이터 – 모델 관리에서 삭제할 수 있습니다.'},['CE','FCC'],true);
+ m1.stages.forEach(s=>{s.assignee=s.cert==='FCC'?'김민수':'홍길동';s.email=s.cert==='FCC'?'kim@example.com':'hong@example.com'});
+ const ce=m1.stages.filter(s=>s.cert==='CE');ce.forEach((s,i)=>{if(i<3){s.status='완료';s.progress=100}else if(i===3){s.status='진행중';s.progress=70}});
+ const fc=m1.stages.filter(s=>s.cert==='FCC');fc.forEach((s,i)=>{if(i<2){s.status='완료';s.progress=100}else if(i===2){s.status='진행중';s.progress=40}});
+ ce[3].memos.push({id:uid(),by:'홍길동',at:nowStr(),status:'진행중',text:'EN 55032 방출 시험 1차 Pass. 내성 시험 진행 예정.'});
+ ce[2].memos.push({id:uid(),by:'김민수',at:nowStr(),status:'완료',text:'시료 3대 및 회로도/BOM 시험소 전달 완료.'});
+ ['p1','p2','p3','p4','p5'].forEach(k=>{const s=m1.proc.CE[k];s.done=true;s.items=s.items.map(()=>true);s.date=addDays(t,-20)});
+ m1.proc.CE.p6.items[0]=true;m1.proc.CE.p9.na=true;m1.curStep.CE='p6';
+ ['f1','f2'].forEach(k=>{const s=m1.proc.FCC[k];s.done=true;s.items=s.items.map(()=>true);s.date=addDays(t,-15)});m1.curStep.FCC='f3';
+ const m2=newModel({name:'CAM-M20',code:'M20',category:'액션 카메라',directives:['EMC','RED','RoHS','배터리'],owner:'김민수',ownerEmail:'kim@example.com',start:addDays(t,2),target:addDays(t,110),status:'자동',note:''},['KC','CCC'],true);
+ db.models.push(m1,m2);
+}
+function load(){try{DB=JSON.parse(localStorage.getItem(LS_KEY))}catch(e){DB=null}
+ if(!DB){DB=defaultDB();seed(DB);save()}
+ const d=defaultDB();DB.mail=Object.assign(d.mail,DB.mail||{});DB.auth=DB.auth||d.auth;DB.people=DB.people||[];DB.models=DB.models||[];
+ DB.models.forEach(m=>{
+  if(!Array.isArray(m.certs)){ /* v1 → v2 이전: 기존 데이터는 CE 인증으로 */ const op=m.proc||{},oc=m.curStep;m.certs=['CE'];m.proc={CE:op};m.curStep={CE:typeof oc==='string'?oc:'p1'};}
+  m.proc=m.proc||{};if(!m.curStep||typeof m.curStep!=='object')m.curStep={};
+  m.certs=m.certs.filter(c=>CERTS[c]);m.certs.forEach(c=>ensureCert(m,c));
+  m.stages=m.stages||[];m.stages.forEach(s=>{s.memos=s.memos||[];if(s.cert===undefined)s.cert=m.certs.length===1?m.certs[0]:''});
+ });
+ DB.ver=2;save();
+}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(DB))}catch(e){alert('저장 실패: '+e.message)}}
+const M=id=>DB.models.find(m=>m.id===id);
+const S=(m,sid)=>m.stages.find(s=>s.id===sid);
+
+/* ---------- calc ---------- */
+const sProg=s=>s.status==='완료'?100:(+s.progress||0);
+function stStatus(s){if(s.status==='완료'||s.status==='보류')return s.status;if(s.end&&pd(s.end)<today())return '지연';return s.status||'대기'}
+function procInfo(m,c){const cs=c?[c]:m.certs;let t=0,d=0;cs.forEach(k=>steps(k).forEach(p=>{const s=m.proc[k][p.id];if(s.na)return;t++;if(s.done)d++}));return{total:t,done:d,pct:t?Math.round(d/t*100):0}}
+function mProg(m,c){const st=c?m.stages.filter(s=>s.cert===c):m.stages;if(!st.length)return procInfo(m,c).pct;return Math.round(st.reduce((a,s)=>a+sProg(s),0)/st.length)}
+function mRange(m){const ss=m.stages.filter(s=>s.start).map(s=>s.start).sort(),ee=m.stages.filter(s=>s.end).map(s=>s.end).sort();return{start:m.start||ss[0]||'',end:m.target||ee[ee.length-1]||''}}
+function mPlan(m){const r=mRange(m);if(!r.start||!r.end)return null;const tot=diffDays(r.start,r.end)+1;if(tot<=0)return 100;return Math.round(clamp((Math.round((today()-pd(r.start))/86400000)+1)/tot*100))}
+function mState(m){if(m.status&&m.status!=='자동')return m.status;const p=mProg(m);if(p>=100)return '완료';if(p>0||m.stages.some(s=>s.status!=='대기')||(m.start&&pd(m.start)<=today()))return '진행중';return '준비'}
+function mLate(m){return m.stages.some(s=>stStatus(s)==='지연')}
+function curStage(m,c){return m.stages.find(s=>s.status!=='완료'&&(!c||s.cert===c))||null}
+function curStepName(m,c){const st=steps(c),i=st.findIndex(x=>x.id===m.curStep[c]);return i>=0?`STEP ${i+1}. ${st[i].name}`:'-'}
+function dueAlerts(){const out=[],t=today();DB.models.forEach(m=>m.stages.forEach(s=>{const st=stStatus(s);if(st==='완료'||st==='보류'||!s.start)return;const nd=+(s.notifyDays??DB.mail.defaultDays);const trig=pd(addDays(s.start,-nd));if(t>=trig&&t<=pd(s.start))out.push({m,s,trig:fmt(trig)})}));return out}
+function upcoming(days){const out=[];DB.models.forEach(m=>m.stages.forEach(s=>{if(!s.start||s.status==='완료')return;const n=daysFromToday(s.start);if(n>=0&&n<=days)out.push({m,s,n})}));return out.sort((a,b)=>a.n-b.n)}
+function pendingCount(){return dueAlerts().filter(a=>!a.s.notifiedAt).length}
+
+/* ---------- login ---------- */
+function renderLogin(){
+ document.getElementById('app').innerHTML=`<div class="login"><div class="lbox">
+ <div class="logo">CERT</div><h1>제품 인증 관리 프로그램</h1><p>CE · KC · FCC · CCC · UL — 로그인 후 이용할 수 있습니다.</p>
+ <label>아이디<input id="lid" autocomplete="username" autofocus></label>
+ <label>비밀번호<input id="lpw" type="password" autocomplete="current-password"></label>
+ <div class="lopt"><label><input type="checkbox" id="lkeep" checked> 로그인 상태 유지</label><button class="lnk" onclick="resetPw()">비밀번호 초기화</button></div>
+ <div class="lerr" id="lerr"></div>
+ <button class="btn pri" id="lbtn" style="width:100%;padding:10px" onclick="doLogin()">로그인</button></div></div>`;
+ ['lid','lpw'].forEach(i=>document.getElementById(i).addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()}));
+}
+function doLogin(){
+ if(v('lid')===DB.auth.id&&document.getElementById('lpw').value===DB.auth.pw){sessionStorage.setItem(SS_KEY,'1');try{if(document.getElementById('lkeep').checked)localStorage.setItem(KEEP_KEY,'1');else localStorage.removeItem(KEEP_KEY)}catch(e){}render();setTimeout(checkAlertsOnLogin,300)}
+ else{const e=document.getElementById('lerr');e.style.color='';e.textContent='아이디 또는 비밀번호가 올바르지 않습니다.'}
+}
+function resetPw(){if(!confirm('아이디와 비밀번호를 기본값으로 초기화할까요?\n\n아이디: camera\n비밀번호: qwe123\n\n(등록된 모델·단계·메모 데이터는 그대로 유지됩니다)'))return;
+ DB.auth={id:'camera',pw:'qwe123'};save();document.getElementById('lid').value='camera';document.getElementById('lpw').value='';
+ const e=document.getElementById('lerr');e.style.color='var(--ok)';e.textContent='초기화되었습니다. camera / qwe123 으로 로그인하세요.';document.getElementById('lpw').focus()}
+function resetPwIn(){if(!confirm('아이디/비밀번호를 기본값(camera / qwe123)으로 초기화할까요?'))return;DB.auth={id:'camera',pw:'qwe123'};save();rr();toast('계정이 camera / qwe123 으로 초기화되었습니다.')}
+function loggedIn(){if(sessionStorage.getItem(SS_KEY))return true;try{if(localStorage.getItem(KEEP_KEY)){sessionStorage.setItem(SS_KEY,'1');return true}}catch(e){}return false}
+function logout(){if(!confirm('로그아웃 하시겠습니까?'))return;sessionStorage.removeItem(SS_KEY);sessionStorage.removeItem('ceMgr.alertShown');try{localStorage.removeItem(KEEP_KEY)}catch(e){}render()}
+
+/* ---------- shell ---------- */
+const MENUS=[['dashboard','📊','진행 현황'],['stages','🗂️','단계·일정 관리'],['process','✅','인증 프로세스'],['timeline','📅','일정 타임라인'],['alerts','🔔','메일 알림'],['models','📦','모델 관리'],['export','📤','엑셀 출력·백업'],['settings','⚙️','설정']];
+function render(){
+ if(!loggedIn()){renderLogin();return}
+ if(UI.model!=='all'&&!M(UI.model))UI.model='all';
+ document.getElementById('peopleList').innerHTML=DB.people.map(p=>`<option value="${esc(p.name)}">${esc(p.email)}</option>`).join('');
+ const pc=pendingCount();
+ const main=document.querySelector('main');const st=main?main.scrollTop:0;
+ document.getElementById('app').innerHTML=`<div class="app">
+ <header class="mtop"><div class="logo">CERT</div><b>${(MENUS.find(x=>x[0]===UI.menu)||MENUS[0])[2]}</b><button onclick="go('alerts')" title="메일 알림">🔔${pc?`<span class="bdg">${pc}</span>`:''}</button></header>
+ <aside class="side"><div class="brand"><div class="logo">CERT</div><div><b>제품 인증 관리</b><small>CE · KC · FCC · CCC · UL</small></div></div>
+ <nav class="menu">${MENUS.map(([k,ic,t])=>`<div class="mi ${UI.menu===k?'on':''}" onclick="go('${k}')" title="${t}"><span>${ic}</span><span class="tx">${t}</span>${k==='alerts'&&pc?`<span class="bdg">${pc}</span>`:''}</div>`).join('')}</nav>
+ <div class="sfoot"><span>👤 ${esc(DB.auth.id)}</span><button onclick="logout()">로그아웃</button></div></aside>
+ <div class="mainwrap"><div class="tabs">
+  <div class="tab ${UI.model==='all'?'on':''}" onclick="selModel('all')">📋 전체 모델</div>
+  ${DB.models.map(m=>`<div class="tab ${UI.model===m.id?'on':''}" onclick="selModel('${m.id}')">${mLate(m)?'🔴':mState(m)==='완료'?'🟢':'🔵'} ${esc(m.name)} <span class="tp">${mProg(m)}%</span></div>`).join('')}
+  <div class="tab add" onclick="openModelForm()">＋ 모델 추가</div></div>
+ <main>${(VIEWS[UI.menu]||viewDashboard)()}</main></div>${mobileNav(pc)}</div>`;
+ if(st&&UI._keepScroll)document.querySelector('main').scrollTop=st;UI._keepScroll=false;labelTables();
+}
+function labelTables(){document.querySelectorAll('table.rt').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());t.querySelectorAll('tbody tr').forEach(tr=>{if(tr.classList.contains('grp'))return;[...tr.children].forEach((td,i)=>{if(hs[i]!==undefined)td.setAttribute('data-l',hs[i])})})})}
+const BNAV=[['dashboard','📊','현황'],['stages','🗂️','단계'],['process','✅','프로세스'],['timeline','📅','일정']];
+function mobileNav(pc){const more=!BNAV.some(b=>b[0]===UI.menu);return `<nav class="bnav">${BNAV.map(([k,ic,t])=>`<div class="${UI.menu===k?'on':''}" onclick="go('${k}')"><span>${ic}</span><span>${t}</span></div>`).join('')}<div class="${more?'on':''}" onclick="openMore()"><span>☰</span><span>더보기</span>${pc?`<span class="bdg">${pc}</span>`:''}</div></nav>`}
+function openMore(){const pc=pendingCount();modal('메뉴',[['alerts','🔔','메일 알림'],['models','📦','모델 관리'],['export','📤','엑셀 출력·백업'],['settings','⚙️','설정']].map(([k,ic,t])=>`<div class="sheet-item" onclick="closeModal();go('${k}')"><span>${ic}</span><span style="flex:1">${t}</span>${k==='alerts'&&pc?`<span class="chip c-bad">${pc}</span>`:''}<span class="muted">›</span></div>`).join('')+installItem()+`<div class="sheet-item" onclick="closeModal();logout()"><span>🚪</span><span style="flex:1">로그아웃 (${esc(DB.auth.id)})</span></div>`,`<button class="btn" onclick="closeModal()">닫기</button>`)}
+function rr(){UI._keepScroll=true;render()}
+function go(k){UI.menu=k;render()}
+function selModel(id){UI.model=id;UI.procSel=null;UI.stageCert='all';if(['models','settings'].includes(UI.menu))UI.menu='dashboard';render()}
+function openModel(id,menu,cert){UI.model=id;UI.procSel=null;if(cert)UI.cert=cert;UI.menu=menu||'dashboard';render()}
+function ph(title,sub,btns){return `<div class="ph"><h2>${title}</h2>${sub?`<span class="sub">${sub}</span>`:''}<span class="sp"></span>${btns||''}</div>`}
+function certTabs(list,cur,m){return `<div class="ctabs">${list.map(c=>`<div class="ctab ${c===cur?'on':''}" style="--cc:${CERTS[c].color}" onclick="selCert('${c}')">${c} <small>${CERTS[c].region}${m?' · '+procInfo(m,c).pct+'%':''}</small></div>`).join('')}</div>`}
+function selCert(c){UI.cert=c;UI.procSel=null;rr()}
+
+/* ---------- 진행 현황 ---------- */
+function card(k,val,unit,cls){return `<div class="card ${cls}"><div class="k">${k}</div><div class="v">${val}<small>${unit}</small></div></div>`}
+function certLines(m){return m.certs.map(c=>{const pi=procInfo(m,c);return `<div style="margin:2px 0">${ctag(c)}<span class="small">${esc(curStepName(m,c))}</span> <span class="small muted">(${pi.done}/${pi.total})</span></div>`}).join('')||'<span class="muted small">인증 미선택</span>'}
+function viewDashboard(){
+ if(UI.model!=='all')return viewModelDash(M(UI.model));
+ const ms=DB.models,act=ms.filter(m=>mState(m)==='진행중');
+ const stAll=ms.flatMap(m=>m.stages.map(stStatus));
+ const cnt=k=>stAll.filter(x=>x===k).length;
+ const order={'진행중':0,'준비':1,'보류':2,'완료':3};
+ const sorted=ms.slice().sort((a,b)=>(order[mState(a)]-order[mState(b)])||(mLate(b)-mLate(a)));
+ const chartModels=act.length?act:ms.filter(m=>mState(m)!=='완료');
+ const grid=[0,25,50,75,100].map(y=>`<div class="gl" style="bottom:${y}%"><span>${y}</span></div>`).join('');
+ const bars=chartModels.map(m=>{const p=mProg(m),pl=mPlan(m);const cls=p>=100?'done':(mLate(m)?'late':'');
+  return `<div class="cgrp" onclick="openModel('${m.id}')" title="${esc(m.name)} – 계획 ${pl??'-'}% / 실적 ${p}%"><div class="cb plan" style="height:${pl??0}%"><em class="muted">${pl??'-'}</em></div><div class="cb act ${cls}" style="height:${Math.max(p,1)}%"><em>${p}%</em></div></div>`}).join('');
+ const chart=chartModels.length?`<div class="cchart">${grid}<div class="cbars">${bars}</div></div><div class="cx">${chartModels.map(m=>`<div title="${esc(m.name)}">${esc(m.name)}</div>`).join('')}</div>
+  <div class="legend" style="margin-top:10px"><span><i class="sq" style="background:#c9cfdb"></i>계획(경과일 기준)</span><span><i class="sq prog"></i>실적 진행률</span><span><i class="sq bad"></i>지연 단계 있음</span><span><i class="sq ok"></i>완료</span></div>`:'<div class="empty">진행중인 모델이 없습니다.</div>';
+ const tot=stAll.length||1,cols=[['완료','var(--ok)'],['진행중','var(--accent)'],['지연','var(--bad)'],['보류','#b5bac4'],['대기','#dde2ea']];
+ let acc=0;const seg=cols.map(([k,c])=>{const a=acc;acc+=cnt(k)/tot*100;return `${c} ${a}% ${acc}%`}).join(',');
+ const donut=`<div class="donut" style="background:conic-gradient(${stAll.length?seg:'#e6ebf3 0 100%'})"><b>${stAll.length}<small>전체 단계</small></b></div>
+  <div class="legend" style="justify-content:center">${cols.map(([k,c])=>`<span><i class="sq" style="background:${c}"></i>${k} ${cnt(k)}</span>`).join('')}</div>`;
+ const certSum=CERT_KEYS.map(c=>{const mm=ms.filter(m=>m.certs.includes(c));if(!mm.length)return `<div class="certrow"><div>${ctag(c)}</div><div class="bar"><i style="width:0"></i></div><span class="pct muted">-</span><span class="small muted">대상 모델 없음</span></div>`;
+  const p=Math.round(mm.reduce((a,m)=>a+mProg(m,c),0)/mm.length),done=mm.filter(m=>mProg(m,c)>=100).length;
+  return `<div class="certrow" style="cursor:pointer" onclick="UI.cert='${c}';go('process')"><div>${ctag(c)}</div><div class="bar ${p>=100?'ok':''}"><i style="width:${p}%;background:${CERTS[c].color}"></i></div><span class="pct">${p}%</span><span class="small muted">${mm.length}개 모델 · 완료 ${done}</span></div>`}).join('');
+ const board=sorted.length?`<table class="rt"><thead><tr><th>모델</th><th>인증</th><th>상태</th><th style="width:16%">진행률</th><th>현재 진행 단계</th><th>인증 프로세스 위치</th><th>단계별 상태</th><th>목표일</th><th>담당</th></tr></thead><tbody>
+ ${sorted.map(m=>{const cs=curStage(m),p=mProg(m);return `<tr class="click" onclick="openModel('${m.id}')">
+  <td><b>${esc(m.name)}</b><div class="small muted">${esc(m.category||'')}</div></td>
+  <td>${m.certs.map(ctag).join('')}</td>
+  <td>${chip(mState(m))}${mLate(m)?' '+chip('지연'):''}</td>
+  <td><div class="flexc"><div class="bar ${p>=100?'ok':''}" style="flex:1"><i style="width:${p}%"></i></div><span class="pct">${p}%</span></div></td>
+  <td class="small">${cs?`${ctag(cs.cert)}${esc(cs.name)} ${chip(stStatus(cs))}`:'<span class="muted">-</span>'}</td>
+  <td>${certLines(m)}</td>
+  <td><div class="sqs">${m.stages.map((s,i)=>`<i class="sq ${ST_CLS[stStatus(s)]}" title="[${s.cert||'공통'}] ${i+1}. ${esc(s.name)} : ${stStatus(s)} ${sProg(s)}%"></i>`).join('')||'<span class="muted small">단계 없음</span>'}</div></td>
+  <td class="small">${esc(m.target||'-')}<div class="dd ${m.target&&daysFromToday(m.target)<0?'bad':''}">${m.target?dday(m.target):''}</div></td>
+  <td class="small">${esc(m.owner||'-')}</td></tr>`}).join('')}</tbody></table>
+  <div class="legend" style="margin-top:10px">${['대기','진행중','완료','지연','보류'].map(k=>`<span><i class="sq ${ST_CLS[k]}"></i>${k}</span>`).join('')}</div>`:'<div class="empty">등록된 모델이 없습니다. 상단 <b>＋ 모델 추가</b>를 눌러 시작하세요.</div>';
+ const up=upcoming(14);
+ const upl=up.length?`<table class="rt"><thead><tr><th>시작일</th><th>모델</th><th>인증 / 단계</th><th>담당자</th><th>알림</th></tr></thead><tbody>${up.map(({m,s,n})=>`<tr class="click" onclick="openModel('${m.id}','stages')"><td>${s.start} <span class="dd ${n<=3?'warn':''}">${dday(s.start)}</span></td><td>${esc(m.name)}</td><td>${ctag(s.cert)}${esc(s.name)}</td><td>${esc(s.assignee||'-')}</td><td>${s.notifiedAt?chip('완료'):'<span class="chip c-warn">미발송</span>'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">14일 내 시작 예정 일정이 없습니다.</div>';
+ return ph('진행 현황','전체 모델 한눈에 보기 · 기준일 '+fmt(today()))+
+ `<div class="cards">${card('전체 모델',ms.length,'개','')}${card('진행중 모델',act.length,'개','prog')}${card('완료 모델',ms.filter(m=>mState(m)==='완료').length,'개','ok')}${card('지연 단계',cnt('지연'),'건','bad')}${card('발송 대기 알림',pendingCount(),'건','warn')}</div>
+ <div class="grid2" style="margin-bottom:16px"><div class="panel"><h3>📈 진행중 모델 진행률 그래프 <span class="sp"></span><span class="small muted">막대를 클릭하면 상세로 이동</span></h3>${chart}</div>
+ <div class="panel"><h3>🧩 전체 단계 상태 분포</h3>${donut}<h3 style="margin-top:18px">🏷️ 인증별 평균 진행률</h3>${certSum}</div></div>
+ <div class="panel"><h3>🗺️ 모델별 진행 상태 보드</h3><div style="overflow-x:auto">${board}</div></div>
+ <div class="panel"><h3>⏰ 14일 내 시작 예정 일정</h3>${upl}</div>`;
+}
+function viewModelDash(m){
+ const p=mProg(m),pl=mPlan(m),r=mRange(m);
+ const memos=m.stages.flatMap(s=>s.memos.map(x=>({...x,stage:s.name,cert:s.cert}))).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,6);
+ const groups=[...m.certs,...(m.stages.some(s=>!s.cert)?['']:[])];
+ return ph(`${esc(m.name)}`,`${esc(m.category||'')} ${m.code?'· '+esc(m.code):''}`,`<button class="btn" onclick="openModelForm('${m.id}')">✏️ 모델·인증 수정</button><button class="btn" onclick="go('stages')">🗂️ 단계 관리</button><button class="btn pri" onclick="go('process')">✅ 인증 프로세스</button>`)+
+ `<div class="panel"><div class="mhead"><div class="ring" style="--p:${p}"><span>${p}%<small>실적 진행률</small></span></div>
+ <div class="minfo"><div><span>상태</span>${chip(mState(m))} ${mLate(m)?chip('지연'):''}</div><div><span>계획 진행률(경과일 기준)</span><b>${pl??'-'}%</b> ${pl!=null?(p>=pl?'<span class="chip c-ok">정상</span>':'<span class="chip c-bad">'+(pl-p)+'%p 지연</span>'):''}</div>
+ <div><span>받을 인증</span>${m.certs.map(ctag).join('')||'-'}</div>
+ <div><span>기간</span>${esc(r.start||'-')} ~ ${esc(r.end||'-')}</div><div><span>목표일</span>${esc(m.target||'-')} <span class="dd ${m.target&&daysFromToday(m.target)<0?'bad':''}">${m.target?dday(m.target):''}</span></div>
+ <div><span>책임자</span>${esc(m.owner||'-')} <span class="small muted">${esc(m.ownerEmail||'')}</span></div>
+ ${m.certs.includes('CE')?`<div style="grid-column:1/-1"><span>CE 적용 지침</span>${(m.directives||[]).map(d=>`<span class="tag">${esc(d)}</span>`).join('')||'-'}</div>`:''}</div></div>
+ ${m.note?`<div class="note" style="margin-top:12px">📌 ${esc(m.note)}</div>`:''}</div>
+ <div class="grid2"><div class="panel"><h3>📊 인증·단계별 진행률</h3>
+ ${m.stages.length?groups.map(c=>{const st=m.stages.filter(s=>s.cert===c);if(!st.length)return '';const cp=Math.round(st.reduce((a,s)=>a+sProg(s),0)/st.length);
+  return `<div style="margin:6px 0 4px" class="flexc">${ctag(c)}<b class="small">${c?CERTS[c].region:'공통'} · ${cp}%</b></div>`+st.map(s=>{const ss=stStatus(s);return `<div class="hbar-row"><div class="nm" title="${esc(s.name)}">${esc(s.name)}</div><div class="bar ${ss==='완료'?'ok':''}"><i style="width:${sProg(s)}%;${ss==='지연'?'background:var(--bad)':''}"></i></div><span class="pct">${sProg(s)}%</span><span>${chip(ss)}</span></div>`}).join('')}).join(''):'<div class="empty">등록된 단계가 없습니다. <button class="lnk" onclick="go(\'stages\')">단계 추가하기</button></div>'}</div>
+ <div class="panel"><h3>✅ 인증 프로세스 위치</h3>${m.certs.map(c=>{const pi=procInfo(m,c);return `<div class="ctrack"><div class="flexc" style="margin-bottom:6px">${ctag(c)}<span class="small"><b>${esc(curStepName(m,c))}</b></span><span class="small muted" style="margin-left:auto">${pi.done}/${pi.total} (${pi.pct}%)</span></div>${miniTrack(m,c)}</div>`}).join('')||'<div class="empty">선택된 인증이 없습니다.</div>'}
+ <h3 style="margin-top:18px">📝 최근 메모</h3>${memos.length?memos.map(x=>`<div class="memo"><div class="mmh"><b>${esc(x.by)}</b>${chip(x.status||'-')}${ctag(x.cert)}<span>${esc(x.stage)}</span><span style="margin-left:auto">${esc(x.at)}</span></div>${esc(x.text).replace(/\n/g,'<br>')}</div>`).join(''):'<div class="empty">메모가 없습니다.</div>'}</div></div>`;
+}
+function miniTrack(m,c){return `<div class="track">${steps(c).map((p,i)=>{const s=m.proc[c][p.id];const cl=s.na?'na':s.done?'done':'';return `${i?`<span class="ln ${s.done?'done':''}"></span>`:''}<span class="dot ${cl} ${m.curStep[c]===p.id?'cur':''}" title="STEP ${i+1}. ${esc(p.name)}${s.na?' (해당없음)':s.done?' (완료)':''}" onclick="UI.procSel='${p.id}';openModel('${m.id}','process','${c}')">${s.done?'✓':i+1}</span>`}).join('')}</div>`}
+
+/* ---------- 단계·일정 관리 ---------- */
+function modelPicker(title,menu){return ph(title,'모델을 선택하세요')+(DB.models.length?`<div class="mcards">${DB.models.map(m=>{const p=mProg(m);return `<div class="mcard" onclick="openModel('${m.id}','${menu}')"><div class="flexc"><b style="flex:1">${esc(m.name)}</b>${chip(mState(m))}</div><div style="margin:6px 0 4px">${m.certs.map(ctag).join('')}</div><div class="small muted" style="margin-bottom:10px">${esc(m.category||'')} · 단계 ${m.stages.length}개</div><div class="flexc"><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="pct">${p}%</span></div></div>`}).join('')}</div>`:'<div class="panel empty">등록된 모델이 없습니다. <button class="lnk" onclick="openModelForm()">모델 추가</button></div>')}
+function viewStages(){
+ if(UI.model==='all')return modelPicker('단계·일정 관리','stages');
+ const m=M(UI.model);
+ const fc=UI.stageCert;const groups=[...m.certs,...(m.stages.some(s=>!s.cert)?['']:[])].filter(c=>fc==='all'||c===fc);
+ const row=(s,i)=>{const st=stStatus(s),last=s.memos[s.memos.length-1],days=s.start&&s.end?diffDays(s.start,s.end)+1:'';
+  return `<tr><td class="muted">${i+1}</td><td>${ctag(s.cert)}<b>${esc(s.name)}</b></td>
+  <td class="small">${esc(s.start||'-')} ~ ${esc(s.end||'-')}<div class="muted">${days?days+'일':''} ${s.start&&s.status!=='완료'&&daysFromToday(s.start)>=0?'· 시작 '+dday(s.start):''}</div></td>
+  <td class="small">${esc(s.assignee||'-')}<div class="muted">${esc(s.email||'')}</div></td>
+  <td><select style="width:92px" onchange="setStage('${m.id}','${s.id}','status',this.value)">${STATUS.map(x=>`<option ${s.status===x?'selected':''}>${x}</option>`).join('')}</select>${st==='지연'?'<div style="margin-top:3px">'+chip('지연')+'</div>':''}</td>
+  <td style="min-width:150px"><div class="flexc"><input type="range" min="0" max="100" step="5" value="${sProg(s)}" ${s.status==='완료'?'disabled':''} oninput="this.nextElementSibling.textContent=this.value+'%'" onchange="setStage('${m.id}','${s.id}','progress',+this.value)"><span class="pct">${sProg(s)}%</span></div></td>
+  <td class="small">${s.notifyDays??DB.mail.defaultDays}일 전<div>${s.notifiedAt?'<span class="chip c-ok">발송됨</span>':'<span class="muted">미발송</span>'}</div></td>
+  <td><button class="btn sm" onclick="openMemo('${m.id}','${s.id}')">📝 메모 ${s.memos.length}</button>${last?`<div class="lastmemo" title="${esc(last.text)}">${esc(last.text)}</div>`:''}</td>
+  <td style="white-space:nowrap"><button class="ib" title="위로" onclick="moveStage('${m.id}','${s.id}',-1)">▲</button><button class="ib" title="아래로" onclick="moveStage('${m.id}','${s.id}',1)">▼</button><button class="ib" title="수정" onclick="openStageForm('${m.id}','${s.id}')">✏️</button><button class="ib" title="삭제" onclick="delStage('${m.id}','${s.id}')">🗑️</button></td></tr>`};
+ const body=groups.map(c=>{const st=m.stages.filter(s=>s.cert===c);if(!st.length)return c?`<tr class="grp"><td colspan="9">${ctag(c)} ${c?CERTS[c].region:''} — 단계 없음 <button class="lnk" onclick="openTplForm('${m.id}','${c}')">표준 단계 생성</button></td></tr>`:'';
+  const cp=Math.round(st.reduce((a,s)=>a+sProg(s),0)/st.length);
+  return `<tr class="grp"><td colspan="9">${ctag(c)} ${c?CERTS[c].region+' 인증':'공통'} · ${st.length}개 단계 · 진행률 ${cp}%</td></tr>`+st.map(row).join('')}).join('');
+ const p=mProg(m);
+ const chips=`<div class="chips"><span class="fchip ${fc==='all'?'on':''}" onclick="UI.stageCert='all';rr()">전체</span>${m.certs.map(c=>`<span class="fchip ${fc===c?'on':''}" onclick="UI.stageCert='${c}';rr()">${c}</span>`).join('')}${m.stages.some(s=>!s.cert)?`<span class="fchip ${fc===''?'on':''}" onclick="UI.stageCert='';rr()">공통</span>`:''}</div>`;
+ return ph(`🗂️ ${esc(m.name)} – 단계·일정 관리`,`전체 진행률 <b>${p}%</b>`,`<button class="btn" onclick="openTplForm('${m.id}')">📋 인증 표준 단계 불러오기</button><button class="btn pri" onclick="openStageForm('${m.id}')">＋ 단계 추가</button>`)+
+ `<div class="panel"><div class="flexc" style="margin-bottom:12px"><div class="bar ${p>=100?'ok':''}" style="flex:1;height:12px"><i style="width:${p}%"></i></div><span class="pct">${p}%</span></div>${chips}
+ <div style="overflow-x:auto">${m.stages.length||m.certs.length?`<table class="rt"><thead><tr><th>No</th><th>인증 / 단계명</th><th>기간</th><th>담당자</th><th>상태</th><th>진행률</th><th>메일 알림</th><th>메모</th><th>관리</th></tr></thead><tbody>${body}</tbody></table>`:'<div class="empty">등록된 단계가 없습니다.</div>'}</div></div>
+ <div class="note">💡 단계와 기간은 직접 입력하거나, <b>인증 표준 단계 불러오기</b>로 인증별 기본 단계를 만든 뒤 수정하세요. 상태를 <b>완료</b>로 바꾸면 진행률이 100%가 되고, 종료일이 지났는데 완료되지 않은 단계는 자동으로 <b style="color:var(--bad)">지연</b> 표시됩니다.</div>`;
+}
+function setStage(mid,sid,k,val){const s=S(M(mid),sid);s[k]=val;if(k==='status'){if(val==='완료')s.progress=100;else if(val==='진행중'&&!+s.progress)s.progress=10}if(k==='progress'&&val>=100&&s.status!=='완료')s.status='완료';if(k==='progress'&&val>0&&s.status==='대기')s.status='진행중';save();rr()}
+function moveStage(mid,sid,d){const m=M(mid),i=m.stages.findIndex(s=>s.id===sid),cert=m.stages[i].cert;let j=i+d;while(j>=0&&j<m.stages.length&&m.stages[j].cert!==cert)j+=d;if(j<0||j>=m.stages.length)return;[m.stages[i],m.stages[j]]=[m.stages[j],m.stages[i]];save();rr()}
+function delStage(mid,sid){const m=M(mid),s=S(m,sid);if(!confirm(`'${s.name}' 단계를 삭제할까요? (메모 포함)`))return;m.stages=m.stages.filter(x=>x.id!==sid);save();rr()}
+function fillEmail(nameId,emailId){const p=DB.people.find(x=>x.name===v(nameId));if(p&&!v(emailId))document.getElementById(emailId).value=p.email}
+function certOpts(m,sel){return m.certs.map(c=>`<option value="${c}" ${sel===c?'selected':''}>${c} (${CERTS[c].region})</option>`).join('')+`<option value="" ${sel===''?'selected':''}>공통</option>`}
+function openStageForm(mid,sid){
+ const m=M(mid),dc=UI.stageCert!=='all'?UI.stageCert:(m.certs[0]||'');
+ const s=sid?S(m,sid):{cert:dc,name:'',start:'',end:'',assignee:m.owner||'',email:m.ownerEmail||'',status:'대기',progress:0,notifyDays:DB.mail.defaultDays};
+ if(!sid){const last=m.stages.filter(x=>x.cert===s.cert).pop();s.start=last&&last.end?addDays(last.end,1):(m.start||fmt(today()))}
+ modal(sid?'단계 수정':'단계 추가',`<div class="row2"><label>인증 종류<select id="f_cert">${certOpts(m,s.cert)}</select></label><label>단계명 *<input id="f_name" value="${esc(s.name)}" placeholder="예) EMC 시험"></label></div>
+ <div class="row3"><label>시작일 *<input type="date" id="f_start" value="${esc(s.start)}" onchange="calcDur()"></label><label>종료일 *<input type="date" id="f_end" value="${esc(s.end)}" onchange="calcDur()"></label><label>기간(일)<input type="number" id="f_dur" min="1" oninput="durToEnd()"></label></div>
+ <div class="row2"><label>담당자<input id="f_as" list="peopleList" value="${esc(s.assignee)}" onchange="document.getElementById('f_em').value='';fillEmail('f_as','f_em')"></label><label>알림 받을 이메일<input id="f_em" type="email" value="${esc(s.email)}" placeholder="name@company.com"></label></div>
+ <div class="row3"><label>상태<select id="f_st">${STATUS.map(x=>`<option ${s.status===x?'selected':''}>${x}</option>`).join('')}</select></label><label>진행률(%)<input type="number" id="f_pg" min="0" max="100" value="${sProg(s)}"></label><label>시작 며칠 전 알림<input type="number" id="f_nd" min="0" max="60" value="${s.notifyDays??DB.mail.defaultDays}"></label></div>
+ ${sid?'':`<label>첫 메모 (선택)<textarea id="f_memo" rows="2"></textarea></label>`}`,
+ `<button class="btn" onclick="closeModal()">취소</button><button class="btn pri" onclick="saveStage('${mid}','${sid||''}')">저장</button>`);
+ calcDur();
+}
+function calcDur(){const a=v('f_start'),b=v('f_end');if(a&&b)document.getElementById('f_dur').value=diffDays(a,b)+1}
+function durToEnd(){const a=v('f_start'),d=+v('f_dur');if(a&&d>0)document.getElementById('f_end').value=addDays(a,d-1)}
+function saveStage(mid,sid){
+ const m=M(mid),name=v('f_name'),start=v('f_start'),end=v('f_end');
+ if(!name||!start||!end)return alert('단계명, 시작일, 종료일을 입력하세요.');
+ if(pd(end)<pd(start))return alert('종료일이 시작일보다 빠릅니다.');
+ const data={cert:document.getElementById('f_cert').value,name,start,end,assignee:v('f_as'),email:v('f_em'),status:v('f_st'),progress:clamp(+v('f_pg')||0),notifyDays:clamp(+v('f_nd')||0,0,60)};
+ if(data.status==='완료')data.progress=100;
+ if(sid){const s=S(m,sid);if(s.start!==start||s.notifyDays!==data.notifyDays||s.email!==data.email)s.notifiedAt=null;Object.assign(s,data)}
+ else{const s={id:uid(),...data,memos:[],notifiedAt:null};const t=v('f_memo');if(t)s.memos.push({id:uid(),by:data.assignee||DB.auth.id,at:nowStr(),status:stStatus(s),text:t});
+  const li=m.stages.map(x=>x.cert).lastIndexOf(data.cert);if(li>=0)m.stages.splice(li+1,0,s);else m.stages.push(s)}
+ save();closeModal();rr();toast('저장되었습니다.');
+}
+function openTplForm(mid,cert){const m=M(mid);if(!m.certs.length)return alert('먼저 모델 수정에서 받을 인증을 선택하세요.');
+ const c0=cert||(UI.stageCert!=='all'&&UI.stageCert?UI.stageCert:m.certs[0]);
+ modal('인증 표준 단계 불러오기',`<div class="row2"><label>인증 종류<select id="t_cert" onchange="tplPrev()">${m.certs.map(c=>`<option value="${c}" ${c===c0?'selected':''}>${c} (${CERTS[c].region})</option>`).join('')}</select></label><label>시작일<input type="date" id="t_start" value="${esc(m.start||fmt(today()))}"></label></div>
+ <div id="t_prev" class="note" style="margin-bottom:12px"></div>
+ <div class="row3"><label>방식<select id="t_mode"><option value="append">기존 단계 뒤에 추가</option><option value="replace">이 인증의 기존 단계 교체</option></select></label><label>담당자<input id="t_as" list="peopleList" value="${esc(m.owner||'')}" onchange="document.getElementById('t_em').value='';fillEmail('t_as','t_em')"></label><label>이메일<input id="t_em" value="${esc(m.ownerEmail||'')}"></label></div>`,
+ `<button class="btn" onclick="closeModal()">취소</button><button class="btn pri" onclick="applyTpl('${mid}')">생성</button>`);tplPrev()}
+function tplPrev(){const c=v('t_cert');document.getElementById('t_prev').innerHTML=`<b>${c} 표준 단계</b> (입력한 시작일부터 순서대로 생성, 생성 후 수정 가능)<br>`+CERTS[c].tpl.map(([n,d],i)=>`${i+1}. ${n} (${d}일)`).join('<br>')}
+function applyTpl(mid){const m=M(mid),st=v('t_start'),c=v('t_cert');if(!st)return alert('시작일을 입력하세요.');
+ if(v('t_mode')==='replace'){const old=m.stages.filter(s=>s.cert===c);if(old.length&&!confirm(`${c} 인증의 기존 단계 ${old.length}개(메모 포함)가 삭제됩니다. 계속할까요?`))return;m.stages=m.stages.filter(s=>s.cert!==c)}
+ const ns=tplStages(c,st,v('t_as'),v('t_em'),DB.mail.defaultDays);const li=m.stages.map(x=>x.cert).lastIndexOf(c);if(li>=0)m.stages.splice(li+1,0,...ns);else m.stages.push(...ns);
+ save();closeModal();rr();toast(`${c} 표준 단계가 생성되었습니다.`)}
+
+/* ---------- 메모 ---------- */
+function openMemo(mid,sid){
+ const m=M(mid),s=S(m,sid);
+ const list=s.memos.slice().reverse().map(x=>`<div class="memo"><div class="mmh"><b>${esc(x.by)}</b>${chip(x.status||'-')}<span>${esc(x.at)}</span><button class="lnk" style="margin-left:auto" onclick="delMemo('${mid}','${sid}','${x.id}')">삭제</button></div>${esc(x.text).replace(/\n/g,'<br>')}</div>`).join('')||'<div class="empty">아직 메모가 없습니다.</div>';
+ modal(`📝 메모 – ${esc(m.name)} / ${ctag(s.cert)}${esc(s.name)}`,`<div class="small muted" style="margin-bottom:10px">현재 상태: ${chip(stStatus(s))} · 진행률 ${sProg(s)}% — 메모에는 작성 시점의 상태가 함께 기록됩니다.</div>
+ <div class="row2"><label>작성자<input id="mm_by" list="peopleList" value="${esc(s.assignee||'')}"></label><label>상태 기록<select id="mm_st">${['대기','진행중','완료','보류','지연'].map(x=>`<option ${stStatus(s)===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
+ <label>내용<textarea id="mm_text" rows="3" placeholder="진행 상황, 이슈, 결정 사항 등을 기록하세요."></textarea></label>
+ <div class="memolist">${list}</div>`,`<button class="btn" onclick="closeModal()">닫기</button><button class="btn pri" onclick="addMemo('${mid}','${sid}')">메모 추가</button>`);
+ setTimeout(()=>document.getElementById('mm_text')?.focus(),50);
+}
+function addMemo(mid,sid){const t=document.getElementById('mm_text').value.trim();if(!t)return alert('내용을 입력하세요.');const s=S(M(mid),sid);s.memos.push({id:uid(),by:v('mm_by')||DB.auth.id,at:nowStr(),status:v('mm_st'),text:t});save();rr();openMemo(mid,sid)}
+function delMemo(mid,sid,id){if(!confirm('메모를 삭제할까요?'))return;const s=S(M(mid),sid);s.memos=s.memos.filter(x=>x.id!==id);save();rr();openMemo(mid,sid)}
+
+/* ---------- 인증 프로세스 ---------- */
+function viewProcess(){
+ if(UI.model==='all'){
+  const c=CERTS[UI.cert]?UI.cert:'CE';const st=steps(c);const ms=DB.models.filter(m=>m.certs.includes(c));
+  const head=st.map((p,i)=>`<th title="${esc(p.name)}">S${i+1}</th>`).join('');
+  const rows=ms.map(m=>{const pi=procInfo(m,c);return `<tr class="click" onclick="openModel('${m.id}','process','${c}')"><td><b>${esc(m.name)}</b><div class="small muted">${pi.done}/${pi.total} 완료</div></td>${st.map(p=>{const s=m.proc[c][p.id],part=s.items.some(Boolean);let t=s.na?'<span class="n">N/A</span>':s.done?'<span class="y">✔</span>':part?'<span class="p">◐</span>':'<span class="n">–</span>';if(m.curStep[c]===p.id)t=`<span class="cur">★${s.done?'✔':''}</span>`;return `<td>${t}</td>`}).join('')}<td><div class="flexc"><div class="bar" style="flex:1"><i style="width:${pi.pct}%;background:${CERTS[c].color}"></i></div><span class="pct">${pi.pct}%</span></div></td></tr>`}).join('');
+  return ph('✅ 인증 프로세스','인증 종류를 선택하면 표준 절차와 모델별 체크 현황을 볼 수 있습니다')+certTabs(CERT_KEYS,c)+
+  `<div class="note" style="margin-bottom:14px">${ctag(c)} <b>${CERTS[c].region}</b> — ${esc(CERTS[c].desc)}</div>
+  <div class="panel">${procFlow(null,null,c)}</div>
+  <div class="panel"><h3>${ctag(c)} 모델 × 프로세스 체크 현황</h3><div style="overflow-x:auto">${ms.length?`<table class="mx"><thead><tr><th>모델</th>${head}<th style="min-width:140px">진행률</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="empty">${c} 인증을 선택한 모델이 없습니다. 모델 관리에서 인증을 선택하세요.</div>`}</div>
+  <div class="legend" style="margin-top:10px"><span><b style="color:var(--ok)">✔</b> 완료</span><span><b style="color:var(--warn)">◐</b> 일부 체크</span><span><b style="color:var(--accent)">★</b> 현재 단계</span><span>N/A 해당없음</span></div></div>`;
+ }
+ const m=M(UI.model);
+ if(!m.certs.length)return ph(`✅ ${esc(m.name)} – 인증 프로세스`,'')+`<div class="panel empty">받을 인증이 선택되지 않았습니다.<br><button class="btn pri" style="margin-top:10px" onclick="openModelForm('${m.id}')">인증 선택하기</button></div>`;
+ const c=m.certs.includes(UI.cert)?UI.cert:m.certs[0];UI.cert=c;
+ const sel=UI.procSel&&m.proc[c][UI.procSel]?UI.procSel:m.curStep[c];const pi=procInfo(m,c);
+ return ph(`✅ ${esc(m.name)} – 인증 프로세스`,`${c} 완료 ${pi.done}/${pi.total} (${pi.pct}%) · 현재: ${esc(curStepName(m,c))}`,`<button class="btn" onclick="openModelForm('${m.id}')">인증 추가/변경</button><button class="btn" onclick="resetProc('${m.id}','${c}')">${c} 초기화</button>`)+certTabs(m.certs,c,m)+
+ `<div class="panel"><h3>${ctag(c)} ${c} 인증 프로세스 도표 <span class="sp"></span><span class="small muted">□ 체크박스 클릭 = 단계 완료 체크 · 박스 클릭 = 상세/세부 항목</span></h3>${procFlow(m,sel,c)}</div>
+ <div class="panel">${procDetail(m,sel,c)}</div>`;
+}
+function procFlow(m,sel,c){
+ const st=steps(c),phases=[...new Set(st.map(p=>p.phase))];
+ return `<div class="flow">${phases.map((ph,pi)=>`${pi?'<div class="parrow">➜</div>':''}<div class="phase"><div class="phh" style="background:${PHASE_COLOR[ph]}">${ph}</div>
+ ${st.filter(p=>p.phase===ph).map((p,j)=>{const i=st.indexOf(p);if(!m)return `${j?'<div class="down">↓</div>':''}<div class="pnode" style="cursor:default;padding-left:12px" title="${esc(p.desc)}"><div class="pno">STEP ${i+1}</div><div class="pname">${esc(p.name)}</div><div class="psub">세부 ${p.items.length}개 항목${p.optional?' · <span class="popt">해당 시</span>':''}</div></div>`;
+  const s=m.proc[c][p.id],n=s.items.filter(Boolean).length;
+  return `${j?'<div class="down">↓</div>':''}<div class="pnode ${s.done?'done':''} ${m.curStep[c]===p.id?'cur':''} ${s.na?'na':''} ${sel===p.id?'sel':''}" onclick="UI.procSel='${p.id}';rr()">
+  <div class="pchk" title="완료 체크" onclick="event.stopPropagation();toggleProcDone('${m.id}','${c}','${p.id}')">${s.done?'✓':''}</div>
+  ${m.curStep[c]===p.id?'<span class="pcur">★ 현재</span>':''}<div class="pno">STEP ${i+1}</div><div class="pname">${esc(p.name)}</div>
+  <div class="psub">${s.na?'해당없음':`${n}/${p.items.length} 항목${s.date?' · '+s.date:''}`}${p.optional&&!s.na?' · <span class="popt">해당 시</span>':''}</div></div>`}).join('')}</div>`).join('')}</div>`;
+}
+function procDetail(m,pid,c){
+ const st=steps(c),p=st.find(x=>x.id===pid),s=m.proc[c][pid],i=st.indexOf(p);
+ return `<h3>${ctag(c)}<span class="chip" style="background:${PHASE_COLOR[p.phase]};color:#fff">${p.phase}</span> STEP ${i+1}. ${esc(p.name)} ${s.done?chip('완료'):''} ${m.curStep[c]===pid?'<span class="chip c-prog">★ 현재 단계</span>':''}</h3>
+ <div class="pdetail"><div><div class="small muted" style="margin-bottom:8px">${esc(p.desc)}</div>
+ ${p.items.map((it,k)=>`<label class="chk ${s.items[k]?'on':''}"><input type="checkbox" ${s.items[k]?'checked':''} ${s.na?'disabled':''} onchange="toggleProcItem('${m.id}','${c}','${pid}',${k})"><span>${esc(it)}</span></label>`).join('')}</div>
+ <div><div class="flexc" style="flex-wrap:wrap;margin-bottom:12px"><button class="btn pri" onclick="markCur('${m.id}','${c}','${pid}')">★ 현재 단계로 마크</button><button class="btn" onclick="toggleProcDone('${m.id}','${c}','${pid}')">${s.done?'완료 취소':'✓ 단계 완료 체크'}</button>
+ <label class="flexc" style="margin:0;color:var(--text)"><input type="checkbox" ${s.na?'checked':''} onchange="setProc('${m.id}','${c}','${pid}','na',this.checked)"> 해당없음</label></div>
+ <label>완료일<input type="date" value="${esc(s.date)}" onchange="setProc('${m.id}','${c}','${pid}','date',this.value)"></label>
+ <label>단계 메모<textarea rows="4" placeholder="시험소, 성적서·인증 번호, 이슈 등" onchange="setProc('${m.id}','${c}','${pid}','note',this.value)">${esc(s.note)}</textarea></label>
+ ${s.noteAt?`<div class="small muted">마지막 수정: ${esc(s.noteAt)}</div>`:''}
+ <div class="flexc" style="margin-top:8px">${i>0?`<button class="btn sm" onclick="UI.procSel='${st[i-1].id}';rr()">◀ 이전 단계</button>`:''}<span style="flex:1"></span>${i<st.length-1?`<button class="btn sm" onclick="UI.procSel='${st[i+1].id}';rr()">다음 단계 ▶</button>`:''}</div></div></div>`;
+}
+function toggleProcItem(mid,c,pid,k){const m=M(mid),s=m.proc[c][pid];s.items[k]=!s.items[k];if(s.items.every(Boolean)&&!s.done){s.done=true;s.date=s.date||fmt(today());advanceCur(m,c,pid)}else if(!s.items.every(Boolean)&&s.done){s.done=false}UI.procSel=pid;save();rr()}
+function toggleProcDone(mid,c,pid){const m=M(mid),s=m.proc[c][pid];s.done=!s.done;if(s.done){s.items=s.items.map(()=>true);s.date=s.date||fmt(today());s.na=false;advanceCur(m,c,pid)}else s.date='';UI.procSel=pid;save();rr()}
+function advanceCur(m,c,pid){if(m.curStep[c]!==pid)return;const st=steps(c);const nx=st.slice(st.findIndex(p=>p.id===pid)+1).find(p=>!m.proc[c][p.id].done&&!m.proc[c][p.id].na);if(nx)m.curStep[c]=nx.id}
+function markCur(mid,c,pid){M(mid).curStep[c]=pid;save();rr();toast('현재 단계로 마크했습니다.')}
+function setProc(mid,c,pid,k,val){const s=M(mid).proc[c][pid];s[k]=val;if(k==='note')s.noteAt=nowStr();if(k==='na'&&val){s.done=false}UI.procSel=pid;save();rr()}
+function resetProc(mid,c){if(!confirm(`이 모델의 ${c} 프로세스 체크를 모두 초기화할까요?`))return;const m=M(mid);m.proc[c]=newProc(c);m.curStep[c]=steps(c)[0].id;save();rr()}
+
+/* ---------- 타임라인 ---------- */
+function viewTimeline(){
+ const ms=(UI.model==='all'?DB.models:[M(UI.model)]).filter(m=>m.stages.some(s=>s.start&&s.end));
+ const title=ph('📅 일정 타임라인',UI.model==='all'?'전체 모델':esc(M(UI.model).name));
+ if(!ms.length)return title+'<div class="panel empty">기간이 입력된 단계가 없습니다.</div>';
+ const all=ms.flatMap(m=>m.stages.filter(s=>s.start&&s.end));
+ let min=pd(all.map(s=>s.start).sort()[0]),max=pd(all.map(s=>s.end).sort().pop());
+ min=new Date(min.getFullYear(),min.getMonth(),1);max=new Date(max.getFullYear(),max.getMonth()+1,0);
+ const t0=fmt(min),T=diffDays(t0,fmt(max))+1,pos=s=>diffDays(t0,s)/T*100;
+ let months='',vl='',d=new Date(min);
+ while(d<=max){const l=pos(fmt(d)),nx=new Date(d.getFullYear(),d.getMonth()+1,1);const w=(Math.min(diffDays(fmt(d),fmt(nx)),T))/T*100;months+=`<div style="left:${l}%;width:${w}%">${d.getFullYear()}.${d.getMonth()+1}</div>`;vl+=`<div class="gvl" style="left:${l}%"></div>`;d=nx}
+ const tp=today()>=min&&today()<=max?pos(fmt(today())):null;
+ const tl=tp!=null?`<div class="gtoday" style="left:${tp}%"><span>오늘</span></div>`:'';
+ const rows=ms.map(m=>{const sts=m.stages.filter(s=>s.start&&s.end);const a=sts.map(s=>s.start).sort()[0],b=sts.map(s=>s.end).sort().pop();
+  return `<div class="grow mrow"><div class="gl" onclick="openModel('${m.id}')" style="cursor:pointer">📦 ${esc(m.name)} <span class="small muted">${mProg(m)}%</span></div><div class="garea">${vl}${tl}<div class="gbar mb" style="left:${pos(a)}%;width:${(diffDays(a,b)+1)/T*100}%" title="${esc(m.name)} ${a}~${b}"><i style="width:${mProg(m)}%"></i></div></div></div>`+
+  sts.map(s=>{const st=stStatus(s);return `<div class="grow"><div class="gl" title="${esc(s.name)}">　${ctag(s.cert)}${esc(s.name)} <span class="muted">${esc(s.assignee||'')}</span></div><div class="garea">${vl}${tl}<div class="gbar ${ST_CLS[st]}" style="left:${pos(s.start)}%;width:${(diffDays(s.start,s.end)+1)/T*100}%;box-shadow:inset 3px 0 0 ${s.cert?CERTS[s.cert].color:'#8a93a6'}" title="[${s.cert||'공통'}] ${esc(s.name)}\n${s.start} ~ ${s.end}\n${st} ${sProg(s)}%" onclick="openStageForm('${m.id}','${s.id}')"><i style="width:${sProg(s)}%"></i></div></div></div>`}).join('')}).join('');
+ return title+`<div class="panel" style="overflow-x:auto"><div class="gantt"><div class="ghead"><div class="gl small muted" style="padding:8px">모델 / 인증 · 단계</div><div class="gmonths">${months}</div></div>${rows}</div>
+ <div class="legend" style="margin-top:12px">${['대기','진행중','완료','지연','보류'].map(k=>`<span><i class="sq ${ST_CLS[k]}"></i>${k}</span>`).join('')}<span>막대 안 진한 부분 = 진행률 · 막대 클릭 = 수정</span></div></div>`;
+}
+
+/* ---------- 메일 알림 ---------- */
+function mailText(m,s){const days=daysFromToday(s.start);const last=s.memos[s.memos.length-1];const cn=s.cert||'공통';
+ return{subject:`[${cn} 인증 알림] ${m.name} - '${s.name}' 단계 시작 ${days>0?days+'일 전':'당일'} (${s.start})`,
+ body:`${s.assignee||'담당자'}님, 제품 인증 일정 알림입니다.\n\n■ 모델: ${m.name}${m.code?' ('+m.code+')':''}\n■ 인증: ${cn}${s.cert?' ('+CERTS[s.cert].region+')':''}\n■ 단계: ${s.name}\n■ 기간: ${s.start} ~ ${s.end} (${diffDays(s.start,s.end)+1}일)\n■ 시작까지: ${dday(s.start)}\n■ 현재 상태: ${stStatus(s)} / 진행률 ${sProg(s)}%\n■ 모델 전체 진행률: ${mProg(m)}%${s.cert?'\n■ '+s.cert+' 프로세스 현재 단계: '+curStepName(m,s.cert):''}${last?'\n■ 최근 메모: '+last.text:''}\n\n일정에 맞춰 준비 부탁드립니다.\n- 제품 인증 관리 프로그램`}}
+async function sendOne(mid,sid,silent){
+ const m=M(mid),s=S(m,sid);if(!s.email){if(!silent)alert('이 단계에 담당자 이메일이 없습니다. 단계 수정에서 입력하세요.');return false}
+ const {subject,body}=mailText(m,s);const c=DB.mail;
+ if(c.method==='emailjs'){
+  if(!c.serviceId||!c.templateId||!c.publicKey){if(!silent)alert('설정 > 메일 설정에서 EmailJS 정보를 입력하세요.');return false}
+  try{if(!window.emailjs)await loadScript('https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js');
+   await emailjs.send(c.serviceId,c.templateId,{to_email:s.email,to_name:s.assignee||'',subject,message:body,from_name:c.fromName},{publicKey:c.publicKey});
+   s.notifiedAt=nowStr();save();if(!silent){rr();toast(`${s.email} 로 발송했습니다.`)}return true}
+  catch(e){if(!silent)alert('발송 실패: '+(e&&e.text||e&&e.message||e)+'\n인터넷 연결과 EmailJS 설정을 확인하세요.');return false}
+ }
+ location.href=`mailto:${encodeURIComponent(s.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+ setTimeout(()=>{if(confirm(`메일 프로그램(Outlook 등)이 열렸습니다.\n메일을 보낸 뒤 '확인'을 누르면 발송 완료로 기록됩니다.`)){s.notifiedAt=nowStr();save();rr()}},700);
+ return true;
+}
+function markSent(mid,sid,on){const s=S(M(mid),sid);s.notifiedAt=on?nowStr():null;save();rr()}
+async function sendAllDue(){const due=dueAlerts().filter(a=>!a.s.notifiedAt&&a.s.email);if(!due.length)return toast('발송할 알림이 없습니다.');
+ if(DB.mail.method!=='emailjs')return alert('일괄 자동 발송은 EmailJS 설정 시 가능합니다.\n메일 프로그램 방식은 각 항목의 [메일 보내기]를 눌러 주세요.');
+ let ok=0;for(const a of due){if(await sendOne(a.m.id,a.s.id,true))ok++}rr();toast(`${ok}/${due.length}건 발송 완료`)}
+async function checkAlertsOnLogin(){
+ if(sessionStorage.getItem('ceMgr.alertShown'))return;sessionStorage.setItem('ceMgr.alertShown','1');
+ const due=dueAlerts().filter(a=>!a.s.notifiedAt);if(!due.length)return;
+ if(DB.mail.method==='emailjs'&&DB.mail.autoSend){let ok=0;for(const a of due.filter(a=>a.s.email)){if(await sendOne(a.m.id,a.s.id,true))ok++}rr();toast(`일정 알림 메일 ${ok}건 자동 발송`);return}
+ modal('🔔 발송할 일정 알림이 있습니다',`<div class="small muted" style="margin-bottom:10px">시작일이 다가온 단계입니다. 담당자에게 알림 메일을 보내세요.</div><table><thead><tr><th>시작일</th><th>모델 / 단계</th><th>담당자</th><th></th></tr></thead><tbody>${due.map(({m,s})=>`<tr><td>${s.start} <span class="dd warn">${dday(s.start)}</span></td><td><b>${esc(m.name)}</b><div class="small">${ctag(s.cert)}${esc(s.name)}</div></td><td class="small">${esc(s.assignee||'-')}<div class="muted">${esc(s.email||'이메일 없음')}</div></td><td><button class="btn sm pri" onclick="closeModal();sendOne('${m.id}','${s.id}')">메일 보내기</button></td></tr>`).join('')}</tbody></table>`,
+ `<button class="btn" onclick="closeModal()">나중에</button><button class="btn pri" onclick="closeModal();go('alerts')">알림 화면으로</button>`);
+}
+function viewAlerts(){
+ const f=a=>UI.model==='all'||a.m.id===UI.model;
+ const due=dueAlerts().filter(f),up=upcoming(30).filter(f);
+ const c=DB.mail;
+ const dueRows=due.map(({m,s,trig})=>`<tr><td>${s.start}<div class="dd warn">${dday(s.start)}</div></td><td><b>${esc(m.name)}</b><div class="small">${ctag(s.cert)}${esc(s.name)}</div></td><td class="small">${esc(s.assignee||'-')}<div class="muted">${esc(s.email||'⚠ 이메일 없음')}</div></td><td class="small">${trig}부터</td>
+ <td>${s.notifiedAt?`<span class="chip c-ok">발송됨</span><div class="small muted">${esc(s.notifiedAt)}</div>`:'<span class="chip c-warn">미발송</span>'}</td>
+ <td style="white-space:nowrap"><button class="btn sm pri" onclick="sendOne('${m.id}','${s.id}')">✉ 메일 보내기</button> ${s.notifiedAt?`<button class="lnk" onclick="markSent('${m.id}','${s.id}',false)">미발송으로</button>`:`<button class="lnk" onclick="markSent('${m.id}','${s.id}',true)">발송완료 처리</button>`}</td></tr>`).join('');
+ const upRows=up.map(({m,s})=>`<tr><td>${s.start} <span class="dd">${dday(s.start)}</span></td><td>${esc(m.name)}</td><td>${ctag(s.cert)}${esc(s.name)}</td><td class="small">${esc(s.assignee||'-')} <span class="muted">${esc(s.email||'')}</span></td><td class="small">${s.notifyDays??c.defaultDays}일 전 (${addDays(s.start,-(s.notifyDays??c.defaultDays))})</td><td>${s.notifiedAt?chip('완료'):'<span class="muted small">예정</span>'}</td></tr>`).join('');
+ return ph('🔔 메일 알림',UI.model==='all'?'전체 모델':esc(M(UI.model).name),`<button class="btn" onclick="exportICS()">📆 일정(.ics) 내보내기</button><button class="btn pri" onclick="sendAllDue()">✉ 대기 알림 일괄 발송</button>`)+
+ `<div class="note" style="margin-bottom:16px">현재 발송 방식: <b>${c.method==='emailjs'?'EmailJS 자동 발송'+(c.autoSend?' (로그인 시 자동)':''):'메일 프로그램(Outlook 등) 열기'}</b> · <button class="lnk" onclick="go('settings')">설정 변경</button><br>
+ 각 단계의 <b>시작일 N일 전</b>부터 알림 대상이 됩니다. 프로그램에 로그인하면 발송할 알림을 자동으로 확인합니다.<br>
+ 📆 <b>일정(.ics) 내보내기</b>로 Outlook/구글 캘린더에 가져오면 프로그램을 열지 않아도 시작 전 미리알림을 받을 수 있습니다.</div>
+ <div class="panel"><h3>📮 발송 대상 (알림 기간 도래)</h3>${due.length?`<div style="overflow-x:auto"><table class="rt"><thead><tr><th>시작일</th><th>모델 / 단계</th><th>담당자</th><th>알림 시작</th><th>상태</th><th></th></tr></thead><tbody>${dueRows}</tbody></table></div>`:'<div class="empty">현재 발송 대상 알림이 없습니다.</div>'}</div>
+ <div class="panel"><h3>🗓️ 30일 내 시작 예정</h3>${up.length?`<div style="overflow-x:auto"><table class="rt"><thead><tr><th>시작일</th><th>모델</th><th>인증 / 단계</th><th>담당자</th><th>알림 예정일</th><th>알림</th></tr></thead><tbody>${upRows}</tbody></table></div>`:'<div class="empty">30일 내 시작 예정 일정이 없습니다.</div>'}</div>`;
+}
+function exportICS(){
+ const ms=UI.model==='all'?DB.models:[M(UI.model)];const ie=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');let L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cert Manager//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH'];let n=0;
+ ms.forEach(m=>m.stages.forEach(s=>{if(!s.start||!s.end||s.status==='완료')return;const nd=+(s.notifyDays??DB.mail.defaultDays);const {body}=mailText(m,s);const cn=s.cert||'공통';
+  L.push('BEGIN:VEVENT','UID:'+s.id+'@cert-manager','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+s.start.replace(/-/g,''),'DTEND;VALUE=DATE:'+addDays(s.end,1).replace(/-/g,''),'SUMMARY:'+ie(`[${cn}] ${m.name} - ${s.name}`),'DESCRIPTION:'+ie(body),
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie(`[${cn}] ${m.name} - ${s.name} 시작 ${nd}일 전`),'TRIGGER:'+(nd>0?`-P${nd-1}DT15H`:'PT9H'),'END:VALARM','END:VEVENT');n++}));
+ L.push('END:VCALENDAR');if(!n)return toast('내보낼 일정이 없습니다.');
+ download(`인증일정_${fmt(today())}.ics`,L.join('\r\n'),'text/calendar;charset=utf-8');toast(`${n}개 일정을 내보냈습니다.`);
+}
+
+/* ---------- 모델 관리 ---------- */
+function viewModels(){
+ const rows=DB.models.map(m=>{const p=mProg(m);return `<tr><td><b>${esc(m.name)}</b><div class="small muted">${esc(m.code||'')}</div></td><td>${esc(m.category||'')}</td><td>${m.certs.map(ctag).join('')||'<span class="muted small">없음</span>'}</td><td class="small">${esc(m.owner||'')}<div class="muted">${esc(m.ownerEmail||'')}</div></td><td class="small">${esc(m.start||'-')} ~ ${esc(m.target||'-')}</td><td>${chip(mState(m))}</td><td style="min-width:120px"><div class="flexc"><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="pct">${p}%</span></div></td>
+ <td style="white-space:nowrap"><button class="ib" onclick="openModel('${m.id}')" title="열기">📂</button><button class="ib" onclick="openModelForm('${m.id}')" title="수정">✏️</button><button class="ib" onclick="dupModel('${m.id}')" title="복제">📑</button><button class="ib" onclick="delModel('${m.id}')" title="삭제">🗑️</button></td></tr>`}).join('');
+ return ph('📦 모델 관리',`${DB.models.length}개 모델`,`<button class="btn pri" onclick="openModelForm()">＋ 모델 추가</button>`)+
+ `<div class="panel" style="overflow-x:auto">${DB.models.length?`<table class="rt"><thead><tr><th>모델명</th><th>제품군</th><th>받을 인증</th><th>책임자</th><th>기간</th><th>상태</th><th>진행률</th><th>관리</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="empty">등록된 모델이 없습니다.</div>'}</div>
+ <div class="panel"><h3>🏷️ 지원 인증 종류</h3>${CERT_KEYS.map(c=>`<div class="ctrack"><div class="flexc">${ctag(c)}<b>${CERTS[c].region}</b><span class="small muted">· 프로세스 ${steps(c).length}단계 · 표준 일정 ${CERTS[c].tpl.length}단계</span></div><div class="small muted" style="margin-top:4px">${esc(CERTS[c].desc)}</div></div>`).join('')}</div>`;
+}
+function openModelForm(id){
+ const m=id?M(id):{name:'',code:'',category:'',certs:['CE'],directives:['LVD','EMC','RoHS'],owner:'',ownerEmail:'',start:fmt(today()),target:'',status:'자동',note:''};
+ modal(id?'모델 정보 · 인증 수정':'새 모델 추가',`<div class="row2"><label>모델명 *<input id="m_name" value="${esc(m.name)}" placeholder="예) CAM-X200"></label><label>모델 코드 / 품번<input id="m_code" value="${esc(m.code)}"></label></div>
+ <label>받을 인증 선택 * <span class="small">(선택한 인증의 실제 프로세스가 자동 생성됩니다)</span>
+ <div class="certpick">${CERT_KEYS.map(c=>`<label class="cp ${m.certs.includes(c)?'on':''}" style="--cc:${CERTS[c].color}"><input type="checkbox" class="m_cert" value="${c}" ${m.certs.includes(c)?'checked':''} onchange="this.parentElement.classList.toggle('on',this.checked);certPrev()"> <b style="color:${CERTS[c].color}">${c}</b><small>${CERTS[c].region}</small></label>`).join('')}</div></label>
+ <div id="m_prev" class="cprev" style="margin-bottom:12px"></div>
+ <label class="flexc" style="color:var(--text)"><input type="checkbox" id="m_tpl" checked> ${id?'새로 추가한 인증의 표준 일정 단계도 자동 생성':'선택한 인증별 표준 일정 단계 자동 생성 (생성 후 수정 가능)'}</label>
+ <div class="row2"><label>제품군<input id="m_cat" value="${esc(m.category)}" placeholder="예) 네트워크 카메라"></label><label>상태<select id="m_st">${MSTATUS.map(x=>`<option ${m.status===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
+ <div class="row2"><label>인증 시작일<input type="date" id="m_start" value="${esc(m.start)}"></label><label>목표 완료일<input type="date" id="m_target" value="${esc(m.target)}"></label></div>
+ <div class="row2"><label>책임자<input id="m_owner" list="peopleList" value="${esc(m.owner)}" onchange="document.getElementById('m_mail').value='';fillEmail('m_owner','m_mail')"></label><label>책임자 이메일<input id="m_mail" value="${esc(m.ownerEmail)}"></label></div>
+ <label>CE 적용 지침/규정 (CE 선택 시)<div class="dirs">${DIRECTIVES.map(d=>`<label><input type="checkbox" class="m_dir" value="${d}" ${(m.directives||[]).includes(d)?'checked':''}> ${d}</label>`).join('')}</div></label>
+ <label>비고<textarea id="m_note" rows="2">${esc(m.note)}</textarea></label>`,
+ `<button class="btn" onclick="closeModal()">취소</button><button class="btn pri" onclick="saveModel('${id||''}')">저장</button>`,true);
+ certPrev();
+}
+function certPrev(){const sel=[...document.querySelectorAll('.m_cert:checked')].map(x=>x.value);const el=document.getElementById('m_prev');if(!el)return;
+ el.innerHTML=sel.length?sel.map(c=>`<div style="--cc:${CERTS[c].color}">${ctag(c)}<b>${CERTS[c].region}</b> — 생성될 프로세스 ${steps(c).length}단계: ${steps(c).map((p,i)=>`${i+1}.${esc(p.name)}`).join(' → ')}</div>`).join(''):'<div style="--cc:#d64545">받을 인증을 하나 이상 선택하세요.</div>'}
+function saveModel(id){
+ const name=v('m_name');if(!name)return alert('모델명을 입력하세요.');
+ const certs=[...document.querySelectorAll('.m_cert:checked')].map(x=>x.value);if(!certs.length)return alert('받을 인증을 하나 이상 선택하세요.');
+ if(v('m_start')&&v('m_target')&&pd(v('m_target'))<pd(v('m_start')))return alert('목표일이 시작일보다 빠릅니다.');
+ const gen=document.getElementById('m_tpl').checked;
+ const data={name,code:v('m_code'),category:v('m_cat'),status:v('m_st'),start:v('m_start'),target:v('m_target'),owner:v('m_owner'),ownerEmail:v('m_mail'),note:v('m_note'),directives:[...document.querySelectorAll('.m_dir:checked')].map(x=>x.value)};
+ let msg='저장되었습니다.';
+ if(id){const m=M(id);const removed=m.certs.filter(c=>!certs.includes(c)),added=certs.filter(c=>!m.certs.includes(c));
+  if(removed.length&&!confirm(`${removed.join(', ')} 인증을 제외하면 해당 인증의 프로세스 체크와 단계(메모 포함)가 삭제됩니다. 계속할까요?`))return;
+  Object.assign(m,data);m.certs=CERT_KEYS.filter(c=>certs.includes(c));
+  removed.forEach(c=>{delete m.proc[c];delete m.curStep[c]});m.stages=m.stages.filter(s=>!removed.includes(s.cert));
+  added.forEach(c=>{ensureCert(m,c);if(gen)m.stages.push(...tplStages(c,data.start||fmt(today()),data.owner,data.ownerEmail,DB.mail.defaultDays))});
+  if(added.length)msg=`${added.join(', ')} 인증 프로세스가 생성되었습니다.`;
+ }else{const m=newModel(data,CERT_KEYS.filter(c=>certs.includes(c)),gen);DB.models.push(m);UI.model=m.id;if(UI.menu==='models'||UI.menu==='settings')UI.menu='dashboard';msg=`${certs.join(', ')} 인증 프로세스가 생성되었습니다.`}
+ save();closeModal();render();toast(msg);
+}
+function dupModel(id){const m=JSON.parse(JSON.stringify(M(id)));m.id=uid();m.name+=' (복사본)';m.stages.forEach(s=>{s.id=uid();s.memos=[];s.notifiedAt=null;s.status='대기';s.progress=0});m.proc={};m.curStep={};m.certs.forEach(c=>ensureCert(m,c));DB.models.push(m);save();render();toast('모델을 복제했습니다.')}
+function delModel(id){const m=M(id);if(!confirm(`'${m.name}' 모델과 모든 단계·메모를 삭제할까요?`))return;DB.models=DB.models.filter(x=>x.id!==id);if(UI.model===id)UI.model='all';save();render()}
+
+/* ---------- 엑셀 출력 ---------- */
+function buildSheets(scope){
+ const ms=scope==='all'?DB.models:[M(scope)];
+ const s1=[['모델명','모델코드','제품군','받을 인증','책임자','책임자 이메일','상태','실적 진행률(%)','계획 진행률(%)','시작일','목표일','D-day','현재 진행 단계','인증별 프로세스 현재 단계','인증별 진행률','CE 적용 지침','비고']];
+ ms.forEach(m=>{const cs=curStage(m);s1.push([m.name,m.code||'',m.category||'',m.certs.join(', '),m.owner||'',m.ownerEmail||'',mState(m)+(mLate(m)?' (지연 있음)':''),mProg(m),mPlan(m)??'',m.start||'',m.target||'',m.target?dday(m.target):'',cs?`[${cs.cert||'공통'}] ${cs.name}`:'',m.certs.map(c=>`${c}: ${curStepName(m,c)}`).join('\n'),m.certs.map(c=>`${c} ${mProg(m,c)}%`).join(', '),m.certs.includes('CE')?(m.directives||[]).join(', '):'',m.note||''])});
+ const s2=[['모델명','인증','No','단계명','시작일','종료일','기간(일)','담당자','이메일','상태','진행률(%)','알림(시작 N일 전)','알림 발송일시','메모 수','최근 메모']];
+ ms.forEach(m=>{const cnt={};m.stages.forEach(s=>{const k=s.cert||'공통';cnt[k]=(cnt[k]||0)+1;const l=s.memos[s.memos.length-1];s2.push([m.name,k,cnt[k],s.name,s.start||'',s.end||'',s.start&&s.end?diffDays(s.start,s.end)+1:'',s.assignee||'',s.email||'',stStatus(s),sProg(s),s.notifyDays??DB.mail.defaultDays,s.notifiedAt||'',s.memos.length,l?l.text:''])})});
+ const s3=[['모델명','인증','단계명','작성 시 상태','작성자','작성일시','내용']];
+ ms.forEach(m=>m.stages.forEach(s=>s.memos.forEach(x=>s3.push([m.name,s.cert||'공통',s.name,x.status||'',x.by,x.at,x.text]))));
+ const s4=[['모델명','인증','STEP','구분','단계명','상태','세부 체크','완료일','현재 단계','단계 메모']];
+ ms.forEach(m=>m.certs.forEach(c=>steps(c).forEach((p,i)=>{const s=m.proc[c][p.id];const n=s.items.filter(Boolean).length;s4.push([m.name,c,i+1,p.phase,p.name,s.na?'해당없음':s.done?'완료':n?'진행':'미착수',`${n}/${p.items.length}`,s.date||'',m.curStep[c]===p.id?'★ 현재':'',s.note||''])})));
+ const s5=[['모델명','인증','STEP','구분','단계명','세부 체크 항목','체크']];
+ ms.forEach(m=>m.certs.forEach(c=>steps(c).forEach((p,i)=>{const s=m.proc[c][p.id];p.items.forEach((it,k)=>s5.push([m.name,c,i+1,p.phase,p.name,it,s.na?'N/A':s.items[k]?'☑':'☐']))})));
+ const used=scope==='all'?CERT_KEYS:CERT_KEYS.filter(c=>ms.some(m=>m.certs.includes(c)));
+ const s6=[['인증','지역','STEP','구분','단계명','설명','세부 체크 항목']];
+ used.forEach(c=>steps(c).forEach((p,i)=>p.items.forEach((it,k)=>s6.push([k?'':c,k?'':CERTS[c].region,k?'':i+1,k?'':p.phase,k?'':p.name+(p.optional?' (해당 시)':''),k?'':p.desc,it]))));
+ const s7=[['인증','지역','개요','No','표준 일정 단계','기본 기간(일)']];
+ used.forEach(c=>CERTS[c].tpl.forEach(([n,d],i)=>s7.push([i?'':c,i?'':CERTS[c].region,i?'':CERTS[c].desc,i+1,n,d])));
+ return [{name:'모델 현황',rows:s1,cols:[16,10,16,16,10,22,14,12,12,12,12,8,26,40,24,22,30]},{name:'단계 일정',rows:s2,cols:[16,7,5,26,12,12,8,10,22,8,10,12,16,8,40]},{name:'메모 이력',rows:s3,cols:[16,7,26,10,10,16,60]},
+ {name:'인증 프로세스 현황',rows:s4,cols:[16,7,6,7,32,10,9,12,9,36]},{name:'인증 프로세스 체크상세',rows:s5,cols:[16,7,6,7,32,50,6]},{name:'인증 프로세스(표준)',rows:s6,cols:[7,11,6,7,32,56,50]},{name:'인증 표준 일정',rows:s7,cols:[7,11,60,5,30,12]}];
+}
+async function exportExcel(){
+ const scope=v('x_scope')||'all';const sheets=buildSheets(scope);
+ const nm=(scope==='all'?'전체':M(scope).name).replace(/[\\/:*?"<>|]/g,'_');const fname=`인증관리_${nm}_${fmt(today())}`;
+ try{if(!window.XLSX)await loadScript('xlsx.full.min.js').catch(()=>loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'));
+  const wb=XLSX.utils.book_new();sheets.forEach(sh=>{const ws=XLSX.utils.aoa_to_sheet(sh.rows);ws['!cols']=sh.cols.map(w=>({wch:w}));ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:0,c:sh.rows[0].length-1}})};XLSX.utils.book_append_sheet(wb,ws,sh.name.slice(0,31))});
+  const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});await download(fname+'.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));toast('엑셀(.xlsx) 파일을 만들었습니다.');
+ }catch(e){exportXML(sheets,fname);toast('오프라인 모드: 엑셀 호환(.xls) 파일로 저장했습니다.')}
+}
+function exportXML(sheets,fname){
+ const xe=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'&#10;');
+ let x='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="h"><Font ss:Bold="1"/><Interior ss:Color="#DDE7FF" ss:Pattern="Solid"/></Style><Style ss:ID="w"><Alignment ss:Vertical="Top" ss:WrapText="1"/></Style></Styles>';
+ sheets.forEach(sh=>{x+=`<Worksheet ss:Name="${xe(sh.name.slice(0,31))}"><Table>`+sh.cols.map(w=>`<Column ss:Width="${w*6.5}"/>`).join('')+sh.rows.map((r,i)=>'<Row>'+r.map(c=>`<Cell ss:StyleID="${i?'w':'h'}"><Data ss:Type="${typeof c==='number'?'Number':'String'}">${xe(c)}</Data></Cell>`).join('')+'</Row>').join('')+'</Table></Worksheet>'});
+ download(fname+'.xls',x+'</Workbook>','application/vnd.ms-excel');
+}
+function viewExport(){
+ return ph('📤 엑셀 출력 · 백업','')+
+ `<div class="panel"><h3>📗 엑셀 파일로 출력</h3><div class="row2" style="max-width:640px"><label>출력 범위<select id="x_scope"><option value="all">전체 모델</option>${DB.models.map(m=>`<option value="${m.id}" ${UI.model===m.id?'selected':''}>${esc(m.name)} (${m.certs.join(', ')})</option>`).join('')}</select></label><div style="padding-top:20px"><button class="btn pri" onclick="exportExcel()">📥 엑셀 다운로드</button></div></div>
+ <div class="note">엑셀 파일에 다음 7개 시트가 포함됩니다.<br>① 모델 현황 ② 단계 일정 ③ 메모 이력 ④ 인증 프로세스 현황(모델·인증·단계별 상태) ⑤ 인증 프로세스 체크상세(세부 항목별 ☑/☐) ⑥ 인증 프로세스(표준 절차: CE·KC·FCC·CCC·UL) ⑦ 인증 표준 일정<br>인터넷 연결 시 .xlsx로, 오프라인이면 엑셀에서 열리는 .xls 형식으로 저장됩니다.</div></div>
+ <div class="panel"><h3>💾 데이터 백업 / 복원</h3><div class="small muted" style="margin-bottom:12px">데이터는 이 PC의 브라우저에 저장됩니다. 다른 PC에서 이어서 쓰려면 백업 파일을 저장해 가져가서 <b>복원</b>하세요.</div>
+ <div class="flexc" style="flex-wrap:wrap"><button class="btn" onclick="backup()">⬇ 백업 파일(.json) 저장</button><label class="btn" style="margin:0;color:var(--text)">⬆ 백업 파일 복원<input type="file" accept=".json" style="display:none" onchange="restore(this)"></label></div></div>`;
+}
+function backup(){download(`인증관리_백업_${fmt(today())}.json`,JSON.stringify(DB,null,1),'application/json');toast('백업 파일을 저장했습니다.')}
+function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.models)throw 0;if(!confirm('현재 데이터를 백업 파일 내용으로 바꿀까요?'))return;localStorage.setItem(LS_KEY,JSON.stringify(d));load();UI.model='all';render();toast('복원되었습니다.')}catch(e){alert('올바른 백업 파일이 아닙니다.')}};r.readAsText(f)}
+
+/* ---------- 설정 ---------- */
+function viewSettings(){
+ const c=DB.mail;
+ return ph('⚙️ 설정','')+(IS_STANDALONE?'':`<div class="panel"><h3>📲 모바일 앱 설치</h3><div class="small muted" style="margin-bottom:10px">휴대폰 홈 화면에 설치하면 아이콘을 눌러 앱처럼 전체 화면으로 실행됩니다. (https 주소로 열었을 때)</div><button class="btn pri" onclick="installApp()">홈 화면에 앱 설치</button></div>`)+
+ `<div class="panel"><h3>👥 담당자 관리 <span class="sp"></span><button class="btn sm pri" onclick="addPerson()">＋ 담당자 추가</button></h3>
+ <table><thead><tr><th>이름</th><th>이메일</th><th>부서</th><th></th></tr></thead><tbody>${DB.people.map(p=>`<tr><td><input value="${esc(p.name)}" onchange="setPerson('${p.id}','name',this.value)"></td><td><input value="${esc(p.email)}" onchange="setPerson('${p.id}','email',this.value)"></td><td><input value="${esc(p.dept||'')}" onchange="setPerson('${p.id}','dept',this.value)"></td><td><button class="ib" onclick="delPerson('${p.id}')">🗑️</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">담당자가 없습니다.</td></tr>'}</tbody></table>
+ <div class="small muted" style="margin-top:8px">등록된 담당자는 단계 입력 시 자동완성되고 이메일이 자동으로 채워집니다.</div></div>
+ <div class="panel"><h3>✉️ 메일 알림 설정</h3>
+ <div class="row2" style="max-width:700px"><label>발송 방식<select id="c_method" onchange="document.getElementById('ejs').style.display=this.value==='emailjs'?'block':'none'"><option value="mailto" ${c.method==='mailto'?'selected':''}>메일 프로그램 열기 (Outlook 등, 설정 불필요)</option><option value="emailjs" ${c.method==='emailjs'?'selected':''}>EmailJS 자동 발송 (무료 계정 필요)</option></select></label>
+ <label>기본 알림 시점 (시작 N일 전)<input type="number" id="c_days" min="0" max="60" value="${c.defaultDays}"></label></div>
+ <div id="ejs" style="display:${c.method==='emailjs'?'block':'none'};max-width:700px"><div class="row3"><label>Service ID<input id="c_sid" value="${esc(c.serviceId)}"></label><label>Template ID<input id="c_tid" value="${esc(c.templateId)}"></label><label>Public Key<input id="c_pk" value="${esc(c.publicKey)}"></label></div>
+ <div class="row2"><label>보내는 사람 이름<input id="c_from" value="${esc(c.fromName)}"></label><label class="flexc" style="padding-top:22px;color:var(--text)"><input type="checkbox" id="c_auto" ${c.autoSend?'checked':''}> 로그인 시 대상 알림 자동 발송</label></div>
+ <div class="note">EmailJS 설정 방법: ① emailjs.com 무료 가입 → ② Email Services에서 회사 메일(Outlook/Gmail 등) 연결 → ③ Email Templates에서 템플릿 생성 후 <b>To Email</b> 칸에 <code>{{to_email}}</code>, 제목에 <code>{{subject}}</code>, 본문에 <code>{{message}}</code> 입력 → ④ Service ID · Template ID · Public Key(Account 메뉴)를 위에 입력</div></div>
+ <div style="margin-top:12px" class="flexc"><button class="btn pri" onclick="saveMail()">메일 설정 저장</button><button class="btn" onclick="testMail()">테스트 메일</button></div></div>
+ <div class="panel"><h3>🔐 계정 (로그인 정보)</h3><div class="row3" style="max-width:700px"><label>아이디<input id="a_id" value="${esc(DB.auth.id)}"></label><label>현재 비밀번호<input type="password" id="a_old"></label><label>새 비밀번호<input type="password" id="a_new" placeholder="변경 시에만 입력"></label></div>
+ <div class="flexc" style="flex-wrap:wrap"><button class="btn pri" onclick="saveAuth()">계정 저장</button><button class="btn" onclick="resetPwIn()">기본값(camera / qwe123)으로 초기화</button></div></div>
+ <div class="panel"><h3>🗑️ 데이터 초기화</h3><div class="small muted" style="margin-bottom:10px">모든 모델·단계·메모를 삭제합니다. 먼저 [엑셀 출력·백업]에서 백업하세요.</div><button class="btn red" onclick="resetAll()">전체 데이터 삭제</button></div>`;
+}
+function addPerson(){DB.people.push({id:uid(),name:'새 담당자',email:'',dept:''});save();rr()}
+function setPerson(id,k,val){DB.people.find(p=>p.id===id)[k]=val.trim();save();document.getElementById('peopleList').innerHTML=DB.people.map(p=>`<option value="${esc(p.name)}">${esc(p.email)}</option>`).join('')}
+function delPerson(id){if(!confirm('담당자를 삭제할까요? (단계에 입력된 담당자 정보는 유지됩니다)'))return;DB.people=DB.people.filter(p=>p.id!==id);save();rr()}
+function saveMail(){Object.assign(DB.mail,{method:v('c_method'),defaultDays:clamp(+v('c_days')||0,0,60),serviceId:v('c_sid'),templateId:v('c_tid'),publicKey:v('c_pk'),fromName:v('c_from')||'제품 인증 관리',autoSend:!!document.getElementById('c_auto')?.checked});save();rr();toast('메일 설정을 저장했습니다.')}
+async function testMail(){saveMail();const to=prompt('테스트 메일을 받을 주소를 입력하세요:',DB.people[0]?.email||'');if(!to)return;const c=DB.mail;
+ if(c.method!=='emailjs'){location.href=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent('[인증 관리] 테스트 메일')}&body=${encodeURIComponent('메일 알림 테스트입니다.')}`;return}
+ try{if(!window.emailjs)await loadScript('https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js');await emailjs.send(c.serviceId,c.templateId,{to_email:to,to_name:'',subject:'[인증 관리] 테스트 메일',message:'EmailJS 메일 알림 설정이 정상입니다.',from_name:c.fromName},{publicKey:c.publicKey});alert('테스트 메일을 발송했습니다.')}catch(e){alert('발송 실패: '+(e&&e.text||e&&e.message||e))}}
+function saveAuth(){const id=v('a_id'),old=document.getElementById('a_old').value,nw=document.getElementById('a_new').value;if(!id)return alert('아이디를 입력하세요.');if(old!==DB.auth.pw)return alert('현재 비밀번호가 올바르지 않습니다.');DB.auth.id=id;if(nw){if(nw.length<4)return alert('새 비밀번호는 4자 이상으로 입력하세요.');DB.auth.pw=nw}save();rr();toast('계정 정보를 저장했습니다.')}
+function resetAll(){if(!confirm('정말 모든 데이터를 삭제할까요? 되돌릴 수 없습니다.'))return;DB.models=[];save();UI.model='all';render();toast('초기화되었습니다.')}
+
+/* ---------- modal ---------- */
+function modal(title,body,foot,wide){document.getElementById('modal').innerHTML=`<div class="mbg" onmousedown="if(event.target===this)closeModal()"><div class="mbox ${wide?'wide':''}"><div class="mh">${title}<button class="x" onclick="closeModal()">✕</button></div><div class="mb">${body}</div><div class="mf">${foot}</div></div></div>`}
+function closeModal(){document.getElementById('modal').innerHTML=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+const VIEWS={dashboard:viewDashboard,stages:viewStages,process:viewProcess,timeline:viewTimeline,alerts:viewAlerts,models:viewModels,export:viewExport,settings:viewSettings};
+/* ---------- PWA (모바일 앱) ---------- */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+const IS_STANDALONE=!!window.AndroidApp||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+/* Android 앱 뒤로가기 버튼 처리 */
+function appBack(){if(document.querySelector('#modal .mbg')){closeModal();return true}if(!loggedIn())return false;if(UI.menu!=='dashboard'){go('dashboard');return true}if(UI.model!=='all'){selModel('all');return true}return false}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+function installItem(){return IS_STANDALONE?'':`<div class="sheet-item" onclick="installApp()"><span>📲</span><span style="flex:1">홈 화면에 앱 설치</span><span class="muted">›</span></div>`}
+async function installApp(){if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;closeModal();return}
+ const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const warn=location.protocol==='https:'||location.hostname==='localhost'?'':'<br><br>⚠ 앱 설치는 <b>https://</b> 주소로 열었을 때만 됩니다. 함께 드린 설치 안내를 참고하세요.';
+ modal('📲 홈 화면에 앱 설치',`<div class="note" style="font-size:13px">${ios?'<b>iPhone (Safari)</b><br>하단의 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b>':'<b>Android (Chrome)</b><br>오른쪽 위 <b>⋮ 메뉴</b> → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>'}<br>홈 화면의 <b>인증관리</b> 아이콘으로 앱처럼 실행됩니다.${warn}</div>`,`<button class="btn pri" onclick="closeModal()">확인</button>`)}
+
+load();render();if(loggedIn())setTimeout(checkAlertsOnLogin,400);
+</script>
+</body>
+</html>
