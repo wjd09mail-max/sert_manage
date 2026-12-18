@@ -640,12 +640,12 @@ function viewModelDash(m){
  const p=mProg(m),pl=mPlan(m),r=mRange(m);
  const memos=m.stages.flatMap(s=>s.memos.map(x=>({...x,stage:s.name,cert:s.cert}))).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,6);
  const groups=[...m.certs,...(m.stages.some(s=>!s.cert)?['']:[])];
- return ph(`${esc(m.name)}`,`${esc(m.category||'')} ${m.code?'· '+esc(m.code):''}`,`<button class="btn" onclick="openModelForm('${m.id}')">✏️ 모델·인증 수정</button><button class="btn" onclick="go('stages')">🗂️ 단계 관리</button><button class="btn pri" onclick="go('process')">✅ 인증 프로세스</button>`)+
+ return ph(`${esc(m.name)}`,`${esc(m.category||'')} ${m.code?'· '+esc(m.code):''}`,`${m.asana?`<button class="btn" onclick="openAsanaImport('${m.id}')">🔄 Asana 다시 가져오기</button>`:''}<button class="btn" onclick="openModelForm('${m.id}')">✏️ 모델·인증 수정</button><button class="btn" onclick="go('stages')">🗂️ 단계 관리</button><button class="btn pri" onclick="go('process')">✅ 인증 프로세스</button>`)+
  `<div class="panel"><div class="mhead"><div class="ring" style="--p:${p}"><span>${p}%<small>실적 진행률</small></span></div>
  <div class="minfo"><div><span>상태</span>${chip(mState(m))} ${mLate(m)?chip('지연'):''}</div><div><span>계획 진행률(경과일 기준)</span><b>${pl??'-'}%</b> ${pl!=null?(p>=pl?'<span class="chip c-ok">정상</span>':'<span class="chip c-bad">'+(pl-p)+'%p 지연</span>'):''}</div>
  <div><span>받을 인증</span>${m.certs.map(ctag).join('')||'-'}</div>
  <div><span>기간</span>${esc(r.start||'-')} ~ ${esc(r.end||'-')}</div><div><span>목표일</span>${esc(m.target||'-')} <span class="dd ${m.target&&daysFromToday(m.target)<0?'bad':''}">${m.target?dday(m.target):''}</span></div>
- <div><span>책임자</span>${esc(m.owner||'-')} <span class="small muted">${esc(m.ownerEmail||'')}</span></div>
+ <div><span>책임자</span>${esc(m.owner||'-')} <span class="small muted">${esc(m.ownerEmail||'')}</span></div>${m.asana?`<div><span>Asana 연동</span>${m.asana.url?`<a href="${esc(m.asana.url)}" target="_blank" rel="noopener">Asana에서 열기</a>`:'파일 가져오기'} <span class="small muted">${esc(m.asana.importedAt||'')}</span></div>`:''}
  ${m.certs.includes('CE')?`<div style="grid-column:1/-1"><span>CE 적용 지침</span>${(m.directives||[]).map(d=>`<span class="tag">${esc(d)}</span>`).join('')||'-'}</div>`:''}</div></div>
  ${m.note?`<div class="note" style="margin-top:12px">📌 ${esc(m.note)}</div>`:''}</div>
  <div class="grid2"><div class="panel"><h3>📊 인증·단계별 진행률</h3>
@@ -663,7 +663,7 @@ function viewStages(){
  const m=M(UI.model);
  const fc=UI.stageCert;const groups=[...m.certs,...(m.stages.some(s=>!s.cert)?['']:[])].filter(c=>fc==='all'||c===fc);
  const row=(s,i)=>{const st=stStatus(s),last=s.memos[s.memos.length-1],days=s.start&&s.end?diffDays(s.start,s.end)+1:'';
-  return `<tr><td class="muted">${i+1}</td><td>${ctag(s.cert)}<b>${esc(s.name)}</b></td>
+  return `<tr><td class="muted">${i+1}</td><td>${ctag(s.cert)}<b>${esc(s.name)}</b>${s.asanaGid?' <span class="tag" title="Asana에서 가져온 단계">Asana</span>':''}${s.section?`<div class="small muted">${esc(s.section)}</div>`:''}</td>
   <td class="small">${esc(s.start||'-')} ~ ${esc(s.end||'-')}<div class="muted">${days?days+'일':''} ${s.start&&s.status!=='완료'&&daysFromToday(s.start)>=0?'· 시작 '+dday(s.start):''}</div></td>
   <td class="small">${esc(s.assignee||'-')}<div class="muted">${esc(s.email||'')}</div></td>
   <td><select style="width:92px" onchange="setStage('${m.id}','${s.id}','status',this.value)">${STATUS.map(x=>`<option ${s.status===x?'selected':''}>${x}</option>`).join('')}</select>${st==='지연'?'<div style="margin-top:3px">'+chip('지연')+'</div>':''}</td>
@@ -863,7 +863,7 @@ function exportICS(){
 function viewModels(){
  const rows=DB.models.map(m=>{const p=mProg(m);return `<tr><td><b>${esc(m.name)}</b><div class="small muted">${esc(m.code||'')}</div></td><td>${esc(m.category||'')}</td><td>${m.certs.map(ctag).join('')||'<span class="muted small">없음</span>'}</td><td class="small">${esc(m.owner||'')}<div class="muted">${esc(m.ownerEmail||'')}</div></td><td class="small">${esc(m.start||'-')} ~ ${esc(m.target||'-')}</td><td>${chip(mState(m))}</td><td style="min-width:120px"><div class="flexc"><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="pct">${p}%</span></div></td>
  <td style="white-space:nowrap"><button class="ib" onclick="openModel('${m.id}')" title="열기">📂</button><button class="ib" onclick="openModelForm('${m.id}')" title="수정">✏️</button><button class="ib" onclick="dupModel('${m.id}')" title="복제">📑</button><button class="ib" onclick="delModel('${m.id}')" title="삭제">🗑️</button></td></tr>`}).join('');
- return ph('📦 모델 관리',`${DB.models.length}개 모델`,`<button class="btn pri" onclick="openModelForm()">＋ 모델 추가</button>`)+
+ return ph('📦 모델 관리',`${DB.models.length}개 모델`,`<button class="btn" onclick="openAsanaImport()">📥 Asana 가져오기</button><button class="btn pri" onclick="openModelForm()">＋ 모델 추가</button>`)+
  `<div class="panel" style="overflow-x:auto">${DB.models.length?`<table class="rt"><thead><tr><th>모델명</th><th>제품군</th><th>받을 인증</th><th>책임자</th><th>기간</th><th>상태</th><th>진행률</th><th>관리</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="empty">등록된 모델이 없습니다.</div>'}</div>
  <div class="panel"><h3>🏷️ 지원 인증 종류</h3>${CERT_KEYS.map(c=>`<div class="ctrack"><div class="flexc">${ctag(c)}<b>${CERTS[c].region}</b><span class="small muted">· 프로세스 ${steps(c).length}단계 · 표준 일정 ${CERTS[c].tpl.length}단계</span></div><div class="small muted" style="margin-top:4px">${esc(CERTS[c].desc)}</div></div>`).join('')}</div>`;
 }
@@ -982,6 +982,158 @@ function closeModal(){document.getElementById('modal').innerHTML=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 const VIEWS={dashboard:viewDashboard,stages:viewStages,process:viewProcess,timeline:viewTimeline,alerts:viewAlerts,models:viewModels,export:viewExport,settings:viewSettings};
+/* ---------- 📥 Asana 가져오기 (토큰 직접 연결 · CSV · JSON) ---------- */
+const ASANA_API='https://app.asana.com/api/1.0', ASANA_KEY='ceMgr.asana';
+let ASN={projects:[],norm:null,target:null};
+function asanaConf(){try{return JSON.parse(localStorage.getItem(ASANA_KEY)||'{}')}catch(e){return{}}}
+function asanaSaveConf(c){try{localStorage.setItem(ASANA_KEY,JSON.stringify(c))}catch(e){}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function isoToLocal(s){if(!s)return '';const d=new Date(s);if(isNaN(d))return String(s);const z=n=>String(n).padStart(2,'0');return fmt(d)+' '+z(d.getHours())+':'+z(d.getMinutes())}
+function normDate(s){s=String(s||'').trim();if(!s)return '';let m;
+ if(m=s.match(/^(\d{4})[-./]\s*(\d{1,2})[-./]\s*(\d{1,2})/))return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+ if(m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+ const d=new Date(s);return isNaN(d)?'':fmt(d)}
+function detectCerts(s){const t=String(s||'').toUpperCase(),r=[],w=k=>new RegExp('(^|[^A-Z])'+k+'([^A-Z]|$)').test(t);
+ if(w('CE'))r.push('CE');if(w('KC'))r.push('KC');if(/FCC/.test(t))r.push('FCC');if(w('CCC'))r.push('CCC');if(w('UL'))r.push('UL');return r}
+async function asanaGet(path,params){
+ const tok=unob(asanaConf().tok||'');if(!tok)throw new Error('Asana 토큰을 입력하세요.');
+ let url=ASANA_API+path+(params?'?'+new URLSearchParams(params):'');const out=[];
+ while(url){let r;
+  try{r=await fetch(url,{headers:{Authorization:'Bearer '+tok,Accept:'application/json'}})}
+  catch(e){throw new Error('Asana 서버에 연결할 수 없습니다. 인터넷 연결을 확인하세요. 계속 안 되면 [파일 가져오기(CSV)]를 이용하세요.')}
+  if(r.status===429){await sleep((+r.headers.get('Retry-After')||5)*1000);continue}
+  if(r.status===401)throw new Error('토큰이 올바르지 않거나 만료되었습니다.');
+  if(r.status===403)throw new Error('권한이 없습니다. (회사 Asana 관리자가 개인 토큰 사용을 제한했을 수 있습니다)');
+  if(r.status===404)throw new Error('프로젝트를 찾을 수 없습니다. (권한이 없거나 삭제됨)');
+  if(!r.ok)throw new Error('Asana 오류 '+r.status);
+  const j=await r.json();if(!Array.isArray(j.data))return j.data;out.push(...j.data);
+  url=j.next_page&&j.next_page.uri?j.next_page.uri:null}
+ return out}
+function openAsanaImport(modelId){
+ ASN.target=modelId?M(modelId):null;const c=asanaConf();
+ const re=ASN.target&&ASN.target.asana;
+ modal('📥 Asana 프로젝트 가져오기',`
+ <div class="ctabs" style="margin-bottom:12px"><div class="ctab on" id="at_tok" style="--cc:#f06a6a" onclick="asanaTab('tok')">🔑 Asana 직접 연결</div><div class="ctab" id="at_file" style="--cc:#f06a6a" onclick="asanaTab('file')">📄 파일 가져오기 (CSV·JSON)</div></div>
+ <div id="ap_tok">
+  <div class="note" style="margin-bottom:10px">Asana <b>개인 액세스 토큰</b>으로 프로젝트를 바로 불러옵니다.<br>발급: Asana 오른쪽 위 프로필 → <b>설정 → 앱 → 개발자 앱 관리</b> (또는 app.asana.com/0/my-apps) → <b>+ 새 액세스 토큰 생성</b> → 복사<br>※ 토큰은 이 기기에만 저장되며 클라우드로 올라가지 않습니다.</div>
+  <div class="flexc" style="align-items:flex-end"><label style="flex:1;margin:0">개인 액세스 토큰<input id="as_tok" type="password" value="${c.tok?'••••••••':''}" placeholder="2/1234…" onfocus="if(this.value==='••••••••')this.value=''"></label><button class="btn pri" onclick="asanaLoadProjects()">프로젝트 목록</button></div>
+  <div id="as_plist" style="margin-top:12px">${re&&re.gid&&!String(re.gid).startsWith('csv:')&&c.tok?`<button class="btn pri" onclick="asanaFetchProject('${esc(re.gid)}')">🔄 '${esc(re.name)}' 다시 가져오기</button>`:''}</div>
+ </div>
+ <div id="ap_file" style="display:none">
+  <div class="note" style="margin-bottom:10px">Asana 프로젝트 화면 → 프로젝트 이름 옆 <b>▼</b> → <b>내보내기/인쇄 → CSV</b>로 받은 파일을 선택하세요.<br>Claude가 만들어 드린 <b>Asana 데이터 파일(.json)</b>도 여기서 불러옵니다.<br>※ CSV에는 댓글이 포함되지 않습니다.</div>
+  <label>파일 선택<input type="file" accept=".csv,.json,text/csv,application/json" onchange="asanaFile(this)"></label>
+ </div>
+ <div id="as_msg" class="small" style="margin-top:8px;min-height:18px"></div>`,`<button class="btn" onclick="closeModal()">닫기</button>`,true);
+}
+function asanaTab(t){['tok','file'].forEach(k=>{document.getElementById('at_'+k).classList.toggle('on',k===t);document.getElementById('ap_'+k).style.display=k===t?'block':'none'})}
+function asanaMsg(t,bad){const e=document.getElementById('as_msg');if(e){e.style.color=bad?'var(--bad)':'var(--muted)';e.textContent=t}}
+function asanaTakeToken(){const el=document.getElementById('as_tok');const t=el?el.value.trim():'';if(t&&t!=='••••••••'){const c=asanaConf();c.tok=ob(t);asanaSaveConf(c)}}
+async function asanaLoadProjects(){
+ asanaTakeToken();asanaMsg('Asana에 연결하는 중…');
+ try{const me=await asanaGet('/users/me',{opt_fields:'name,workspaces.name'});
+  let ps=[];for(const w of me.workspaces||[]){asanaMsg(`'${w.name}' 프로젝트 목록을 불러오는 중…`);
+   const l=await asanaGet('/projects',{workspace:w.gid,archived:'false',limit:'100',opt_fields:'name,modified_at'});l.forEach(x=>{x.ws=w.name});ps=ps.concat(l)}
+  ps.sort((a,b)=>String(b.modified_at||'').localeCompare(String(a.modified_at||'')));ASN.projects=ps;
+  asanaMsg(`${me.name} 님으로 연결됨 · 프로젝트 ${ps.length}개`);
+  document.getElementById('as_plist').innerHTML=`<label>프로젝트 검색<input id="as_q" placeholder="이름 일부 입력 (예: 7031, CE)" oninput="asanaFilter()"></label>
+   <label class="flexc" style="color:var(--text);margin:-2px 0 8px"><input type="checkbox" id="as_cm" checked> 댓글도 메모로 가져오기 (작업이 많으면 시간이 걸립니다)</label>
+   <div id="as_pl" style="max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px"></div>`;asanaFilter();
+ }catch(e){asanaMsg(e.message,true)}}
+function asanaFilter(){const q=(v('as_q')||'').toLowerCase();const l=ASN.projects.filter(p=>!q||p.name.toLowerCase().includes(q)).slice(0,200);
+ document.getElementById('as_pl').innerHTML=l.map(p=>`<div class="sheet-item" style="font-size:13px;padding:10px 12px" onclick="asanaFetchProject('${p.gid}')"><span style="flex:1">${esc(p.name)}<div class="small muted">${esc(p.ws||'')}${DB.models.some(m=>m.asana&&m.asana.gid===p.gid)?' · <b style="color:var(--accent)">이미 가져온 프로젝트 (갱신)</b>':''}</div></span><span class="muted">›</span></div>`).join('')||'<div class="empty">검색 결과가 없습니다.</div>'}
+async function asanaFetchProject(gid){
+ asanaTakeToken();const withC=document.getElementById('as_cm')?document.getElementById('as_cm').checked:true;
+ try{asanaMsg('프로젝트 정보를 불러오는 중…');
+  const pj=await asanaGet('/projects/'+gid,{opt_fields:'name,notes,due_on,start_on,owner.name,owner.email'});
+  asanaMsg('작업 목록을 불러오는 중…');
+  const ts=await asanaGet('/tasks',{project:gid,limit:'100',opt_fields:'name,start_on,due_on,completed,assignee.name,assignee.email,notes,memberships.section.name,memberships.project.gid,parent'});
+  const tasks=ts.map(t=>{const mb=(t.memberships||[]).find(x=>x.project&&x.project.gid===gid);return{gid:t.gid,name:t.name||'(제목 없음)',section:mb&&mb.section&&!/^untitled section$|^\(no section\)$/i.test(mb.section.name)?mb.section.name:'',start:t.start_on||'',due:t.due_on||'',completed:!!t.completed,assignee:t.assignee?{name:t.assignee.name||'',email:t.assignee.email||''}:null,notes:(t.notes||'').trim(),parent:t.parent?t.parent.gid:'',comments:[]}}).filter(t=>t.name.trim()&&!/:$/.test(t.name.trim()));
+  if(withC){let i=0;const q=tasks.slice();const worker=async()=>{while(q.length){const t=q.shift();i++;asanaMsg(`댓글을 불러오는 중… (${i}/${tasks.length})`);
+    try{const st=await asanaGet('/tasks/'+t.gid+'/stories',{limit:'100',opt_fields:'resource_subtype,text,created_at,created_by.name'});
+     t.comments=st.filter(s=>s.resource_subtype==='comment_added'&&s.text).map(s=>({id:s.gid,by:s.created_by?s.created_by.name:'Asana',at:s.created_at||'',text:s.text}))}catch(e){}}};
+   await Promise.all([worker(),worker(),worker()])}
+  asanaPreview({via:'api',project:{gid,name:pj.name,notes:pj.notes||'',due_on:pj.due_on||'',start_on:pj.start_on||'',owner:pj.owner?{name:pj.owner.name||'',email:pj.owner.email||''}:null},tasks});
+ }catch(e){asanaMsg(e.message,true)}}
+function parseCSV(text){const rows=[];let row=[],f='',q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}
+ if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+function csvToNorm(text,fileName){
+ const rows=parseCSV(text.replace(/^\uFEFF/,''));if(rows.length<2)throw new Error('CSV에 작업이 없습니다.');
+ const H=rows[0].map(x=>x.trim().toLowerCase());
+ const col=(...names)=>{for(const n of names){const i=H.indexOf(n.toLowerCase());if(i>=0)return i}return -1};
+ const C={id:col('Task ID','작업 ID'),name:col('Name','이름','작업 이름'),sec:col('Section/Column','섹션/열','섹션'),asg:col('Assignee','담당자'),em:col('Assignee Email','담당자 이메일'),
+  st:col('Start Date','시작일','시작 날짜'),due:col('Due Date','마감일','마감 날짜'),done:col('Completed At','완료 날짜','완료일'),notes:col('Notes','메모','설명'),proj:col('Projects','프로젝트'),par:col('Parent task','Parent Task','상위 작업')};
+ if(C.name<0)throw new Error('Asana CSV 형식이 아닙니다. ("Name" 열이 없음)');
+ const g=(r,i)=>i>=0?(r[i]||'').trim():'';
+ const body=rows.slice(1);let pname='';for(const r of body){const pv=g(r,C.proj);if(pv){pname=pv.split(',')[0].trim();break}}
+ if(!pname)pname=(fileName||'Asana 프로젝트').replace(/\.[^.]+$/,'');
+ const tasks=body.map((r,i)=>({gid:g(r,C.id)||('row'+i),name:g(r,C.name),section:g(r,C.sec),start:normDate(g(r,C.st)),due:normDate(g(r,C.due)),completed:!!g(r,C.done),
+  assignee:g(r,C.asg)?{name:g(r,C.asg),email:g(r,C.em)}:null,notes:g(r,C.notes),parent:g(r,C.par),comments:[]})).filter(t=>t.name);
+ return{via:'csv',project:{gid:'csv:'+pname,name:pname,notes:'',due_on:'',start_on:'',owner:null},tasks}}
+function asanaFile(inp){const f=inp.files[0];if(!f)return;asanaMsg('파일을 읽는 중…');
+ const rd=new FileReader();rd.onload=()=>{try{
+   let text=new TextDecoder('utf-8').decode(rd.result);
+   if(text.includes('\uFFFD')){try{text=new TextDecoder('euc-kr').decode(rd.result)}catch(e){}}
+   let norm;
+   if(/\.json$/i.test(f.name)||/^\s*\{/.test(text)){const j=JSON.parse(text);if(!j.project||!Array.isArray(j.tasks))throw new Error('Asana 데이터 파일 형식이 아닙니다. (전체 백업 파일은 [엑셀 출력·백업 → 백업 파일 복원]을 이용하세요)');norm=Object.assign({via:'json'},j)}
+   else norm=csvToNorm(text,f.name);
+   asanaPreview(norm)}catch(e){asanaMsg(e.message,true)}};
+ rd.readAsArrayBuffer(f)}
+function asanaPreview(norm){
+ ASN.norm=norm;const pj=norm.project,top=norm.tasks.filter(t=>!t.parent),subs=norm.tasks.length-top.length;
+ const ex=ASN.target||DB.models.find(m=>m.asana&&(m.asana.gid===pj.gid||m.asana.name===pj.name));
+ const det=detectCerts(pj.name);const pre=ex?ex.certs:(det.length?det:[]);
+ const done=top.filter(t=>t.completed).length,cm=top.reduce((a,t)=>a+(t.comments||[]).length,0);
+ const ds=top.flatMap(t=>[t.start,t.due]).filter(Boolean).sort();
+ const ppl=[...new Set(top.map(t=>t.assignee&&t.assignee.name).filter(Boolean))];
+ modal('📥 가져오기 확인',`
+ ${ex?`<div class="note" style="margin-bottom:10px;border-color:#9fb8ef">🔄 기존 모델 <b>${esc(ex.name)}</b>을(를) Asana 내용으로 <b>갱신</b>합니다. 프로그램에서 직접 추가한 단계와 메모, 인증 프로세스 체크는 그대로 유지됩니다.</div>`:''}
+ <label>모델 이름<input id="ai_name" value="${esc(ex?ex.name:pj.name)}"></label>
+ <div class="cards" style="grid-template-columns:repeat(4,1fr);margin-bottom:12px">${card('작업(단계)',top.length,'개','prog')}${card('완료',done,'개','ok')}${card('댓글→메모',cm,'개','')}${card('담당자',ppl.length,'명','')}</div>
+ <div class="small muted" style="margin-bottom:10px;line-height:1.7">기간: ${ds[0]||'-'} ~ ${ds[ds.length-1]||'-'}${subs?` · 하위 작업 ${subs}개는 제외`:''}<br>담당자: ${esc(ppl.join(', ')||'-')}</div>
+ <label>받을 인증 ${det.length?'<span class="small">(프로젝트 이름에서 자동 인식)</span>':'<span class="small" style="color:var(--warn)">(이름에서 인식되지 않음 – 선택하세요)</span>'}
+ <div class="certpick">${CERT_KEYS.map(c=>`<label class="cp ${pre.includes(c)?'on':''}" style="--cc:${CERTS[c].color}"><input type="checkbox" class="ai_cert" value="${c}" ${pre.includes(c)?'checked':''} onchange="this.parentElement.classList.toggle('on',this.checked)"> <b style="color:${CERTS[c].color}">${c}</b><small>${CERTS[c].region}</small></label>`).join('')}</div></label>
+ <div style="max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:4px"><table><thead><tr><th>작업</th><th>기간</th><th>담당</th><th>상태</th></tr></thead><tbody>${top.slice(0,80).map(t=>`<tr><td>${esc(t.name)}${t.section?`<div class="small muted">${esc(t.section)}</div>`:''}</td><td class="small">${esc(t.start||'')}${t.due?' ~ '+esc(t.due):''}</td><td class="small">${esc(t.assignee?t.assignee.name:'')}</td><td>${t.completed?chip('완료'):'<span class="small muted">미완료</span>'}</td></tr>`).join('')}${top.length>80?`<tr><td colspan="4" class="small muted">… 외 ${top.length-80}개</td></tr>`:''}</tbody></table></div>`,
+ `<button class="btn" onclick="closeModal()">취소</button><button class="btn pri" onclick="asanaDoImport()">${ex?'갱신하기':'가져오기'}</button>`,true)}
+function asanaDoImport(){
+ const norm=ASN.norm;if(!norm)return;const certs=[...document.querySelectorAll('.ai_cert:checked')].map(x=>x.value);
+ const name=v('ai_name')||norm.project.name;
+ if(!certs.length&&!confirm('인증을 선택하지 않았습니다. 인증 없이 가져올까요? (나중에 모델 수정에서 선택할 수 있습니다)'))return;
+ const r=asanaApply(norm,certs,name);closeModal();UI.model=r.m.id;UI.menu='stages';UI.stageCert='all';render();
+ toast(`${r.isNew?'가져오기':'갱신'} 완료: 단계 ${r.added}개 추가, ${r.updated}개 갱신`)}
+function asanaApply(norm,certs,name){
+ const pj=norm.project;
+ let m=ASN.target||DB.models.find(x=>x.asana&&(x.asana.gid===pj.gid||x.asana.name===pj.name));const isNew=!m;
+ if(!m){m=newModel({name,code:'',category:'',directives:[],owner:pj.owner?pj.owner.name:'',ownerEmail:pj.owner?pj.owner.email:'',start:'',target:pj.due_on||'',status:'자동',note:''},CERT_KEYS.filter(c=>certs.includes(c)),false);DB.models.push(m)}
+ else{m.name=name;certs.forEach(c=>{if(!m.certs.includes(c)){m.certs.push(c);ensureCert(m,c)}});m.certs=CERT_KEYS.filter(c=>m.certs.includes(c))}
+ delete m.sample;
+ const isApi=!String(pj.gid).startsWith('csv:');
+ m.asana={gid:pj.gid,name:pj.name,via:norm.via,importedAt:nowStr(),url:isApi?'https://app.asana.com/0/'+pj.gid:''};
+ if(pj.notes&&!m.note)m.note=pj.notes.slice(0,500);if(pj.due_on)m.target=pj.due_on;
+ if(pj.owner&&pj.owner.name&&!m.owner){m.owner=pj.owner.name;m.ownerEmail=pj.owner.email||''}
+ const tasks=norm.tasks.filter(t=>!t.parent);let added=0,updated=0;const keep=[];
+ tasks.forEach(t=>{let s=m.stages.find(x=>x.asanaGid===String(t.gid));
+  const start=t.start||t.due||'',end=t.due||t.start||'';
+  const d=detectCerts(t.name+' '+(t.section||'')).find(c=>m.certs.includes(c));const cert=d||(m.certs.length===1?m.certs[0]:'');
+  if(!s){s={id:uid(),asanaGid:String(t.gid),cert,name:'',start:'',end:'',assignee:'',email:'',status:'대기',progress:0,notifyDays:DB.mail.defaultDays,memos:[],notifiedAt:null};added++}else updated++;
+  if(s.start!==start)s.notifiedAt=null;
+  s.name=t.name;s.start=start;s.end=end;s.section=t.section||'';
+  if(t.assignee&&t.assignee.name){s.assignee=t.assignee.name;s.email=t.assignee.email||s.email||((DB.people.find(p=>p.name===t.assignee.name)||{}).email||'')}
+  if(t.completed){s.status='완료';s.progress=100}
+  else if(s.status==='완료'){s.status='진행중';s.progress=Math.min(+s.progress||0,90)}
+  else if(s.status==='대기'&&start&&pd(start)<=today()){s.status='진행중';if(!+s.progress)s.progress=10}
+  if(t.notes){const id='as-n-'+t.gid;let n=s.memos.find(x=>x.id===id);if(!n){n={id,by:'Asana 설명',at:nowStr(),status:'',text:''};s.memos.unshift(n)}n.text=t.notes}
+  (t.comments||[]).forEach(c=>{const id='as-c-'+c.id;if(!s.memos.some(x=>x.id===id))s.memos.push({id,by:c.by||'Asana',at:isoToLocal(c.at),status:'',text:c.text})});
+  keep.push(s)});
+ const gone=m.stages.filter(s=>s.asanaGid&&!keep.includes(s)), local=m.stages.filter(s=>!s.asanaGid);
+ m.stages=[...keep,...gone,...local];
+ const ss=m.stages.map(s=>s.start).filter(Boolean).sort(),ee=m.stages.map(s=>s.end).filter(Boolean).sort();
+ if(!m.start)m.start=ss[0]||'';if(!m.target)m.target=ee[ee.length-1]||'';
+ tasks.forEach(t=>{const a=t.assignee;if(a&&a.name&&!DB.people.some(p=>p.name===a.name||(a.email&&p.email===a.email)))DB.people.push({id:uid(),name:a.name,email:a.email||'',dept:'Asana'})});
+ save();return{m,isNew,added,updated}}
+
 /* ---------- ☁️ 클라우드 동기화 (Firebase Firestore) ---------- */
 const CLOUD_KEY='ceMgr.cloud', WS='main';
 const CLOUD={on:false,db:null,auth:null,user:null,unsub:[],status:'off',msg:'',lastSent:{},metaSent:'',triedAuto:false,pendingRender:false,pendingRemote:null};
