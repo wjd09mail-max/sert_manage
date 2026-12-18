@@ -14,10 +14,13 @@ import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+
+import androidx.webkit.WebViewAssetLoader;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -30,6 +33,10 @@ import java.io.OutputStream;
 public class MainActivity extends Activity {
 
     private static final int REQ_FILE = 1001;
+    /** 앱 내부 파일을 https 주소로 제공 (Firebase 로그인·오프라인 저장소가 정상 동작하도록) */
+    private static final String HOST = "appassets.androidplatform.net";
+    private static final String START_URL = "https://" + HOST + "/assets/www/index.html";
+    private WebViewAssetLoader assetLoader;
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
 
@@ -47,14 +54,23 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
 
+        assetLoader = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
+
         web.addJavascriptInterface(new Bridge(), "AndroidApp");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                return assetLoader.shouldInterceptRequest(request.getUrl());
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 String scheme = uri.getScheme();
-                if ("file".equals(scheme)) return false;
+                if (HOST.equals(uri.getHost())) return false;
                 try {
                     Intent i = "mailto".equals(scheme)
                             ? new Intent(Intent.ACTION_SENDTO, uri)
@@ -88,7 +104,7 @@ public class MainActivity extends Activity {
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState);
         } else {
-            web.loadUrl("file:///android_asset/www/index.html");
+            web.loadUrl(START_URL);
         }
     }
 
