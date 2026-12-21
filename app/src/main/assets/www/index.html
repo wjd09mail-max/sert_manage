@@ -7,11 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="인증관리">
+<meta name="apple-mobile-web-app-title" content="리얼개발매니저">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<title>제품 인증 관리 프로그램 (CE·KC·FCC·CCC·UL)</title>
+<title>리얼개발매니저</title>
 <style>
 :root{--bg:#f2f4f8;--panel:#fff;--line:#e2e6ee;--text:#1c2333;--muted:#6b7385;--side:#13203b;--side2:#1e2e52;--accent:#2f6fed;--accentb:#e8f0ff;
 --ok:#1f9d55;--okb:#e2f6e9;--warn:#d98200;--warnb:#fff3da;--bad:#d64545;--badb:#fde7e7;--hold:#7a7f8c;--holdb:#eef0f3;--wait:#8a93a6;--waitb:#f0f2f6}
@@ -43,7 +43,7 @@ label>input,label>select,label>textarea{margin-top:4px}
 .side{width:220px;flex-shrink:0;background:var(--side);color:#c9d3ea;display:flex;flex-direction:column}
 .brand{padding:18px 18px 16px;display:flex;gap:10px;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)}
 .brand .logo{width:34px;height:34px;font-size:12px;margin:0;background:var(--accent)}
-.brand b{color:#fff;font-size:15px;display:block}.brand small{font-size:10.5px;opacity:.7}
+.brand b{color:#fff;font-size:15px;display:block}.brand small{font-size:10px;opacity:.75;white-space:nowrap;letter-spacing:-.3px}
 .menu{padding:10px 8px;flex:1;overflow:auto}
 .mi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:2px;font-size:14px}
 .mi:hover{background:var(--side2)}
@@ -191,6 +191,7 @@ tr.grp td{background:#f7f9fc;font-weight:700;font-size:12px}
 .mcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}
 .mcard:hover{border-color:#9fb8ef}
 .certpick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 4px}
+.cpsep{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--text);margin:4px 0 -2px}
 .cp{border:2px solid var(--line);border-radius:8px;padding:9px 10px;cursor:pointer;color:var(--text);margin:0;display:block;font-size:12px}
 .cp b{font-size:15px}.cp small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 .cp.on{border-color:var(--cc);background:#f6f8fd}
@@ -202,6 +203,51 @@ tr.grp td{background:#f7f9fc;font-weight:700;font-size:12px}
 .certrow{display:grid;grid-template-columns:70px 1fr 44px 90px;gap:10px;align-items:center;padding:7px 0;font-size:13px}
 @media (max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.grid2,.pdetail{grid-template-columns:1fr}.minfo{grid-template-columns:repeat(2,1fr)}.certpick{grid-template-columns:repeat(3,1fr)}}
 .bnav,.mtop{display:none}
+main.chatmain{padding:0;overflow:hidden}
+.chatwrap{display:flex;height:100%;background:#fff}
+.clist{width:330px;flex-shrink:0;border-right:1px solid var(--line);overflow:auto}
+.clhead{padding:14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.croom{flex:1;display:flex;flex-direction:column;min-width:0;background:#b9cbdc}
+.chead{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chead b{font-size:15px}
+.cmsgs{flex:1;overflow:auto;padding:10px 14px}
+.cin{display:flex;gap:8px;align-items:flex-end;padding:8px 10px;background:#fff;border-top:1px solid var(--line)}
+.cin textarea{resize:none;max-height:140px;border-radius:18px;padding:9px 14px;line-height:1.4}
+.cin .attach{font-size:22px;cursor:pointer;padding:4px 6px;margin:0;color:var(--muted)}
+.cin .send{border-radius:18px;padding:9px 16px}
+.msg{display:flex;gap:6px;margin:3px 0;align-items:flex-end}
+.msg.me{justify-content:flex-end}
+.msg .col{display:flex;flex-direction:column;max-width:72%}
+.msg.me .col{align-items:flex-end}
+.msg .who{font-size:12px;color:#2c3444;margin:8px 0 3px 2px}
+.msg .bub{background:#fff;border-radius:4px 14px 14px 14px;padding:8px 11px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word;color:#1c2333}
+.msg.me .bub{background:#fee500;border-radius:14px 4px 14px 14px}
+.msg .bub.media{padding:4px;background:#fff}
+.msg .bub.del{color:#8a93a6;font-style:italic}
+.msg .meta{font-size:10px;color:#3d4757;display:flex;flex-direction:column;gap:1px;white-space:nowrap;align-items:flex-start}
+.msg.me .meta{align-items:flex-end}
+.msg .unr{color:#c77700;font-weight:800;font-size:11px}
+.msg .mdel{border:0;background:none;cursor:pointer;font-size:10px;color:#3d4757;opacity:0;padding:0}
+.msg:hover .mdel{opacity:.8}
+.sysmsg{text-align:center;margin:10px 0}.sysmsg span{background:rgba(40,50,70,.28);color:#fff;font-size:11px;padding:3px 11px;border-radius:10px;display:inline-block}
+.bub img{max-width:240px;max-height:320px;border-radius:10px;display:block;cursor:zoom-in}
+.bub video{max-width:300px;max-height:360px;border-radius:10px;display:block;background:#000}
+.fcard{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;min-width:190px;padding:6px 8px}
+.fcard .fi{font-size:28px}.fcard small{display:block;color:var(--muted)}
+.upl{background:#fff;border-radius:10px;padding:8px 11px;font-size:12px;min-width:200px}
+.rm{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #f0f2f6;cursor:pointer;align-items:center}
+.rm:hover,.rm.on{background:#f3f7ff}
+.rm .av{width:42px;height:42px;border-radius:15px;background:var(--accentb);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.rm .rb{flex:1;min-width:0}
+.rm .rn{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm .rp{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.rm .rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:11px;color:var(--muted)}
+.ub{background:var(--bad);color:#fff;border-radius:10px;font-size:11px;padding:1px 7px;font-weight:700}
+.inv{margin:10px 12px 0;padding:10px 12px;border-radius:10px;background:#fff8e1;border:1px solid #f1d27a;font-size:13px;line-height:1.5}
+.codein{font-size:34px!important;letter-spacing:16px;text-align:center;font-weight:800;padding:10px!important}
+.codebox{font-size:30px;font-weight:800;letter-spacing:10px;text-align:center;background:#f7f9fc;border:1px dashed #b9c2d3;border-radius:10px;padding:10px;margin:6px 0 10px}
+.cback{display:none;border:0;background:none;font-size:26px;cursor:pointer;padding:0 6px 0 0;line-height:1}
+.pchk{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid #f0f2f6;margin:0;color:var(--text);font-size:13px;cursor:pointer}
 .cloudbar{padding:9px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:12px}
 .cloudst{cursor:pointer;white-space:nowrap;font-weight:600}
 .cloudbar .cloudst{display:inline-flex;gap:5px;align-items:center;background:rgba(255,255,255,.95);padding:3px 9px;border-radius:10px}
@@ -255,6 +301,13 @@ tr.grp td{background:#f7f9fc;font-weight:700;font-size:12px}
  .rt tr.grp{background:#eef2f9;padding:8px 12px}
  .rt .lastmemo{max-width:100%;flex-basis:100%}
  .panel h3 .sp~.small{display:none}
+ main.chatmain{padding:0 0 calc(66px + env(safe-area-inset-bottom))}
+ .clist{width:100%;border:0}
+ .chatwrap.open .clist{display:none}
+ .chatwrap:not(.open) .croom{display:none}
+ .cback{display:inline-block}
+ .msg .mdel{opacity:.6}
+ .msg .col{max-width:80%}
  .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
  .gantt{min-width:640px}.ghead,.grow{grid-template-columns:150px 1fr}
  .donut{width:130px;height:130px}
@@ -323,9 +376,29 @@ This typically indicates that your device does not have a healthy Internet conne
 
 
 </script>
+<script>/* firebase-storage-compat.js (Firebase JS SDK 11.10.0, Apache-2.0) */
+((e,t)=>{"object"==typeof exports&&"undefined"!=typeof module?t(require("@firebase/app-compat"),require("@firebase/app")):"function"==typeof define&&define.amd?define(["@firebase/app-compat","@firebase/app"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).firebase,e.firebase.INTERNAL.modularAPIs)})(this,function(it,at){try{!(function(){function L(e){return e&&"object"==typeof e&&"default"in e?e:{default:e}}let M=L(it),B=function(t){var r=[];let s=0;for(let n=0;n<t.length;n++){let e=t.charCodeAt(n);e<128?r[s++]=e:(e<2048?r[s++]=e>>6|192:(55296==(64512&e)&&n+1<t.length&&56320==(64512&t.charCodeAt(n+1))?(e=65536+((1023&e)<<10)+(1023&t.charCodeAt(++n)),r[s++]=e>>18|240,r[s++]=e>>12&63|128):r[s++]=e>>12|224,r[s++]=e>>6&63|128),r[s++]=63&e|128)}return r},F={byteToCharMap_:null,charToByteMap_:null,byteToCharMapWebSafe_:null,charToByteMapWebSafe_:null,ENCODED_VALS_BASE:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",get ENCODED_VALS(){return this.ENCODED_VALS_BASE+"+/="},get ENCODED_VALS_WEBSAFE(){return this.ENCODED_VALS_BASE+"-_."},HAS_NATIVE_SUPPORT:"function"==typeof atob,encodeByteArray(r,e){if(!Array.isArray(r))throw Error("encodeByteArray takes an array as a parameter");this.init_();var s=e?this.byteToCharMapWebSafe_:this.byteToCharMap_,n=[];for(let u=0;u<r.length;u+=3){var i=r[u],a=u+1<r.length,o=a?r[u+1]:0,l=u+2<r.length,h=l?r[u+2]:0;let e=(15&o)<<2|h>>6,t=63&h;l||(t=64,a)||(e=64),n.push(s[i>>2],s[(3&i)<<4|o>>4],s[e],s[t])}return n.join("")},encodeString(e,t){return this.HAS_NATIVE_SUPPORT&&!t?btoa(e):this.encodeByteArray(B(e),t)},decodeString(r,s){if(this.HAS_NATIVE_SUPPORT&&!s)return atob(r);{var n=this.decodeStringToByteArray(r,s);var i=[];let e=0,t=0;for(;e<n.length;){var a,o,l,h=n[e++];h<128?i[t++]=String.fromCharCode(h):191<h&&h<224?(a=n[e++],i[t++]=String.fromCharCode((31&h)<<6|63&a)):239<h&&h<365?(a=((7&h)<<18|(63&n[e++])<<12|(63&n[e++])<<6|63&n[e++])-65536,i[t++]=String.fromCharCode(55296+(a>>10)),i[t++]=String.fromCharCode(56320+(1023&a))):(o=n[e++],l=n[e++],i[t++]=String.fromCharCode((15&h)<<12|(63&o)<<6|63&l))}return i.join("");return}},decodeStringToByteArray(e,t){this.init_();var r=t?this.charToByteMapWebSafe_:this.charToByteMap_,s=[];for(let l=0;l<e.length;){var n=r[e.charAt(l++)],i=l<e.length?r[e.charAt(l)]:0,a=++l<e.length?r[e.charAt(l)]:64,o=++l<e.length?r[e.charAt(l)]:64;if(++l,null==n||null==i||null==a||null==o)throw new H;s.push(n<<2|i>>4),64!==a&&(s.push(i<<4&240|a>>2),64!==o)&&s.push(a<<6&192|o)}return s},init_(){if(!this.byteToCharMap_){this.byteToCharMap_={},this.charToByteMap_={},this.byteToCharMapWebSafe_={},this.charToByteMapWebSafe_={};for(let e=0;e<this.ENCODED_VALS.length;e++)this.byteToCharMap_[e]=this.ENCODED_VALS.charAt(e),this.charToByteMap_[this.byteToCharMap_[e]]=e,this.byteToCharMapWebSafe_[e]=this.ENCODED_VALS_WEBSAFE.charAt(e),(this.charToByteMapWebSafe_[this.byteToCharMapWebSafe_[e]]=e)>=this.ENCODED_VALS_BASE.length&&(this.charToByteMap_[this.ENCODED_VALS_WEBSAFE.charAt(e)]=e,this.charToByteMapWebSafe_[this.ENCODED_VALS.charAt(e)]=e)}}};class H extends Error{constructor(){super(...arguments),this.name="DecodeBase64StringError"}}let q=function(e){var t=B(e);return F.encodeByteArray(t,!0)},V=function(e){return q(e).replace(/\./g,"")};function a(e){try{return(e.startsWith("http://")||e.startsWith("https://")?new URL(e).hostname:e).endsWith(".cloudworkstations.dev")}catch(e){return!1}}let s={};let W=!1;function j(e,t){if("undefined"!=typeof window&&"undefined"!=typeof document&&a(window.location.host)&&s[e]!==t&&!s[e]&&!W){s[e]=t;let h="__firebase__banner";let u=0<(()=>{var e,t={prod:[],emulator:[]};for(e of Object.keys(s))(s[e]?t.emulator:t.prod).push(e);return t})().prod.length;function c(e){return"__firebase__banner__"+e}function d(){var e=document.createElement("span");return e.style.cursor="pointer",e.style.marginLeft="16px",e.style.fontSize="24px",e.innerHTML=" &times;",e.onclick=()=>{var e;W=!0,(e=document.getElementById(h))&&e.remove()},e}function r(){var e,t,r=(e=>{let t=document.getElementById(e),r=!1;return t||((t=document.createElement("div")).setAttribute("id",e),r=!0),{created:r,element:t}})(h),s=c("text"),n=document.getElementById(s)||document.createElement("span"),i=c("learnmore"),a=document.getElementById(i)||document.createElement("a"),o=c("preprendIcon"),l=document.getElementById(o)||document.createElementNS("http://www.w3.org/2000/svg","svg");r.created&&(r=r.element,(t=r).style.display="flex",t.style.background="#7faaf0",t.style.position="fixed",t.style.bottom="5px",t.style.left="5px",t.style.padding=".5em",t.style.borderRadius="5px",t.style.alignItems="center",(t=a).setAttribute("id",i),t.innerText="Learn more",t.href="https://firebase.google.com/docs/studio/preview-apps#preview-backend",t.setAttribute("target","__blank"),t.style.paddingLeft="5px",t.style.textDecoration="underline",i=d(),t=o,(e=l).setAttribute("width","24"),e.setAttribute("id",t),e.setAttribute("height","24"),e.setAttribute("viewBox","0 0 24 24"),e.setAttribute("fill","none"),e.style.marginLeft="-6px",r.append(l,n,a,i),document.body.appendChild(r)),u?(n.innerText="Preview backend disconnected.",l.innerHTML=`<g clip-path="url(#clip0_6013_33858)">
+<path d="M4.8 17.6L12 5.6L19.2 17.6H4.8ZM6.91667 16.4H17.0833L12 7.93333L6.91667 16.4ZM12 15.6C12.1667 15.6 12.3056 15.5444 12.4167 15.4333C12.5389 15.3111 12.6 15.1667 12.6 15C12.6 14.8333 12.5389 14.6944 12.4167 14.5833C12.3056 14.4611 12.1667 14.4 12 14.4C11.8333 14.4 11.6889 14.4611 11.5667 14.5833C11.4556 14.6944 11.4 14.8333 11.4 15C11.4 15.1667 11.4556 15.3111 11.5667 15.4333C11.6889 15.5444 11.8333 15.6 12 15.6ZM11.4 13.6H12.6V10.4H11.4V13.6Z" fill="#212121"/>
+</g>
+<defs>
+<clipPath id="clip0_6013_33858">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>`):(l.innerHTML=`<g clip-path="url(#clip0_6083_34804)">
+<path d="M11.4 15.2H12.6V11.2H11.4V15.2ZM12 10C12.1667 10 12.3056 9.94444 12.4167 9.83333C12.5389 9.71111 12.6 9.56667 12.6 9.4C12.6 9.23333 12.5389 9.09444 12.4167 8.98333C12.3056 8.86111 12.1667 8.8 12 8.8C11.8333 8.8 11.6889 8.86111 11.5667 8.98333C11.4556 9.09444 11.4 9.23333 11.4 9.4C11.4 9.56667 11.4556 9.71111 11.5667 9.83333C11.6889 9.94444 11.8333 10 12 10ZM12 18.4C11.1222 18.4 10.2944 18.2333 9.51667 17.9C8.73889 17.5667 8.05556 17.1111 7.46667 16.5333C6.88889 15.9444 6.43333 15.2611 6.1 14.4833C5.76667 13.7056 5.6 12.8778 5.6 12C5.6 11.1111 5.76667 10.2833 6.1 9.51667C6.43333 8.73889 6.88889 8.06111 7.46667 7.48333C8.05556 6.89444 8.73889 6.43333 9.51667 6.1C10.2944 5.76667 11.1222 5.6 12 5.6C12.8889 5.6 13.7167 5.76667 14.4833 6.1C15.2611 6.43333 15.9389 6.89444 16.5167 7.48333C17.1056 8.06111 17.5667 8.73889 17.9 9.51667C18.2333 10.2833 18.4 11.1111 18.4 12C18.4 12.8778 18.2333 13.7056 17.9 14.4833C17.5667 15.2611 17.1056 15.9444 16.5167 16.5333C15.9389 17.1111 15.2611 17.5667 14.4833 17.9C13.7167 18.2333 12.8889 18.4 12 18.4ZM12 17.2C13.4444 17.2 14.6722 16.6944 15.6833 15.6833C16.6944 14.6722 17.2 13.4444 17.2 12C17.2 10.5556 16.6944 9.32778 15.6833 8.31667C14.6722 7.30555 13.4444 6.8 12 6.8C10.5556 6.8 9.32778 7.30555 8.31667 8.31667C7.30556 9.32778 6.8 10.5556 6.8 12C6.8 13.4444 7.30556 14.6722 8.31667 15.6833C9.32778 16.6944 10.5556 17.2 12 17.2Z" fill="#212121"/>
+</g>
+<defs>
+<clipPath id="clip0_6083_34804">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>`,n.innerText="Preview backend running in this workspace."),n.setAttribute("id",s)}"loading"===document.readyState?window.addEventListener("DOMContentLoaded",r):r()}}class o extends Error{constructor(e,t,r){super(t),this.code=e,this.customData=r,this.name="FirebaseError",Object.setPrototypeOf(this,o.prototype),Error.captureStackTrace&&Error.captureStackTrace(this,z.prototype.create)}}class z{constructor(e,t,r){this.service=e,this.serviceName=t,this.errors=r}create(e,...t){var s,r=t[0]||{},n=this.service+"/"+e,i=this.errors[e],i=i?(s=r,i.replace(G,(e,t)=>{var r=s[t];return null!=r?String(r):`<${t}?>`})):"Error",i=this.serviceName+`: ${i} (${n}).`;return new o(n,i,r)}}let G=/\{\$([^}]+)}/g;function n(e){return e&&e._delegate?e._delegate:e}class X{constructor(e,t,r){this.name=e,this.instanceFactory=t,this.type=r,this.multipleInstances=!1,this.serviceProps={},this.instantiationMode="LAZY",this.onInstanceCreated=null}setInstantiationMode(e){return this.instantiationMode=e,this}setMultipleInstances(e){return this.multipleInstances=e,this}setServiceProps(e){return this.serviceProps=e,this}setInstanceCreatedCallback(e){return this.onInstanceCreated=e,this}}let Z="firebasestorage.googleapis.com",$="storageBucket";class p extends o{constructor(e,t,r=0){super(l(e),`Firebase Storage: ${t} (${l(e)})`),this.status_=r,this.customData={serverResponse:null},this._baseMessage=this.message,Object.setPrototypeOf(this,p.prototype)}get status(){return this.status_}set status(e){this.status_=e}_codeEquals(e){return l(e)===this.code}get serverResponse(){return this.customData.serverResponse}set serverResponse(e){this.customData.serverResponse=e,this.customData.serverResponse?this.message=this._baseMessage+`
+`+this.customData.serverResponse:this.message=this._baseMessage}}var f,i,e,K;function l(e){return"storage/"+e}function h(){return new p(f.UNKNOWN,"An unknown error occurred, please check the error payload for server response.")}function J(){return new p(f.RETRY_LIMIT_EXCEEDED,"Max retry time for operation exceeded, please try again.")}function Y(){return new p(f.CANCELED,"User canceled the upload/download.")}function Q(){return new p(f.CANNOT_SLICE_BLOB,"Cannot slice blob for upload. Please retry the upload.")}function u(e){return new p(f.INVALID_ARGUMENT,e)}function ee(){return new p(f.APP_DELETED,"The Firebase app was deleted.")}function te(e){return new p(f.INVALID_ROOT_OPERATION,"The operation '"+e+"' cannot be performed on a root reference, create a non-root reference using child, such as .child('file.png').")}function c(e,t){return new p(f.INVALID_FORMAT,"String does not match format '"+e+"': "+t)}function d(e){throw new p(f.INTERNAL_ERROR,"Internal error: "+e)}(e=f=f||{}).UNKNOWN="unknown",e.OBJECT_NOT_FOUND="object-not-found",e.BUCKET_NOT_FOUND="bucket-not-found",e.PROJECT_NOT_FOUND="project-not-found",e.QUOTA_EXCEEDED="quota-exceeded",e.UNAUTHENTICATED="unauthenticated",e.UNAUTHORIZED="unauthorized",e.UNAUTHORIZED_APP="unauthorized-app",e.RETRY_LIMIT_EXCEEDED="retry-limit-exceeded",e.INVALID_CHECKSUM="invalid-checksum",e.CANCELED="canceled",e.INVALID_EVENT_NAME="invalid-event-name",e.INVALID_URL="invalid-url",e.INVALID_DEFAULT_BUCKET="invalid-default-bucket",e.NO_DEFAULT_BUCKET="no-default-bucket",e.CANNOT_SLICE_BLOB="cannot-slice-blob",e.SERVER_FILE_WRONG_SIZE="server-file-wrong-size",e.NO_DOWNLOAD_URL="no-download-url",e.INVALID_ARGUMENT="invalid-argument",e.INVALID_ARGUMENT_COUNT="invalid-argument-count",e.APP_DELETED="app-deleted",e.INVALID_ROOT_OPERATION="invalid-root-operation",e.INVALID_FORMAT="invalid-format",e.INTERNAL_ERROR="internal-error",e.UNSUPPORTED_ENVIRONMENT="unsupported-environment";class _{constructor(e,t){this.bucket=e,this.path_=t}get path(){return this.path_}get isRoot(){return 0===this.path.length}fullServerUrl(){var e=encodeURIComponent;return"/b/"+e(this.bucket)+"/o/"+e(this.path)}bucketOnlyServerUrl(){return"/b/"+encodeURIComponent(this.bucket)+"/o"}static makeFromBucketSpec(t,e){let r;try{r=_.makeFromUrl(t,e)}catch(e){return new _(t,"")}if(""===r.path)return r;throw e=t,new p(f.INVALID_DEFAULT_BUCKET,"Invalid default bucket '"+e+"'.")}static makeFromUrl(e,t){let r=null;var s="([A-Za-z0-9.\\-_]+)";var n=new RegExp("^gs://"+s+"(/(.*))?$","i");function i(e){e.path_=decodeURIComponent(e.path)}var a=t.replace(/[.]/g,"\\."),a=new RegExp(`^https?://${a}/v[A-Za-z0-9_]+/b/${s}/o(/([^?#]*).*)?$`,"i"),o=t===Z?"(?:storage.googleapis.com|storage.cloud.google.com)":t,l=[{regex:n,indices:{bucket:1,path:3},postModify:function(e){"/"===e.path.charAt(e.path.length-1)&&(e.path_=e.path_.slice(0,-1))}},{regex:a,indices:{bucket:1,path:3},postModify:i},{regex:new RegExp(`^https?://${o}/${s}/([^?#]*)`,"i"),indices:{bucket:1,path:2},postModify:i}];for(let d=0;d<l.length;d++){var h=l[d],u=h.regex.exec(e);if(u){var c=u[h.indices.bucket];let e=u[h.indices.path];e=e||"",r=new _(c,e),h.postModify(r);break}}if(null==r)throw t=e,new p(f.INVALID_URL,"Invalid URL '"+t+"'.");return r}}class re{constructor(e){this.promise_=Promise.reject(e)}getPromise(){return this.promise_}cancel(e=0){}}function g(e){return"string"==typeof e||e instanceof String}function se(e){return m()&&e instanceof Blob}function m(){return"undefined"!=typeof Blob}function b(e,t,r,s){if(s<t)throw u(`Invalid value for '${e}'. Expected ${t} or greater.`);if(r<s)throw u(`Invalid value for '${e}'. Expected ${r} or less.`)}function v(e,t,r){let s=null==r?"https://"+t:t;return`${r}://${s}/v0`+e}function ne(e){var t,r,s=encodeURIComponent;let n="?";for(t in e)e.hasOwnProperty(t)&&(r=s(t)+"="+s(e[t]),n=n+r+"&");return n=n.slice(0,-1)}function ie(e,t){var r=500<=e&&e<600,s=-1!==[408,429].indexOf(e),n=-1!==t.indexOf(e);return r||s||n}(e=i=i||{})[e.NO_ERROR=0]="NO_ERROR",e[e.NETWORK_ERROR=1]="NETWORK_ERROR",e[e.ABORT=2]="ABORT";class ae{constructor(e,t,r,s,n,i,a,o,l,h,u,c=!0,d=!1){this.url_=e,this.method_=t,this.headers_=r,this.body_=s,this.successCodes_=n,this.additionalRetryCodes_=i,this.callback_=a,this.errorCallback_=o,this.timeout_=l,this.progressCallback_=h,this.connectionFactory_=u,this.retry=c,this.isUsingEmulator=d,this.pendingConnection_=null,this.backoffId_=null,this.canceled_=!1,this.appDelete_=!1,this.promise_=new Promise((e,t)=>{this.resolve_=e,this.reject_=t,this.start_()})}start_(){var e=(n,e)=>{if(e)n(!1,new T(!1,null,!0));else{let r=this.connectionFactory_(),s=(this.pendingConnection_=r,e=>{var t=e.loaded,r=e.lengthComputable?e.total:-1;null!==this.progressCallback_&&this.progressCallback_(t,r)});null!==this.progressCallback_&&r.addUploadProgressListener(s),r.send(this.url_,this.method_,this.isUsingEmulator,this.body_,this.headers_).then(()=>{null!==this.progressCallback_&&r.removeUploadProgressListener(s),this.pendingConnection_=null;var e=r.getErrorCode()===i.NO_ERROR,t=r.getStatus();!e||ie(t,this.additionalRetryCodes_)&&this.retry?(e=r.getErrorCode()===i.ABORT,n(!1,new T(!1,null,e))):(e=-1!==this.successCodes_.indexOf(t),n(!0,new T(e,r)))})}},t=(e,t)=>{var r=this.resolve_,s=this.reject_,n=t.connection;if(t.wasSuccessCode)try{var i=this.callback_(n,n.getResponse());void 0!==i?r(i):r()}catch(e){s(e)}else null!==n?((i=h()).serverResponse=n.getErrorText(),this.errorCallback_?s(this.errorCallback_(n,i)):s(i)):t.canceled?s((this.appDelete_?ee:Y)()):s(J())};this.canceled_?t(0,new T(!1,null,!0)):this.backoffId_=((t,r,e)=>{let s=1,n=null,i=null,a=!1,o=0;function l(){return 2===o}let h=!1;function u(...e){h||(h=!0,r.apply(null,e))}function c(e){n=setTimeout(()=>{n=null,t(_,l())},e)}function d(){i&&clearTimeout(i)}function _(e,...t){if(h)d();else if(e)d(),u.call(null,e,...t);else if(l()||a)d(),u.call(null,e,...t);else{s<64&&(s*=2);let e;c(e=1===o?(o=2,0):1e3*(s+Math.random()))}}let p=!1;function f(e){p||(p=!0,d(),h)||(null!==n?(e||(o=2),clearTimeout(n),c(0)):e||(o=1))}return c(0),i=setTimeout(()=>{f(a=!0)},e),f})(e,t,this.timeout_)}getPromise(){return this.promise_}cancel(e){this.canceled_=!0,this.appDelete_=e||!1,null!==this.backoffId_&&(0,this.backoffId_)(!1),null!==this.pendingConnection_&&this.pendingConnection_.abort()}}class T{constructor(e,t,r){this.wasSuccessCode=e,this.connection=t,this.canceled=!!r}}function oe(...t){var r="undefined"!=typeof BlobBuilder?BlobBuilder:"undefined"!=typeof WebKitBlobBuilder?WebKitBlobBuilder:void 0;if(void 0!==r){var s=new r;for(let e=0;e<t.length;e++)s.append(t[e]);return s.getBlob()}if(m())return new Blob(t);throw new p(f.UNSUPPORTED_ENVIRONMENT,"This browser doesn't seem to support creating Blobs")}function le(e){if("undefined"==typeof atob)throw new p(f.UNSUPPORTED_ENVIRONMENT,"base-64 is missing. Make sure to install the required polyfills. See https://firebase.google.com/docs/web/environments-js-sdk#polyfills for more information.");return atob(e)}let y={RAW:"raw",BASE64:"base64",BASE64URL:"base64url",DATA_URL:"data_url"};class w{constructor(e,t){this.data=e,this.contentType=t||null}}function he(e,t){switch(e){case y.RAW:return new w(ue(t));case y.BASE64:case y.BASE64URL:return new w(ce(e,t));case y.DATA_URL:return new w((r=t,(s=new de(r)).base64?ce(y.BASE64,s.rest):(e=>{let t;try{t=decodeURIComponent(e)}catch(e){throw c(y.DATA_URL,"Malformed data URL.")}return ue(t)})(s.rest)),(r=t,new de(r).contentType))}var r,s;throw h()}function ue(t){var r,s,n=[];for(let i=0;i<t.length;i++){let e=t.charCodeAt(i);e<=127?n.push(e):e<=2047?n.push(192|e>>6,128|63&e):55296==(64512&e)?i<t.length-1&&56320==(64512&t.charCodeAt(i+1))?(r=e,s=t.charCodeAt(++i),e=65536|(1023&r)<<10|1023&s,n.push(240|e>>18,128|e>>12&63,128|e>>6&63,128|63&e)):n.push(239,191,189):56320==(64512&e)?n.push(239,191,189):n.push(224|e>>12,128|e>>6&63,128|63&e)}return new Uint8Array(n)}function ce(t,e){switch(t){case y.BASE64:var r=-1!==e.indexOf("-"),s=-1!==e.indexOf("_");if(r||s)throw c(t,"Invalid character '"+(r?"-":"_")+"' found: is it base64url encoded?");break;case y.BASE64URL:s=-1!==e.indexOf("+"),r=-1!==e.indexOf("/");if(s||r)throw c(t,"Invalid character '"+(s?"+":"/")+"' found: is it base64 encoded?");e=e.replace(/-/g,"+").replace(/_/g,"/")}let n;try{n=le(e)}catch(e){if(e.message.includes("polyfill"))throw e;throw c(t,"Invalid character found")}var i=new Uint8Array(n.length);for(let a=0;a<n.length;a++)i[a]=n.charCodeAt(a);return i}class de{constructor(e){this.base64=!1,this.contentType=null;var t=e.match(/^data:([^,]+)?,/);if(null===t)throw c(y.DATA_URL,"Must be formatted 'data:[<mediatype>][;base64],<data>");var r,s,t=t[1]||null;null!=t&&(this.base64=(s=";base64",(r=t).length>=s.length&&r.substring(r.length-s.length)===s),this.contentType=this.base64?t.substring(0,t.length-";base64".length):t),this.rest=e.substring(e.indexOf(",")+1)}}class E{constructor(e,t){let r=0,s="";se(e)?(this.data_=e,r=e.size,s=e.type):e instanceof ArrayBuffer?(t?this.data_=new Uint8Array(e):(this.data_=new Uint8Array(e.byteLength),this.data_.set(new Uint8Array(e))),r=this.data_.length):e instanceof Uint8Array&&(t?this.data_=e:(this.data_=new Uint8Array(e.length),this.data_.set(e)),r=e.length),this.size_=r,this.type_=s}size(){return this.size_}type(){return this.type_}slice(e,t){var r,s,n,i;return se(this.data_)?(r=this.data_,n=e,i=t,null===(r=(s=r).webkitSlice?s.webkitSlice(n,i):s.mozSlice?s.mozSlice(n,i):s.slice?s.slice(n,i):null)?null:new E(r)):(r=new Uint8Array(this.data_.buffer,e,t-e),new E(r,!0))}static getBlob(...e){if(m())return n=e.map(e=>e instanceof E?e.data_:e),new E(oe.apply(null,n));{var n=e.map(e=>g(e)?he(y.RAW,e).data:e.data_);let t=0,r=(n.forEach(e=>{t+=e.byteLength}),new Uint8Array(t)),s=0;return n.forEach(e=>{for(let t=0;t<e.length;t++)r[s++]=e[t]}),new E(r,!0)}}uploadData(){return this.data_}}function _e(e){let t;try{t=JSON.parse(e)}catch(e){return null}return"object"!=typeof(e=t)||Array.isArray(e)?null:t}function pe(e){var t=e.lastIndexOf("/",e.length-2);return-1===t?e:e.slice(t+1)}function fe(e,t){return t}class r{constructor(e,t,r,s){this.server=e,this.local=t||e,this.writable=!!r,this.xform=s||fe}}let ge=null;function R(){var e,t;return ge||((e=[]).push(new r("bucket")),e.push(new r("generation")),e.push(new r("metageneration")),e.push(new r("name","fullPath",!0)),(t=new r("name")).xform=function(e,t){return!g(t=t)||t.length<2?t:pe(t)},e.push(t),(t=new r("size")).xform=function(e,t){return void 0!==t?Number(t):t},e.push(t),e.push(new r("timeCreated")),e.push(new r("updated")),e.push(new r("md5Hash",null,!0)),e.push(new r("cacheControl",null,!0)),e.push(new r("contentDisposition",null,!0)),e.push(new r("contentEncoding",null,!0)),e.push(new r("contentLanguage",null,!0)),e.push(new r("contentType",null,!0)),e.push(new r("metadata","customMetadata",!0)),ge=e),ge}function me(r,s){Object.defineProperty(r,"ref",{get:function(){var e=r.bucket,t=r.fullPath,e=new _(e,t);return s._makeStorageReference(e)}})}function be(e,t,r){var s=_e(t);if(null===s)return null;var t=e,n=s,i=r,a={type:"file"},o=i.length;for(let h=0;h<o;h++){var l=i[h];a[l.local]=l.xform(a,n[l.server])}return me(a,t),a}function ve(e,t){var r={},s=t.length;for(let i=0;i<s;i++){var n=t[i];n.writable&&(r[n.server]=e[n.local])}return JSON.stringify(r)}let Te="prefixes",ye="items";function we(e,t,r){var s=_e(r);if(null===s)return null;var n=e,i=t,r=s,a={prefixes:[],items:[],nextPageToken:r.nextPageToken};if(r[Te])for(var o of r[Te]){o=o.replace(/\/$/,""),o=n._makeStorageReference(new _(i,o));a.prefixes.push(o)}if(r[ye])for(var l of r[ye]){l=n._makeStorageReference(new _(i,l.name));a.items.push(l)}return a}class C{constructor(e,t,r,s){this.url=e,this.method=t,this.handler=r,this.timeout=s,this.urlParams={},this.headers={},this.body=null,this.errorHandler=null,this.progressCallback=null,this.successCodes=[200],this.additionalRetryCodes=[]}}function k(e){if(!e)throw h()}function A(s,n){return function(e,t){var r=be(s,t,n);return k(null!==r),r}}function Ee(s,n){return function(e,t){var r=we(s,n,t);return k(null!==r),r}}function Re(o,s){return function(e,t){var r=be(o,t,s);k(null!==r);{var n=r,i=o.host,a=o._protocol;if(null===(r=_e(t)))return null;if(!g(r.downloadTokens))return null;if(0===(r=r.downloadTokens).length)return null;let s=encodeURIComponent;return r.split(",").map(e=>{var t=n.bucket,r=n.fullPath;return v("/b/"+s(t)+"/o/"+s(r),i,a)+ne({alt:"media",token:e})})[0]}}}function S(n){return function(e,t){let r;var s;return(r=401===e.getStatus()?e.getErrorText().includes("Firebase App Check token is invalid")?new p(f.UNAUTHORIZED_APP,"This app does not have permission to access Firebase Storage on this project."):new p(f.UNAUTHENTICATED,"User is not authenticated, please authenticate using Firebase Authentication and try again."):402===e.getStatus()?(s=n.bucket,new p(f.QUOTA_EXCEEDED,"Quota for bucket '"+s+"' exceeded, please view quota on https://firebase.google.com/pricing/.")):403===e.getStatus()?(s=n.path,new p(f.UNAUTHORIZED,"User does not have permission to access '"+s+"'.")):t).status=e.getStatus(),r.serverResponse=t.serverResponse,r}}function O(s){let n=S(s);return function(e,t){let r=n(e,t);return(r=404===e.getStatus()?(e=s.path,new p(f.OBJECT_NOT_FOUND,"Object '"+e+"' does not exist.")):r).serverResponse=t.serverResponse,r}}function Ce(e,t,r){var s=v(t.fullServerUrl(),e.host,e._protocol),n=e.maxOperationRetryTime,s=new C(s,"GET",A(e,r),n);return s.errorHandler=O(t),s}function ke(e,t,r){var s=Object.assign({},r);return s.fullPath=e.path,s.size=t.size(),s.contentType||(s.contentType=(r=t,(e=null)&&e.contentType||r&&r.type()||"application/octet-stream")),s}function Ae(e,t,r,s,n){var i=t.bucketOnlyServerUrl(),a={"X-Goog-Upload-Protocol":"multipart"};var o=(()=>{let e="";for(let t=0;t<2;t++)e+=Math.random().toString().slice(2);return e})(),l=(a["Content-Type"]="multipart/related; boundary="+o,ke(t,s,n)),h="--"+o+"\r\nContent-Type: application/json; charset=utf-8\r\n\r\n"+ve(l,r)+"\r\n--"+o+"\r\nContent-Type: "+l.contentType+"\r\n\r\n",o="\r\n--"+o+"--",h=E.getBlob(h,s,o);if(null===h)throw Q();o={name:l.fullPath},l=v(i,e.host,e._protocol),i=e.maxUploadRetryTime,l=new C(l,"POST",A(e,r),i);return l.urlParams=o,l.headers=a,l.body=h.uploadData(),l.errorHandler=S(t),l}class U{constructor(e,t,r,s){this.current=e,this.total=t,this.finalized=!!r,this.metadata=s||null}}function Se(e,t){let r=null;try{r=e.getResponseHeader("X-Goog-Upload-Status")}catch(e){k(!1)}return k(!!r&&-1!==(t||["active"]).indexOf(r)),r}function Oe(e,t,r,s,n){var i=t.bucketOnlyServerUrl(),a=ke(t,s,n),o={name:a.fullPath},i=v(i,e.host,e._protocol),l={"X-Goog-Upload-Protocol":"resumable","X-Goog-Upload-Command":"start","X-Goog-Upload-Header-Content-Length":""+s.size(),"X-Goog-Upload-Header-Content-Type":a.contentType,"Content-Type":"application/json; charset=utf-8"},a=ve(a,r),h=e.maxUploadRetryTime;i=new C(i,"POST",function(e){Se(e);let t;try{t=e.getResponseHeader("X-Goog-Upload-URL")}catch(e){k(!1)}return k(g(t)),t},h);return i.urlParams=o,i.headers=l,i.body=a,i.errorHandler=S(t),i}function Ue(e,t,r,n){var s=e.maxUploadRetryTime,s=new C(r,"POST",function(e){var t=Se(e,["active","final"]);let r=null;try{r=e.getResponseHeader("X-Goog-Upload-Size-Received")}catch(e){k(!1)}r||k(!1);var s=Number(r);return k(!isNaN(s)),new U(s,n.size(),"final"===t)},s);return s.headers={"X-Goog-Upload-Command":"query"},s.errorHandler=S(t),s}function xe(e,a,t,o,r,l,s,n){let h=new U(0,0);if(s?(h.current=s.current,h.total=s.total):(h.current=0,h.total=o.size()),o.size()!==h.total)throw new p(f.SERVER_FILE_WRONG_SIZE,"Server recorded incorrect upload file size, please retry the upload.");var i=h.total-h.current;let u=i;0<r&&(u=Math.min(u,r));var c=h.current,d=c+u;let _="";i={"X-Goog-Upload-Command":_=0===u?"finalize":i===u?"upload, finalize":"upload","X-Goog-Upload-Offset":""+h.current},c=o.slice(c,d);if(null===c)throw Q();d=a.maxUploadRetryTime,d=new C(t,"POST",function(e,t){var r=Se(e,["active","final"]),s=h.current+u,n=o.size();let i;return i="final"===r?A(a,l)(e,t):null,new U(s,n,"final"===r,i)},d);return d.headers=i,d.body=c.uploadData(),d.progressCallback=n||null,d.errorHandler=S(e),d}let Ne={STATE_CHANGED:"state_changed"},t={RUNNING:"running",PAUSED:"paused",SUCCESS:"success",CANCELED:"canceled",ERROR:"error"};function Ie(e){switch(e){case"running":case"pausing":case"canceling":return t.RUNNING;case"paused":return t.PAUSED;case"success":return t.SUCCESS;case"canceled":return t.CANCELED;default:return t.ERROR}}class Pe{constructor(e,t,r){var s;"function"==typeof e||null!=t||null!=r?(this.next=e,this.error=null!=t?t:void 0,this.complete=null!=r?r:void 0):(this.next=(s=e).next,this.error=s.error,this.complete=s.complete)}}function x(t){return(...e)=>{Promise.resolve().then(()=>t(...e))}}class De extends class{constructor(){this.sent_=!1,this.xhr_=new XMLHttpRequest,this.initXhr(),this.errorCode_=i.NO_ERROR,this.sendPromise_=new Promise(e=>{this.xhr_.addEventListener("abort",()=>{this.errorCode_=i.ABORT,e()}),this.xhr_.addEventListener("error",()=>{this.errorCode_=i.NETWORK_ERROR,e()}),this.xhr_.addEventListener("load",()=>{e()})})}send(e,t,r,s,n){if(this.sent_)throw d("cannot .send() more than once");if(a(e)&&r&&(this.xhr_.withCredentials=!0),this.sent_=!0,this.xhr_.open(t,e,!0),void 0!==n)for(var i in n)n.hasOwnProperty(i)&&this.xhr_.setRequestHeader(i,n[i].toString());return void 0!==s?this.xhr_.send(s):this.xhr_.send(),this.sendPromise_}getErrorCode(){if(this.sent_)return this.errorCode_;throw d("cannot .getErrorCode() before sending")}getStatus(){if(!this.sent_)throw d("cannot .getStatus() before sending");try{return this.xhr_.status}catch(e){return-1}}getResponse(){if(this.sent_)return this.xhr_.response;throw d("cannot .getResponse() before sending")}getErrorText(){if(this.sent_)return this.xhr_.statusText;throw d("cannot .getErrorText() before sending")}abort(){this.xhr_.abort()}getResponseHeader(e){return this.xhr_.getResponseHeader(e)}addUploadProgressListener(e){null!=this.xhr_.upload&&this.xhr_.upload.addEventListener("progress",e)}removeUploadProgressListener(e){null!=this.xhr_.upload&&this.xhr_.upload.removeEventListener("progress",e)}}{initXhr(){this.xhr_.responseType="text"}}function N(){return new De}class Le{isExponentialBackoffExpired(){return this.sleepTime>this.maxSleepTime}constructor(e,t,r=null){this._transferred=0,this._needToFetchStatus=!1,this._needToFetchMetadata=!1,this._observers=[],this._error=void 0,this._uploadUrl=void 0,this._request=void 0,this._chunkMultiplier=1,this._resolve=void 0,this._reject=void 0,this._ref=e,this._blob=t,this._metadata=r,this._mappings=R(),this._resumable=this._shouldDoResumable(this._blob),this._state="running",this._errorHandler=e=>{if(this._request=void 0,this._chunkMultiplier=1,e._codeEquals(f.CANCELED))this._needToFetchStatus=!0,this.completeTransitions_();else{var t=this.isExponentialBackoffExpired();if(ie(e.status,[])){if(!t)return this.sleepTime=Math.max(2*this.sleepTime,1e3),this._needToFetchStatus=!0,void this.completeTransitions_();e=J()}this._error=e,this._transition("error")}},this._metadataErrorHandler=e=>{this._request=void 0,e._codeEquals(f.CANCELED)?this.completeTransitions_():(this._error=e,this._transition("error"))},this.sleepTime=0,this.maxSleepTime=this._ref.storage.maxUploadRetryTime,this._promise=new Promise((e,t)=>{this._resolve=e,this._reject=t,this._start()}),this._promise.then(null,()=>{})}_makeProgressCallback(){let t=this._transferred;return e=>this._updateProgress(t+e)}_shouldDoResumable(e){return 262144<e.size()}_start(){"running"===this._state&&void 0===this._request&&(this._resumable?void 0===this._uploadUrl?this._createResumable():this._needToFetchStatus?this._fetchStatus():this._needToFetchMetadata?this._fetchMetadata():this.pendingTimeout=setTimeout(()=>{this.pendingTimeout=void 0,this._continueUpload()},this.sleepTime):this._oneShotUpload())}_resolveToken(r){Promise.all([this._ref.storage._getAuthToken(),this._ref.storage._getAppCheckToken()]).then(([e,t])=>{switch(this._state){case"running":r(e,t);break;case"canceling":this._transition("canceled");break;case"pausing":this._transition("paused")}})}_createResumable(){this._resolveToken((e,t)=>{var r=Oe(this._ref.storage,this._ref._location,this._mappings,this._blob,this._metadata),r=this._ref.storage._makeRequest(r,N,e,t);(this._request=r).getPromise().then(e=>{this._request=void 0,this._uploadUrl=e,this._needToFetchStatus=!1,this.completeTransitions_()},this._errorHandler)})}_fetchStatus(){let s=this._uploadUrl;this._resolveToken((e,t)=>{var r=Ue(this._ref.storage,this._ref._location,s,this._blob),r=this._ref.storage._makeRequest(r,N,e,t);(this._request=r).getPromise().then(e=>{this._request=void 0,this._updateProgress(e.current),this._needToFetchStatus=!1,e.finalized&&(this._needToFetchMetadata=!0),this.completeTransitions_()},this._errorHandler)})}_continueUpload(){let n=262144*this._chunkMultiplier,i=new U(this._transferred,this._blob.size()),a=this._uploadUrl;this._resolveToken((e,t)=>{let r;try{r=xe(this._ref._location,this._ref.storage,a,this._blob,n,this._mappings,i,this._makeProgressCallback())}catch(e){return this._error=e,void this._transition("error")}var s=this._ref.storage._makeRequest(r,N,e,t,!1);(this._request=s).getPromise().then(e=>{this._increaseMultiplier(),this._request=void 0,this._updateProgress(e.current),e.finalized?(this._metadata=e.metadata,this._transition("success")):this.completeTransitions_()},this._errorHandler)})}_increaseMultiplier(){2*(262144*this._chunkMultiplier)<33554432&&(this._chunkMultiplier*=2)}_fetchMetadata(){this._resolveToken((e,t)=>{var r=Ce(this._ref.storage,this._ref._location,this._mappings),r=this._ref.storage._makeRequest(r,N,e,t);(this._request=r).getPromise().then(e=>{this._request=void 0,this._metadata=e,this._transition("success")},this._metadataErrorHandler)})}_oneShotUpload(){this._resolveToken((e,t)=>{var r=Ae(this._ref.storage,this._ref._location,this._mappings,this._blob,this._metadata),r=this._ref.storage._makeRequest(r,N,e,t);(this._request=r).getPromise().then(e=>{this._request=void 0,this._metadata=e,this._updateProgress(this._blob.size()),this._transition("success")},this._errorHandler)})}_updateProgress(e){var t=this._transferred;this._transferred=e,this._transferred!==t&&this._notifyObservers()}_transition(e){if(this._state!==e)switch(e){case"canceling":case"pausing":this._state=e,void 0!==this._request?this._request.cancel():this.pendingTimeout&&(clearTimeout(this.pendingTimeout),this.pendingTimeout=void 0,this.completeTransitions_());break;case"running":var t="paused"===this._state;this._state=e,t&&(this._notifyObservers(),this._start());break;case"paused":this._state=e,this._notifyObservers();break;case"canceled":this._error=Y(),this._state=e,this._notifyObservers();break;case"error":case"success":this._state=e,this._notifyObservers()}}completeTransitions_(){switch(this._state){case"pausing":this._transition("paused");break;case"canceling":this._transition("canceled");break;case"running":this._start()}}get snapshot(){var e=Ie(this._state);return{bytesTransferred:this._transferred,totalBytes:this._blob.size(),state:e,metadata:this._metadata,task:this,ref:this._ref}}on(e,t,r,s){let n=new Pe(t||void 0,r||void 0,s||void 0);return this._addObserver(n),()=>{this._removeObserver(n)}}then(e,t){return this._promise.then(e,t)}catch(e){return this.then(null,e)}_addObserver(e){this._observers.push(e),this._notifyObserver(e)}_removeObserver(e){var t=this._observers.indexOf(e);-1!==t&&this._observers.splice(t,1)}_notifyObservers(){this._finishPromise(),this._observers.slice().forEach(e=>{this._notifyObserver(e)})}_finishPromise(){if(void 0!==this._resolve){let e=!0;switch(Ie(this._state)){case t.SUCCESS:x(this._resolve.bind(null,this.snapshot))();break;case t.CANCELED:case t.ERROR:x(this._reject.bind(null,this._error))();break;default:e=!1}e&&(this._resolve=void 0,this._reject=void 0)}}_notifyObserver(e){switch(Ie(this._state)){case t.RUNNING:case t.PAUSED:e.next&&x(e.next.bind(e,this.snapshot))();break;case t.SUCCESS:e.complete&&x(e.complete.bind(e))();break;case t.CANCELED:case t.ERROR:default:e.error&&x(e.error.bind(e,this._error))()}}resume(){var e="paused"===this._state||"pausing"===this._state;return e&&this._transition("running"),e}pause(){var e="running"===this._state;return e&&this._transition("pausing"),e}cancel(){var e="running"===this._state||"pausing"===this._state;return e&&this._transition("canceling"),e}}class I{constructor(e,t){this._service=e,t instanceof _?this._location=t:this._location=_.makeFromUrl(t,e.host)}toString(){return"gs://"+this._location.bucket+"/"+this._location.path}_newRef(e,t){return new I(e,t)}get root(){var e=new _(this._location.bucket,"");return this._newRef(this._service,e)}get bucket(){return this._location.bucket}get fullPath(){return this._location.path}get name(){return pe(this._location.path)}get storage(){return this._service}get parent(){var e,t,r=0===(e=this._location.path).length?null:-1===(r=e.lastIndexOf("/"))?"":e.slice(0,r);return null===r?null:(t=new _(this._location.bucket,r),new I(this._service,t))}_throwIfRoot(e){if(""===this._location.path)throw te(e)}}function Me(e){let t={prefixes:[],items:[]};return async function e(t,r,s){let n={pageToken:s};let i=await Be(t,n);r.prefixes.push(...i.prefixes);r.items.push(...i.items);null!=i.nextPageToken&&await e(t,r,i.nextPageToken)}(e,t).then(()=>t)}function Be(e,t){null!=t&&"number"==typeof t.maxResults&&b("options.maxResults",1,1e3,t.maxResults);var r,s,n,i,a,o=t||{},l=(t=e.storage,r=e._location,s="/",n=o.pageToken,i=o.maxResults,o={},r.isRoot?o.prefix="":o.prefix=r.path+"/",s&&0<s.length&&(o.delimiter=s),n&&(o.pageToken=n),i&&(o.maxResults=i),a=v(a=r.bucketOnlyServerUrl(),t.host,t._protocol),l=t.maxOperationRetryTime,(a=new C(a,"GET",Ee(t,r.bucket),l)).urlParams=o,a.errorHandler=S(r),a);return e.storage.makeRequestWithTokens(l,N)}function Fe(e,t){e._throwIfRoot("updateMetadata");r=e.storage,s=e._location,t=t,n=R(),i=v(s.fullServerUrl(),r.host,r._protocol),a=ve(t,n),o=r.maxOperationRetryTime,(i=new C(i,"PATCH",A(r,n),o)).headers={"Content-Type":"application/json; charset=utf-8"},i.body=a,i.errorHandler=O(s);var r,s,n,i,a,o=i;return e.storage.makeRequestWithTokens(o,N)}function He(e){e._throwIfRoot("getDownloadURL");t=e.storage,r=e._location,s=R(),n=v(r.fullServerUrl(),t.host,t._protocol),i=t.maxOperationRetryTime,(n=new C(n,"GET",Re(t,s),i)).errorHandler=O(r);var t,r,s,n,i=n;return e.storage.makeRequestWithTokens(i,N).then(e=>{if(null===e)throw new p(f.NO_DOWNLOAD_URL,"The given file does not have any download URLs.");return e})}function qe(e){e._throwIfRoot("deleteObject");t=e.storage,s=v((r=e._location).fullServerUrl(),t.host,t._protocol),n=t.maxOperationRetryTime,(s=new C(s,"DELETE",function(e,t){},n)).successCodes=[200,204],s.errorHandler=O(r);var t,r,s,n=s;return e.storage.makeRequestWithTokens(n,N)}function Ve(e,t){r=e._location.path,s=t.split("/").filter(e=>0<e.length).join("/");var r,s=0===r.length?s:r+"/"+s,s=new _(e._location.bucket,s);return new I(e.storage,s)}function We(e,t){if(e instanceof Xe){var r=e;if(null==r._bucket)throw new p(f.NO_DEFAULT_BUCKET,"No default bucket found. Did you set the '"+$+"' property when initializing the app?");r=new I(r,r._bucket);return null!=t?We(r,t):r}return void 0!==t?Ve(e,t):e}function je(e,t){if(t&&/^[A-Za-z]+:\/\//.test(t)){if(e instanceof Xe)return r=e,s=t,new I(r,s);throw u("To use ref(service, url), the first argument must be a Storage instance.")}return We(e,t);var r,s}function ze(e,t){var r=null==t?void 0:t[$];return null==r?null:_.makeFromBucketSpec(r,e)}function Ge(e,t,r,s={}){e.host=t+":"+r;var n=a(t),n=(n&&((async e=>(await fetch(e,{credentials:"include"})).ok)(`https://${e.host}/b`),j("Storage",!0)),e._isUsingEmulator=!0,e._protocol=n?"https":"http",s).mockUserToken;n&&(e._overrideAuthToken="string"==typeof n?n:((e,t)=>{if(e.uid)throw new Error('The "uid" field is no longer supported by mockUserToken. Please use "sub" instead for Firebase Auth User ID.');var r=t||"demo-project",s=e.iat||0,n=e.sub||e.user_id;if(n)return r=Object.assign({iss:"https://securetoken.google.com/"+r,aud:r,iat:s,exp:s+3600,auth_time:s,sub:n,user_id:n,firebase:{sign_in_provider:"custom",identities:{}}},e),[V(JSON.stringify({alg:"none",type:"JWT"})),V(JSON.stringify(r)),""].join(".");throw new Error("mockUserToken must contain 'sub' or 'user_id' field!")})(n,e.app.options.projectId))}class Xe{constructor(e,t,r,s,n,i=!1){this.app=e,this._authProvider=t,this._appCheckProvider=r,this._url=s,this._firebaseVersion=n,this._isUsingEmulator=i,this._bucket=null,this._host=Z,this._protocol="https",this._appId=null,this._deleted=!1,this._maxOperationRetryTime=12e4,this._maxUploadRetryTime=6e5,this._requests=new Set,this._bucket=null!=s?_.makeFromBucketSpec(s,this._host):ze(this._host,this.app.options)}get host(){return this._host}set host(e){this._host=e,null!=this._url?this._bucket=_.makeFromBucketSpec(this._url,e):this._bucket=ze(e,this.app.options)}get maxUploadRetryTime(){return this._maxUploadRetryTime}set maxUploadRetryTime(e){b("time",0,Number.POSITIVE_INFINITY,e),this._maxUploadRetryTime=e}get maxOperationRetryTime(){return this._maxOperationRetryTime}set maxOperationRetryTime(e){b("time",0,Number.POSITIVE_INFINITY,e),this._maxOperationRetryTime=e}async _getAuthToken(){if(this._overrideAuthToken)return this._overrideAuthToken;var e=this._authProvider.getImmediate({optional:!0});if(e){e=await e.getToken();if(null!==e)return e.accessToken}return null}async _getAppCheckToken(){var e;return at._isFirebaseServerApp(this.app)&&this.app.settings.appCheckToken?this.app.settings.appCheckToken:(e=this._appCheckProvider.getImmediate({optional:!0}))?(await e.getToken()).token:null}_delete(){return this._deleted||(this._deleted=!0,this._requests.forEach(e=>e.cancel()),this._requests.clear()),Promise.resolve()}_makeStorageReference(e){return new I(this,e)}_makeRequest(t,r,s,n,i=!0){if(this._deleted)return new re(ee());{[t,s,n,r,i,a,o=!0,l=!1]=[t,this._appId,s,n,r,this._firebaseVersion,i,this._isUsingEmulator],u=ne(t.urlParams),u=t.url+u,c=Object.assign({},t.headers),h=c,(s=s)&&(h["X-Firebase-GMPID"]=s),h=c,null!==(s=n)&&0<s.length&&(h.Authorization="Firebase "+s),n=a,c["X-Firebase-Storage-Version"]="webjs/"+(null!=n?n:"AppManager"),h=c,null!==(s=r)&&(h["X-Firebase-AppCheck"]=s);let e=new ae(u,t.method,c,t.body,t.successCodes,t.additionalRetryCodes,t.handler,t.errorHandler,t.timeout,t.progressCallback,i,o,l);return this._requests.add(e),e.getPromise().then(()=>this._requests.delete(e),()=>this._requests.delete(e)),e}var a,o,l,h,u,c}async makeRequestWithTokens(e,t){var[r,s]=await Promise.all([this._getAuthToken(),this._getAppCheckToken()]);return this._makeRequest(e,t,r,s).getPromise()}}let Ze="@firebase/storage",$e="0.13.14";function Ke(e,t,r){return e=n(e),t=t,r=r,(e=e)._throwIfRoot("uploadBytesResumable"),new Le(e,new E(t),r)}function Je(e){return e=n(e),(e=e)._throwIfRoot("getMetadata"),t=Ce(e.storage,e._location,R()),e.storage.makeRequestWithTokens(t,N);var t}function Ye(e,t){return je(e=n(e),t)}function Qe(e,{instanceIdentifier:t}){var r=e.getProvider("app").getImmediate(),s=e.getProvider("auth-internal"),n=e.getProvider("app-check-internal");return new Xe(r,s,n,t,at.SDK_VERSION)}at._registerComponent(new X("storage",Qe,"PUBLIC").setMultipleInstances(!0)),at.registerVersion(Ze,$e,""),at.registerVersion(Ze,$e,"esm2017");class P{constructor(e,t,r){this._delegate=e,this.task=t,this.ref=r}get bytesTransferred(){return this._delegate.bytesTransferred}get metadata(){return this._delegate.metadata}get state(){return this._delegate.state}get totalBytes(){return this._delegate.totalBytes}}class et{constructor(e,t){this._delegate=e,this._ref=t,this.cancel=this._delegate.cancel.bind(this._delegate),this.catch=this._delegate.catch.bind(this._delegate),this.pause=this._delegate.pause.bind(this._delegate),this.resume=this._delegate.resume.bind(this._delegate)}get snapshot(){return new P(this._delegate.snapshot,this,this._ref)}then(t,e){return this._delegate.then(e=>{if(t)return t(new P(e,this,this._ref))},e)}on(e,t,r,s){let n=void 0;return t&&(n="function"==typeof t?e=>t(new P(e,this,this._ref)):{next:t.next?e=>t.next(new P(e,this,this._ref)):void 0,complete:t.complete||void 0,error:t.error||void 0}),this._delegate.on(e,n,r||void 0,s||void 0)}}class tt{constructor(e,t){this._delegate=e,this._service=t}get prefixes(){return this._delegate.prefixes.map(e=>new D(e,this._service))}get items(){return this._delegate.items.map(e=>new D(e,this._service))}get nextPageToken(){return this._delegate.nextPageToken||null}}class D{constructor(e,t){this._delegate=e,this.storage=t}get name(){return this._delegate.name}get bucket(){return this._delegate.bucket}get fullPath(){return this._delegate.fullPath}toString(){return this._delegate.toString()}child(e){var t=Ve(this._delegate,e);return new D(t,this.storage)}get root(){return new D(this._delegate.root,this.storage)}get parent(){var e=this._delegate.parent;return null==e?null:new D(e,this.storage)}put(e,t){return this._throwIfRoot("put"),new et(Ke(this._delegate,e,t),this)}putString(e,t=y.RAW,r){this._throwIfRoot("putString");var s=he(t,e),n=Object.assign({},r);return null==n.contentType&&null!=s.contentType&&(n.contentType=s.contentType),new et(new Le(this._delegate,new E(s.data,!0),n),this)}listAll(){return Me(n(this._delegate)).then(e=>new tt(e,this.storage))}list(e){return t=this._delegate,e=e||void 0,Be(t=n(t),e).then(e=>new tt(e,this.storage));var t}getMetadata(){return Je(this._delegate)}updateMetadata(e){return Fe(n(this._delegate),e)}getDownloadURL(){return He(n(this._delegate))}delete(){return this._throwIfRoot("delete"),qe(n(this._delegate))}_throwIfRoot(e){if(""===this._delegate._location.path)throw te(e)}}class rt{constructor(e,t){this.app=e,this._delegate=t}get maxOperationRetryTime(){return this._delegate.maxOperationRetryTime}get maxUploadRetryTime(){return this._delegate.maxUploadRetryTime}ref(e){if(st(e))throw u("ref() expected a child path but got a URL, use refFromURL instead.");return new D(Ye(this._delegate,e),this)}refFromURL(e){if(!st(e))throw u("refFromURL() expected a full URL but got a child path, use ref() instead.");try{_.makeFromUrl(e,this._delegate.host)}catch(e){throw u("refFromUrl() expected a valid full URL but got an invalid one.")}return new D(Ye(this._delegate,e),this)}setMaxUploadRetryTime(e){this._delegate.maxUploadRetryTime=e}setMaxOperationRetryTime(e){this._delegate.maxOperationRetryTime=e}useEmulator(e,t,r={}){var s;[e,t,r,s={}]=[this._delegate,e,t,r],Ge(e,t,r,s)}}function st(e){return/^[A-Za-z]+:\/\//.test(e)}function nt(e,{instanceIdentifier:t}){var r=e.getProvider("app-compat").getImmediate(),s=e.getProvider("storage").getImmediate({identifier:t});return new rt(r,s)}e=M.default,K={TaskState:t,TaskEvent:Ne,StringFormat:y,Storage:rt,Reference:D},e.INTERNAL.registerComponent(new X("storage-compat",nt,"PUBLIC").setServiceProps(K).setMultipleInstances(!0)),e.registerVersion("@firebase/storage-compat","0.3.24")}).apply(this,arguments)}catch(e){throw console.error(e),new Error("Cannot instantiate firebase-storage-compat.js - be sure to load firebase-app.js first.")}});
+
+
+</script>
 <script>
 /* =========================================================
-   제품 인증 관리 프로그램 (CE · KC · FCC · CCC · UL)
+   리얼개발매니저 (CE · KC · FCC · CCC · UL)
    단일 HTML · 설치 불필요 · 데이터는 이 PC 브라우저(localStorage)에 저장
    ========================================================= */
 const LS_KEY='ceMgr.v1', SS_KEY='ceMgr.session', KEEP_KEY='ceMgr.keep';
@@ -333,7 +406,7 @@ const STATUS=['대기','진행중','완료','보류'];
 const MSTATUS=['자동','준비','진행중','완료','보류'];
 const DIRECTIVES=['LVD','EMC','RED','RoHS','WEEE','배터리','REACH','GPSR','ErP','기타'];
 const ST_CLS={'대기':'wait','준비':'wait','진행중':'prog','완료':'ok','보류':'hold','지연':'bad'};
-const PHASE_COLOR={'준비':'#5b6b8c','시험':'#2f6fed','심사':'#c2410c','문서':'#7b4fd6','선언':'#d98200','사후':'#1f9d55'};
+const PHASE_COLOR={'준비':'#5b6b8c','시험':'#2f6fed','심사':'#c2410c','문서':'#7b4fd6','선언':'#d98200','사후':'#1f9d55','기획':'#5b6b8c','설계':'#2f6fed','제작':'#0f766e','구현':'#0891b2','검증':'#c2410c','양산':'#7b4fd6'};
 
 /* ===== 인증별 실제 프로세스 정의 ===== */
 const CERTS={
@@ -452,9 +525,52 @@ UL:{region:'미국·캐나다',color:'#9333ea',desc:'UL Listing(NRTL) – 규격
   items:['UL / cULus Listing 마크 표시','File Number · 제조자 표시','라벨 재질 · 인쇄 승인']},
  {id:'u9',phase:'사후',name:'Follow-Up Service',desc:'정기 공장 방문 검사와 변경 시 재평가로 인증을 유지합니다.',
   items:['정기 공장 방문 검사(FUS) 대응','설계·부품 변경 시 재평가','연간 유지비 관리']}]}
+,
+'완제품':{kind:'dev',region:'완제품 개발',color:'#0e7490',desc:'신제품 개발 표준 프로세스(Stage-Gate) – 기획 → 설계 → 시작품(EVT) → 설계검증(DVT) → 생산검증(PVT) → 양산·출시',
+ tpl:[['상품 기획·요구사항 정의',14],['개념 설계·개발 계획',14],['상세 설계 (기구·HW·SW)',30],['시작품 제작 (EVT)',21],['설계 검증 (DVT)',30],['생산 검증 (PVT)',21],['양산 이관·출시',14]],
+ steps:[
+ {id:'np1',phase:'기획',name:'상품 기획 · 요구사항 정의',desc:'시장·고객 요구를 바탕으로 제품 요구사항과 사업 목표를 정합니다.',items:['시장·고객 요구 조사 (VOC)','제품 요구사항 정의서 (PRD/MRD)','목표 원가·판매가·출시일 설정','적용 규격·인증 대상 확인','개발 착수 승인 (Gate 1)']},
+ {id:'np2',phase:'기획',name:'개념 설계 · 개발 계획',desc:'컨셉과 시스템 구조를 정하고 일정·예산을 계획합니다.',items:['컨셉 디자인(ID) · 사양 확정','시스템 블록도 · 아키텍처','개발 일정·인력·예산 계획','주요 부품·협력사 선정','리스크 분석 (DFMEA 초안)']},
+ {id:'np3',phase:'설계',name:'상세 설계 (기구·HW·SW)',desc:'기구·하드웨어·소프트웨어를 상세 설계하고 설계 검토를 진행합니다.',items:['기구 3D 설계','회로 · PCB 설계','소프트웨어 · 펌웨어 설계','BOM 초안 · 원가 검토','설계 검토 회의 (DR1)']},
+ {id:'np4',phase:'제작',name:'시작품 제작 (Proto/EVT)',desc:'시작품을 만들어 기능·성능을 확인합니다.',items:['시작품 제작','기능 · 성능 검증 (EVT)','문제점 리스트 · 설계 반영','설계 검토 (DR2)']},
+ {id:'np5',phase:'검증',name:'설계 검증 (DVT)',desc:'신뢰성·규격 시험으로 설계가 요구사항을 만족하는지 검증합니다.',items:['신뢰성 시험 (온습도·낙하·진동)','EMC · 안전 사전 시험','인증 시험 의뢰 (CE·KC 등)','사용성 · 필드 테스트','DVT 결과 승인 (Gate 2)']},
+ {id:'np6',phase:'검증',name:'생산 검증 (PVT)',desc:'양산 공정으로 시생산하여 품질과 수율을 검증합니다.',items:['양산 금형·지그 확정','시생산 (Pilot run) · 공정 검증','수율 · 불량 분석','작업표준서 · 검사기준서','양산 승인 (Gate 3)']},
+ {id:'np7',phase:'양산',name:'양산 이관 · 출시',desc:'양산 자료를 배포하고 초도품 검사 후 출시합니다.',items:['양산 BOM · 도면 배포','초도품 검사 (FAI)','포장 · 매뉴얼 · 라벨 확정','출하 승인 · 출시']},
+ {id:'np8',phase:'사후',name:'출시 후 관리',desc:'시장 품질과 설계 변경을 관리합니다.',items:['시장 품질 · 고객 이슈 모니터링','설계 변경 (ECN) 관리','원가 절감 · 후속 모델 검토']}]},
+'기구':{kind:'dev',region:'기구 개발',color:'#a16207',desc:'기구(외관·구조) 개발 표준 프로세스 – 디자인 → 3D 설계 → DFM 검토 → 목업 → 금형·시사출 → 신뢰성 → 양산 승인',
+ tpl:[['요구사항·외관 디자인',10],['3D·구조 설계',20],['DFM·DFA 검토',7],['목업·시작품',10],['금형 제작·시사출',45],['신뢰성 검증',14],['양산 승인',7]],
+ steps:[
+ {id:'me1',phase:'기획',name:'요구사항 · 외관 디자인',desc:'기구 요구사항과 외관 디자인을 정합니다.',items:['기구 요구사항 (크기·무게·방수등급 IP)','산업디자인(ID) 렌더링','재질·색상·후가공 (CMF) 결정']},
+ {id:'me2',phase:'설계',name:'3D 설계 · 구조 설계',desc:'부품과 조립 구조를 3D로 설계하고 도면을 작성합니다.',items:['3D 모델링 (부품·조립)','내부 배치 · PCB 체결 구조','방열 · 방수 구조','2D 도면 · 공차 작성']},
+ {id:'me3',phase:'설계',name:'설계 검토 (DFM · DFA)',desc:'제조성과 조립성을 검토합니다.',items:['공차 분석','금형 성형성 (구배·두께·언더컷) 검토','조립성 검토','설계 검토 회의']},
+ {id:'me4',phase:'제작',name:'목업 · 시작품',desc:'목업으로 형상과 조립을 확인합니다.',items:['3D 프린팅 / CNC 목업','조립 · 간섭 확인','디자인 확인']},
+ {id:'me5',phase:'제작',name:'금형 제작 · 시사출',desc:'금형을 제작하고 시사출로 품질을 맞춥니다.',items:['금형 발주 · 일정 확정','T0 시사출','T1 / T2 수정 사출','사출 조건 확정']},
+ {id:'me6',phase:'검증',name:'신뢰성 · 품질 검증',desc:'기구 신뢰성과 외관·치수 품질을 검증합니다.',items:['낙하 · 진동 · 충격 시험','방수 · 방진 (IP) 시험','온습도 · 염수 시험','외관 · 치수 검사']},
+ {id:'me7',phase:'양산',name:'양산 승인 · 이관',desc:'금형을 승인하고 양산으로 이관합니다.',items:['금형 승인 (최종 샘플)','초도품 검사 (FAI)','협력사 품질 협정 · 검사 기준']}]},
+'HW':{kind:'dev',region:'하드웨어 개발',color:'#be185d',desc:'하드웨어(회로·PCB) 개발 표준 프로세스 – 사양 → 회로 → 아트웍 → 실장 → 보드 검증 → EMC 사전시험 → 양산',
+ tpl:[['요구사항·사양 정의',7],['회로 설계',21],['PCB 아트웍',14],['PCB 제작·실장',14],['보드 검증',14],['신뢰성·EMC 사전시험',14],['BOM 확정·양산 이관',7]],
+ steps:[
+ {id:'hw1',phase:'기획',name:'요구사항 · 사양 정의',desc:'하드웨어 기능·성능 사양을 정합니다.',items:['기능 · 성능 사양서','전원 · 인터페이스 정의','부품 수급 · 단종 리스크 확인']},
+ {id:'hw2',phase:'설계',name:'회로 설계',desc:'블록도와 회로도를 작성하고 핵심 부품을 선정합니다.',items:['블록도','회로도 작성','핵심 부품 선정 · 데이터시트 검토','회로 검토 (DR)']},
+ {id:'hw3',phase:'설계',name:'PCB 아트웍',desc:'부품 배치와 배선을 설계합니다.',items:['부품 배치 · 라우팅','SI/PI · EMC 고려 설계','DRC · 거버 출력','기구 간섭 확인']},
+ {id:'hw4',phase:'제작',name:'PCB 제작 · 실장 (Proto)',desc:'시작품 보드를 제작합니다.',items:['PCB 발주','SMT 실장','초도 보드 외관 검사']},
+ {id:'hw5',phase:'검증',name:'보드 검증 (Bring-up)',desc:'보드를 기동하고 기능을 검증합니다.',items:['전원 · 클럭 확인','기능 시험 (인터페이스·센서)','펌웨어 연동 시험','문제점 수정 (Rev 업)']},
+ {id:'hw6',phase:'검증',name:'신뢰성 · EMC 사전 시험',desc:'인증 시험 전 사전 시험으로 위험을 줄입니다.',items:['온도 · 전원 변동 시험','EMC 사전 시험 (방사·전도·ESD)','소비전력 · 발열 측정']},
+ {id:'hw7',phase:'양산',name:'BOM 확정 · 양산 이관',desc:'양산 BOM과 생산 시험 방법을 확정합니다.',items:['양산 BOM · AVL 확정','생산 테스트 지그 · 검사 사양','양산 PCB 승인']}]},
+'SW':{kind:'dev',region:'소프트웨어 개발',color:'#4d7c0f',desc:'소프트웨어·펌웨어 개발 표준 프로세스 – 요구사항 → 설계 → 구현 → 테스트 → QA → 릴리즈 → 유지보수',
+ tpl:[['요구사항 분석',10],['아키텍처·상세 설계',14],['구현',30],['단위·통합 테스트',14],['시스템 테스트 (QA)',14],['릴리즈·배포',5]],
+ steps:[
+ {id:'sw1',phase:'기획',name:'요구사항 분석',desc:'소프트웨어 요구사항을 정의합니다.',items:['요구사항 명세 (SRS)','기능 목록 · 우선순위','개발 환경 · 도구 결정']},
+ {id:'sw2',phase:'설계',name:'아키텍처 · 상세 설계',desc:'구조와 인터페이스, 보안을 설계합니다.',items:['소프트웨어 구조 (모듈) 설계','인터페이스 · 프로토콜 정의','보안 설계 (인증·암호화·업데이트)','설계 검토']},
+ {id:'sw3',phase:'구현',name:'구현 (코딩)',desc:'기능을 구현하고 코드 품질을 관리합니다.',items:['기능 구현','코드 리뷰','정적 분석 · 코딩 규칙 점검','버전 관리 (브랜치·태그)']},
+ {id:'sw4',phase:'검증',name:'단위 · 통합 테스트',desc:'모듈과 연동 동작을 시험합니다.',items:['단위 테스트','통합 테스트','하드웨어 연동 테스트']},
+ {id:'sw5',phase:'검증',name:'시스템 테스트 (QA)',desc:'제품 수준에서 기능·성능·보안을 검증합니다.',items:['기능 · 회귀 테스트','성능 · 장시간 안정성 테스트','보안 취약점 점검','버그 수정 · 재검증']},
+ {id:'sw6',phase:'양산',name:'릴리즈 · 배포',desc:'버전을 확정하고 배포합니다.',items:['릴리즈 노트 작성','최종 빌드 · 버전 확정','양산 이미지 · OTA 배포','오픈소스 라이선스 고지']},
+ {id:'sw7',phase:'사후',name:'유지보수',desc:'출시 후 이슈와 업데이트를 관리합니다.',items:['고객 이슈 대응','보안 패치 · 업데이트','기능 개선 계획']}]}
 };
 const CERT_KEYS=Object.keys(CERTS);
 const steps=c=>CERTS[c].steps;
+const certLabel=c=>CERTS[c]?(CERTS[c].kind==='dev'?CERTS[c].region:CERTS[c].region+' 인증'):'공통';
 const ctag=c=>c?`<span class="ct" style="background:${CERTS[c]?CERTS[c].color:'#8a93a6'}">${esc(c)}</span>`:'<span class="ct" style="background:#8a93a6">공통</span>';
 
 /* ---------- utils ---------- */
@@ -483,7 +599,7 @@ const v=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
 /* ---------- data ---------- */
 let DB, UI={menu:'dashboard',model:'all',procSel:null,cert:null,stageCert:'all'};
 function defaultDB(){return{ver:2,auth:{id:'camera',pw:'qwe123'},people:[{id:uid(),name:'홍길동',email:'hong@example.com',dept:'인증팀'},{id:uid(),name:'김민수',email:'kim@example.com',dept:'개발팀'}],
- mail:{method:'mailto',serviceId:'',templateId:'',publicKey:'',fromName:'제품 인증 관리',autoSend:false,defaultDays:3},models:[]}}
+ mail:{method:'mailto',serviceId:'',templateId:'',publicKey:'',fromName:'리얼개발매니저',autoSend:false,defaultDays:3},models:[]}}
 function newProc(c){const p={};steps(c).forEach(s=>p[s.id]={items:s.items.map(()=>false),done:false,date:'',note:'',na:false});return p}
 function ensureCert(m,c){const base=newProc(c);m.proc[c]=Object.assign(base,m.proc[c]||{});if(!m.curStep[c]||!steps(c).some(s=>s.id===m.curStep[c]))m.curStep[c]=steps(c)[0].id}
 function tplStages(cert,start,assignee,email,days){let cur=start;return CERTS[cert].tpl.map(([n,d])=>{const s={id:uid(),cert,name:n,start:cur,end:addDays(cur,d-1),assignee:assignee||'',email:email||'',status:'대기',progress:0,notifyDays:days??3,memos:[],notifiedAt:null};cur=addDays(cur,d);return s})}
@@ -534,14 +650,14 @@ function mState(m){if(m.status&&m.status!=='자동')return m.status;const p=mPro
 function mLate(m){return m.stages.some(s=>stStatus(s)==='지연')}
 function curStage(m,c){return m.stages.find(s=>s.status!=='완료'&&(!c||s.cert===c))||null}
 function curStepName(m,c){const st=steps(c),i=st.findIndex(x=>x.id===m.curStep[c]);return i>=0?`STEP ${i+1}. ${st[i].name}`:'-'}
-function dueAlerts(){const out=[],t=today();DB.models.forEach(m=>m.stages.forEach(s=>{const st=stStatus(s);if(st==='완료'||st==='보류'||!s.start)return;const nd=+(s.notifyDays??DB.mail.defaultDays);const trig=pd(addDays(s.start,-nd));if(t>=trig&&t<=pd(s.start))out.push({m,s,trig:fmt(trig)})}));return out}
-function upcoming(days){const out=[];DB.models.forEach(m=>m.stages.forEach(s=>{if(!s.start||s.status==='완료')return;const n=daysFromToday(s.start);if(n>=0&&n<=days)out.push({m,s,n})}));return out.sort((a,b)=>a.n-b.n)}
+function dueAlerts(){const out=[],t=today();VM().forEach(m=>m.stages.forEach(s=>{const st=stStatus(s);if(st==='완료'||st==='보류'||!s.start)return;const nd=+(s.notifyDays??DB.mail.defaultDays);const trig=pd(addDays(s.start,-nd));if(t>=trig&&t<=pd(s.start))out.push({m,s,trig:fmt(trig)})}));return out}
+function upcoming(days){const out=[];VM().forEach(m=>m.stages.forEach(s=>{if(!s.start||s.status==='완료')return;const n=daysFromToday(s.start);if(n>=0&&n<=days)out.push({m,s,n})}));return out.sort((a,b)=>a.n-b.n)}
 function pendingCount(){return dueAlerts().filter(a=>!a.s.notifiedAt).length}
 
 /* ---------- login ---------- */
 function renderLogin(){
  document.getElementById('app').innerHTML=`<div class="login"><div class="lbox">
- <div class="logo">CERT</div><h1>제품 인증 관리 프로그램</h1><p>CE · KC · FCC · CCC · UL — 로그인 후 이용할 수 있습니다.</p>
+ <div class="logo">RDM</div><h1>리얼개발매니저</h1><p>스케줄 관리 · 개발관리 · 제품인증관리(CE·KC·FCC·CCC·UL)<br>로그인 후 이용할 수 있습니다.</p>
  <label>아이디<input id="lid" autocomplete="username" autofocus></label>
  <label>비밀번호<input id="lpw" type="password" autocomplete="current-password"></label>
  <div class="lopt"><label><input type="checkbox" id="lkeep" checked> 로그인 상태 유지</label><button class="lnk" onclick="resetPw()">비밀번호 초기화</button></div>
@@ -561,29 +677,29 @@ function loggedIn(){if(sessionStorage.getItem(SS_KEY))return true;try{if(localSt
 function logout(){if(!confirm('로그아웃 하시겠습니까?'))return;sessionStorage.removeItem(SS_KEY);sessionStorage.removeItem('ceMgr.alertShown');try{localStorage.removeItem(KEEP_KEY)}catch(e){}render()}
 
 /* ---------- shell ---------- */
-const MENUS=[['dashboard','📊','진행 현황'],['stages','🗂️','단계·일정 관리'],['process','✅','인증 프로세스'],['timeline','📅','일정 타임라인'],['alerts','🔔','메일 알림'],['models','📦','모델 관리'],['export','📤','엑셀 출력·백업'],['settings','⚙️','설정']];
+const MENUS=[['dashboard','📊','진행 현황'],['stages','🗓️','스케줄 관리'],['timeline','📅','일정 타임라인'],['process','✅','프로세스 관리'],['chat','💬','메신저'],['alerts','🔔','메일 알림'],['models','📦','모델 관리'],['export','📤','엑셀 출력·백업'],['settings','⚙️','설정']];
 function render(){
  if(!loggedIn()){renderLogin();return}
- if(UI.model!=='all'&&!M(UI.model))UI.model='all';
+ if(UI.model!=='all'&&!VM().some(m=>m.id===UI.model))UI.model='all';
  document.getElementById('peopleList').innerHTML=DB.people.map(p=>`<option value="${esc(p.name)}">${esc(p.email)}</option>`).join('');
  const pc=pendingCount();
  const main=document.querySelector('main');const st=main?main.scrollTop:0;
  document.getElementById('app').innerHTML=`<div class="app">
- <header class="mtop"><div class="logo">CERT</div><b>${(MENUS.find(x=>x[0]===UI.menu)||MENUS[0])[2]}</b>${cloudConf()?cloudBadge():''}<button onclick="go('alerts')" title="메일 알림">🔔${pc?`<span class="bdg">${pc}</span>`:''}</button></header>
- <aside class="side"><div class="brand"><div class="logo">CERT</div><div><b>제품 인증 관리</b><small>CE · KC · FCC · CCC · UL</small></div></div>
- <nav class="menu">${MENUS.map(([k,ic,t])=>`<div class="mi ${UI.menu===k?'on':''}" onclick="go('${k}')" title="${t}"><span>${ic}</span><span class="tx">${t}</span>${k==='alerts'&&pc?`<span class="bdg">${pc}</span>`:''}</div>`).join('')}</nav>
- <div class="cloudbar">${cloudBadge()}</div><div class="sfoot"><span>👤 ${esc(DB.auth.id)}</span><button onclick="logout()">로그아웃</button></div></aside>
+ <header class="mtop"><div class="logo">RDM</div><b>${(MENUS.find(x=>x[0]===UI.menu)||MENUS[0])[2]}</b>${cloudConf()?cloudBadge():''}<button onclick="go('alerts')" title="메일 알림">🔔${pc?`<span class="bdg">${pc}</span>`:''}</button></header>
+ <aside class="side"><div class="brand"><div class="logo">RDM</div><div><b>리얼개발매니저</b><small>스케줄 · 개발관리 · 제품인증관리</small></div></div>
+ <nav class="menu">${MENUS.map(([k,ic,t])=>`<div class="mi ${UI.menu===k?'on':''}" onclick="go('${k}')" title="${t}"><span>${ic}</span><span class="tx">${t}</span>${k==='alerts'&&pc?`<span class="bdg">${pc}</span>`:''}${k==='chat'?`<span class="bdg chatbdg" style="${chatUnreadTotal()?'':'display:none'}">${chatUnreadTotal()}</span>`:''}</div>`).join('')}</nav>
+ <div class="cloudbar">${cloudBadge()}</div><div class="sfoot"><span style="cursor:pointer" title="사용자 변경" onclick="openUserPicker()">👤 ${esc((curUser()||{}).name||DB.auth.id)}${curUser()?(isAdmin()?' · 관리자':' · 일반'):''}</span><button onclick="logout()">로그아웃</button></div></aside>
  <div class="mainwrap"><div class="tabs">
   <div class="tab ${UI.model==='all'?'on':''}" onclick="selModel('all')">📋 전체 모델</div>
-  ${DB.models.map(m=>`<div class="tab ${UI.model===m.id?'on':''}" onclick="selModel('${m.id}')">${mLate(m)?'🔴':mState(m)==='완료'?'🟢':'🔵'} ${esc(m.name)} <span class="tp">${mProg(m)}%</span></div>`).join('')}
+  ${VM().map(m=>`<div class="tab ${UI.model===m.id?'on':''}" onclick="selModel('${m.id}')">${mLate(m)?'🔴':mState(m)==='완료'?'🟢':'🔵'} ${esc(m.name)} <span class="tp">${mProg(m)}%</span></div>`).join('')}
   <div class="tab add" onclick="openModelForm()">＋ 모델 추가</div></div>
- <main>${(VIEWS[UI.menu]||viewDashboard)()}</main></div>${mobileNav(pc)}</div>`;
- if(st&&UI._keepScroll)document.querySelector('main').scrollTop=st;UI._keepScroll=false;labelTables();
+ <main class="${UI.menu==='chat'?'chatmain':''}">${(VIEWS[UI.menu]||viewDashboard)()}</main></div>${mobileNav(pc)}</div>`;
+ if(st&&UI._keepScroll)document.querySelector('main').scrollTop=st;UI._keepScroll=false;labelTables();if(restricted()&&!curUser()&&!document.querySelector('#modal .mbg'))setTimeout(()=>openUserPicker(true),0);if(UI.menu==='chat'&&CHAT.open)renderMsgs(true);
 }
 function labelTables(){document.querySelectorAll('table.rt').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());t.querySelectorAll('tbody tr').forEach(tr=>{if(tr.classList.contains('grp'))return;[...tr.children].forEach((td,i)=>{if(hs[i]!==undefined)td.setAttribute('data-l',hs[i])})})})}
-const BNAV=[['dashboard','📊','현황'],['stages','🗂️','단계'],['process','✅','프로세스'],['timeline','📅','일정']];
-function mobileNav(pc){const more=!BNAV.some(b=>b[0]===UI.menu);return `<nav class="bnav">${BNAV.map(([k,ic,t])=>`<div class="${UI.menu===k?'on':''}" onclick="go('${k}')"><span>${ic}</span><span>${t}</span></div>`).join('')}<div class="${more?'on':''}" onclick="openMore()"><span>☰</span><span>더보기</span>${pc?`<span class="bdg">${pc}</span>`:''}</div></nav>`}
-function openMore(){const pc=pendingCount();modal('메뉴',[['alerts','🔔','메일 알림'],['models','📦','모델 관리'],['export','📤','엑셀 출력·백업'],['settings','⚙️','설정']].map(([k,ic,t])=>`<div class="sheet-item" onclick="closeModal();go('${k}')"><span>${ic}</span><span style="flex:1">${t}</span>${k==='alerts'&&pc?`<span class="chip c-bad">${pc}</span>`:''}<span class="muted">›</span></div>`).join('')+installItem()+`<div class="sheet-item" onclick="closeModal();logout()"><span>🚪</span><span style="flex:1">로그아웃 (${esc(DB.auth.id)})</span></div>`,`<button class="btn" onclick="closeModal()">닫기</button>`)}
+const BNAV=[['dashboard','📊','현황'],['stages','🗓️','스케줄'],['chat','💬','메신저'],['process','✅','프로세스']];
+function mobileNav(pc){const more=!BNAV.some(b=>b[0]===UI.menu);return `<nav class="bnav">${BNAV.map(([k,ic,t])=>`<div class="${UI.menu===k?'on':''}" onclick="go('${k}')"><span>${ic}</span><span>${t}</span>${k==='chat'?`<span class="bdg chatbdg" style="${chatUnreadTotal()?'':'display:none'}">${chatUnreadTotal()}</span>`:''}</div>`).join('')}<div class="${more?'on':''}" onclick="openMore()"><span>☰</span><span>더보기</span>${pc?`<span class="bdg">${pc}</span>`:''}</div></nav>`}
+function openMore(){const pc=pendingCount();modal('메뉴',[['timeline','📅','일정 타임라인'],['alerts','🔔','메일 알림'],['models','📦','모델 관리'],['export','📤','엑셀 출력·백업'],['settings','⚙️','설정']].map(([k,ic,t])=>`<div class="sheet-item" onclick="closeModal();go('${k}')"><span>${ic}</span><span style="flex:1">${t}</span>${k==='alerts'&&pc?`<span class="chip c-bad">${pc}</span>`:''}<span class="muted">›</span></div>`).join('')+`<div class="sheet-item" onclick="openUserPicker()"><span>👤</span><span style="flex:1">사용자: ${esc((curUser()||{}).name||'선택 안 함')}${curUser()?(isAdmin()?' (관리자)':' (일반)'):''}</span><span class="muted">변경 ›</span></div>`+installItem()+`<div class="sheet-item" onclick="closeModal();logout()"><span>🚪</span><span style="flex:1">로그아웃 (${esc(DB.auth.id)})</span></div>`,`<button class="btn" onclick="closeModal()">닫기</button>`)}
 function rr(){UI._keepScroll=true;render()}
 function go(k){UI.menu=k;render()}
 function selModel(id){UI.model=id;UI.procSel=null;UI.stageCert='all';if(['models','settings'].includes(UI.menu))UI.menu='dashboard';render()}
@@ -597,7 +713,7 @@ function card(k,val,unit,cls){return `<div class="card ${cls}"><div class="k">${
 function certLines(m){return m.certs.map(c=>{const pi=procInfo(m,c);return `<div style="margin:2px 0">${ctag(c)}<span class="small">${esc(curStepName(m,c))}</span> <span class="small muted">(${pi.done}/${pi.total})</span></div>`}).join('')||'<span class="muted small">인증 미선택</span>'}
 function viewDashboard(){
  if(UI.model!=='all')return viewModelDash(M(UI.model));
- const ms=DB.models,act=ms.filter(m=>mState(m)==='진행중');
+ const ms=VM(),act=ms.filter(m=>mState(m)==='진행중');
  const stAll=ms.flatMap(m=>m.stages.map(stStatus));
  const cnt=k=>stAll.filter(x=>x===k).length;
  const order={'진행중':0,'준비':1,'보류':2,'완료':3};
@@ -612,10 +728,10 @@ function viewDashboard(){
  let acc=0;const seg=cols.map(([k,c])=>{const a=acc;acc+=cnt(k)/tot*100;return `${c} ${a}% ${acc}%`}).join(',');
  const donut=`<div class="donut" style="background:conic-gradient(${stAll.length?seg:'#e6ebf3 0 100%'})"><b>${stAll.length}<small>전체 단계</small></b></div>
   <div class="legend" style="justify-content:center">${cols.map(([k,c])=>`<span><i class="sq" style="background:${c}"></i>${k} ${cnt(k)}</span>`).join('')}</div>`;
- const certSum=CERT_KEYS.map(c=>{const mm=ms.filter(m=>m.certs.includes(c));if(!mm.length)return `<div class="certrow"><div>${ctag(c)}</div><div class="bar"><i style="width:0"></i></div><span class="pct muted">-</span><span class="small muted">대상 모델 없음</span></div>`;
+ const certSum=CERT_KEYS.map(c=>{const mm=ms.filter(m=>m.certs.includes(c));if(!mm.length)return '';if(0)return `<div class="certrow"><div>${ctag(c)}</div><div class="bar"><i style="width:0"></i></div><span class="pct muted">-</span><span class="small muted">대상 모델 없음</span></div>`;
   const p=Math.round(mm.reduce((a,m)=>a+mProg(m,c),0)/mm.length),done=mm.filter(m=>mProg(m,c)>=100).length;
   return `<div class="certrow" style="cursor:pointer" onclick="UI.cert='${c}';go('process')"><div>${ctag(c)}</div><div class="bar ${p>=100?'ok':''}"><i style="width:${p}%;background:${CERTS[c].color}"></i></div><span class="pct">${p}%</span><span class="small muted">${mm.length}개 모델 · 완료 ${done}</span></div>`}).join('');
- const board=sorted.length?`<table class="rt"><thead><tr><th>모델</th><th>인증</th><th>상태</th><th style="width:16%">진행률</th><th>현재 진행 단계</th><th>인증 프로세스 위치</th><th>단계별 상태</th><th>목표일</th><th>담당</th></tr></thead><tbody>
+ const board=sorted.length?`<table class="rt"><thead><tr><th>모델</th><th>인증</th><th>상태</th><th style="width:16%">진행률</th><th>현재 진행 단계</th><th>프로세스 위치</th><th>단계별 상태</th><th>목표일</th><th>담당</th></tr></thead><tbody>
  ${sorted.map(m=>{const cs=curStage(m),p=mProg(m);return `<tr class="click" onclick="openModel('${m.id}')">
   <td><b>${esc(m.name)}</b><div class="small muted">${esc(m.category||'')}</div></td>
   <td>${m.certs.map(ctag).join('')}</td>
@@ -632,7 +748,7 @@ function viewDashboard(){
  return ph('진행 현황','전체 모델 한눈에 보기 · 기준일 '+fmt(today()))+
  `<div class="cards">${card('전체 모델',ms.length,'개','')}${card('진행중 모델',act.length,'개','prog')}${card('완료 모델',ms.filter(m=>mState(m)==='완료').length,'개','ok')}${card('지연 단계',cnt('지연'),'건','bad')}${card('발송 대기 알림',pendingCount(),'건','warn')}</div>
  <div class="grid2" style="margin-bottom:16px"><div class="panel"><h3>📈 진행중 모델 진행률 그래프 <span class="sp"></span><span class="small muted">막대를 클릭하면 상세로 이동</span></h3>${chart}</div>
- <div class="panel"><h3>🧩 전체 단계 상태 분포</h3>${donut}<h3 style="margin-top:18px">🏷️ 인증별 평균 진행률</h3>${certSum}</div></div>
+ <div class="panel"><h3>🧩 전체 단계 상태 분포</h3>${donut}<h3 style="margin-top:18px">🏷️ 프로세스별 평균 진행률</h3>${certSum}</div></div>
  <div class="panel"><h3>🗺️ 모델별 진행 상태 보드</h3><div style="overflow-x:auto">${board}</div></div>
  <div class="panel"><h3>⏰ 14일 내 시작 예정 일정</h3>${upl}</div>`;
 }
@@ -643,7 +759,7 @@ function viewModelDash(m){
  return ph(`${esc(m.name)}`,`${esc(m.category||'')} ${m.code?'· '+esc(m.code):''}`,`${m.asana?`<button class="btn" onclick="openAsanaImport('${m.id}')">🔄 Asana 다시 가져오기</button>`:''}<button class="btn" onclick="openModelForm('${m.id}')">✏️ 모델·인증 수정</button><button class="btn" onclick="go('stages')">🗂️ 단계 관리</button><button class="btn pri" onclick="go('process')">✅ 인증 프로세스</button>`)+
  `<div class="panel"><div class="mhead"><div class="ring" style="--p:${p}"><span>${p}%<small>실적 진행률</small></span></div>
  <div class="minfo"><div><span>상태</span>${chip(mState(m))} ${mLate(m)?chip('지연'):''}</div><div><span>계획 진행률(경과일 기준)</span><b>${pl??'-'}%</b> ${pl!=null?(p>=pl?'<span class="chip c-ok">정상</span>':'<span class="chip c-bad">'+(pl-p)+'%p 지연</span>'):''}</div>
- <div><span>받을 인증</span>${m.certs.map(ctag).join('')||'-'}</div>
+ <div><span>적용 프로세스</span>${m.certs.map(ctag).join('')||'-'}</div>
  <div><span>기간</span>${esc(r.start||'-')} ~ ${esc(r.end||'-')}</div><div><span>목표일</span>${esc(m.target||'-')} <span class="dd ${m.target&&daysFromToday(m.target)<0?'bad':''}">${m.target?dday(m.target):''}</span></div>
  <div><span>책임자</span>${esc(m.owner||'-')} <span class="small muted">${esc(m.ownerEmail||'')}</span></div>${m.asana?`<div><span>Asana 연동</span>${m.asana.url?`<a href="${esc(m.asana.url)}" target="_blank" rel="noopener">Asana에서 열기</a>`:'파일 가져오기'} <span class="small muted">${esc(m.asana.importedAt||'')}</span></div>`:''}
  ${m.certs.includes('CE')?`<div style="grid-column:1/-1"><span>CE 적용 지침</span>${(m.directives||[]).map(d=>`<span class="tag">${esc(d)}</span>`).join('')||'-'}</div>`:''}</div></div>
@@ -651,15 +767,15 @@ function viewModelDash(m){
  <div class="grid2"><div class="panel"><h3>📊 인증·단계별 진행률</h3>
  ${m.stages.length?groups.map(c=>{const st=m.stages.filter(s=>s.cert===c);if(!st.length)return '';const cp=Math.round(st.reduce((a,s)=>a+sProg(s),0)/st.length);
   return `<div style="margin:6px 0 4px" class="flexc">${ctag(c)}<b class="small">${c?CERTS[c].region:'공통'} · ${cp}%</b></div>`+st.map(s=>{const ss=stStatus(s);return `<div class="hbar-row"><div class="nm" title="${esc(s.name)}">${esc(s.name)}</div><div class="bar ${ss==='완료'?'ok':''}"><i style="width:${sProg(s)}%;${ss==='지연'?'background:var(--bad)':''}"></i></div><span class="pct">${sProg(s)}%</span><span>${chip(ss)}</span></div>`}).join('')}).join(''):'<div class="empty">등록된 단계가 없습니다. <button class="lnk" onclick="go(\'stages\')">단계 추가하기</button></div>'}</div>
- <div class="panel"><h3>✅ 인증 프로세스 위치</h3>${m.certs.map(c=>{const pi=procInfo(m,c);return `<div class="ctrack"><div class="flexc" style="margin-bottom:6px">${ctag(c)}<span class="small"><b>${esc(curStepName(m,c))}</b></span><span class="small muted" style="margin-left:auto">${pi.done}/${pi.total} (${pi.pct}%)</span></div>${miniTrack(m,c)}</div>`}).join('')||'<div class="empty">선택된 인증이 없습니다.</div>'}
+ <div class="panel"><h3>✅ 프로세스 위치</h3>${m.certs.map(c=>{const pi=procInfo(m,c);return `<div class="ctrack"><div class="flexc" style="margin-bottom:6px">${ctag(c)}<span class="small"><b>${esc(curStepName(m,c))}</b></span><span class="small muted" style="margin-left:auto">${pi.done}/${pi.total} (${pi.pct}%)</span></div>${miniTrack(m,c)}</div>`}).join('')||'<div class="empty">선택된 인증이 없습니다.</div>'}
  <h3 style="margin-top:18px">📝 최근 메모</h3>${memos.length?memos.map(x=>`<div class="memo"><div class="mmh"><b>${esc(x.by)}</b>${chip(x.status||'-')}${ctag(x.cert)}<span>${esc(x.stage)}</span><span style="margin-left:auto">${esc(x.at)}</span></div>${esc(x.text).replace(/\n/g,'<br>')}</div>`).join(''):'<div class="empty">메모가 없습니다.</div>'}</div></div>`;
 }
 function miniTrack(m,c){return `<div class="track">${steps(c).map((p,i)=>{const s=m.proc[c][p.id];const cl=s.na?'na':s.done?'done':'';return `${i?`<span class="ln ${s.done?'done':''}"></span>`:''}<span class="dot ${cl} ${m.curStep[c]===p.id?'cur':''}" title="STEP ${i+1}. ${esc(p.name)}${s.na?' (해당없음)':s.done?' (완료)':''}" onclick="UI.procSel='${p.id}';openModel('${m.id}','process','${c}')">${s.done?'✓':i+1}</span>`}).join('')}</div>`}
 
-/* ---------- 단계·일정 관리 ---------- */
-function modelPicker(title,menu){return ph(title,'모델을 선택하세요')+(DB.models.length?`<div class="mcards">${DB.models.map(m=>{const p=mProg(m);return `<div class="mcard" onclick="openModel('${m.id}','${menu}')"><div class="flexc"><b style="flex:1">${esc(m.name)}</b>${chip(mState(m))}</div><div style="margin:6px 0 4px">${m.certs.map(ctag).join('')}</div><div class="small muted" style="margin-bottom:10px">${esc(m.category||'')} · 단계 ${m.stages.length}개</div><div class="flexc"><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="pct">${p}%</span></div></div>`}).join('')}</div>`:'<div class="panel empty">등록된 모델이 없습니다. <button class="lnk" onclick="openModelForm()">모델 추가</button></div>')}
+/* ---------- 스케줄 관리 ---------- */
+function modelPicker(title,menu){return ph(title,'모델을 선택하세요')+(VM().length?`<div class="mcards">${VM().map(m=>{const p=mProg(m);return `<div class="mcard" onclick="openModel('${m.id}','${menu}')"><div class="flexc"><b style="flex:1">${esc(m.name)}</b>${chip(mState(m))}</div><div style="margin:6px 0 4px">${m.certs.map(ctag).join('')}</div><div class="small muted" style="margin-bottom:10px">${esc(m.category||'')} · 단계 ${m.stages.length}개</div><div class="flexc"><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="pct">${p}%</span></div></div>`}).join('')}</div>`:'<div class="panel empty">등록된 모델이 없습니다. <button class="lnk" onclick="openModelForm()">모델 추가</button></div>')}
 function viewStages(){
- if(UI.model==='all')return modelPicker('단계·일정 관리','stages');
+ if(UI.model==='all')return modelPicker('스케줄 관리','stages');
  const m=M(UI.model);
  const fc=UI.stageCert;const groups=[...m.certs,...(m.stages.some(s=>!s.cert)?['']:[])].filter(c=>fc==='all'||c===fc);
  const row=(s,i)=>{const st=stStatus(s),last=s.memos[s.memos.length-1],days=s.start&&s.end?diffDays(s.start,s.end)+1:'';
@@ -673,13 +789,13 @@ function viewStages(){
   <td style="white-space:nowrap"><button class="ib" title="위로" onclick="moveStage('${m.id}','${s.id}',-1)">▲</button><button class="ib" title="아래로" onclick="moveStage('${m.id}','${s.id}',1)">▼</button><button class="ib" title="수정" onclick="openStageForm('${m.id}','${s.id}')">✏️</button><button class="ib" title="삭제" onclick="delStage('${m.id}','${s.id}')">🗑️</button></td></tr>`};
  const body=groups.map(c=>{const st=m.stages.filter(s=>s.cert===c);if(!st.length)return c?`<tr class="grp"><td colspan="9">${ctag(c)} ${c?CERTS[c].region:''} — 단계 없음 <button class="lnk" onclick="openTplForm('${m.id}','${c}')">표준 단계 생성</button></td></tr>`:'';
   const cp=Math.round(st.reduce((a,s)=>a+sProg(s),0)/st.length);
-  return `<tr class="grp"><td colspan="9">${ctag(c)} ${c?CERTS[c].region+' 인증':'공통'} · ${st.length}개 단계 · 진행률 ${cp}%</td></tr>`+st.map(row).join('')}).join('');
+  return `<tr class="grp"><td colspan="9">${ctag(c)} ${c?certLabel(c):'공통'} · ${st.length}개 단계 · 진행률 ${cp}%</td></tr>`+st.map(row).join('')}).join('');
  const p=mProg(m);
  const chips=`<div class="chips"><span class="fchip ${fc==='all'?'on':''}" onclick="UI.stageCert='all';rr()">전체</span>${m.certs.map(c=>`<span class="fchip ${fc===c?'on':''}" onclick="UI.stageCert='${c}';rr()">${c}</span>`).join('')}${m.stages.some(s=>!s.cert)?`<span class="fchip ${fc===''?'on':''}" onclick="UI.stageCert='';rr()">공통</span>`:''}</div>`;
- return ph(`🗂️ ${esc(m.name)} – 단계·일정 관리`,`전체 진행률 <b>${p}%</b>`,`<button class="btn" onclick="openTplForm('${m.id}')">📋 인증 표준 단계 불러오기</button><button class="btn pri" onclick="openStageForm('${m.id}')">＋ 단계 추가</button>`)+
+ return ph(`🗂️ ${esc(m.name)} – 스케줄 관리`,`전체 진행률 <b>${p}%</b>`,`<button class="btn" onclick="openTplForm('${m.id}')">📋 표준 단계 불러오기</button><button class="btn pri" onclick="openStageForm('${m.id}')">＋ 단계 추가</button>`)+
  `<div class="panel"><div class="flexc" style="margin-bottom:12px"><div class="bar ${p>=100?'ok':''}" style="flex:1;height:12px"><i style="width:${p}%"></i></div><span class="pct">${p}%</span></div>${chips}
  <div style="overflow-x:auto">${m.stages.length||m.certs.length?`<table class="rt"><thead><tr><th>No</th><th>인증 / 단계명</th><th>기간</th><th>담당자</th><th>상태</th><th>진행률</th><th>메일 알림</th><th>메모</th><th>관리</th></tr></thead><tbody>${body}</tbody></table>`:'<div class="empty">등록된 단계가 없습니다.</div>'}</div></div>
- <div class="note">💡 단계와 기간은 직접 입력하거나, <b>인증 표준 단계 불러오기</b>로 인증별 기본 단계를 만든 뒤 수정하세요. 상태를 <b>완료</b>로 바꾸면 진행률이 100%가 되고, 종료일이 지났는데 완료되지 않은 단계는 자동으로 <b style="color:var(--bad)">지연</b> 표시됩니다.</div>`;
+ <div class="note">💡 단계와 기간은 직접 입력하거나, <b>표준 단계 불러오기</b>로 인증·개발 프로세스별 기본 단계를 만든 뒤 수정하세요. 상태를 <b>완료</b>로 바꾸면 진행률이 100%가 되고, 종료일이 지났는데 완료되지 않은 단계는 자동으로 <b style="color:var(--bad)">지연</b> 표시됩니다.</div>`;
 }
 function setStage(mid,sid,k,val){const s=S(M(mid),sid);s[k]=val;if(k==='status'){if(val==='완료')s.progress=100;else if(val==='진행중'&&!+s.progress)s.progress=10}if(k==='progress'&&val>=100&&s.status!=='완료')s.status='완료';if(k==='progress'&&val>0&&s.status==='대기')s.status='진행중';save();rr()}
 function moveStage(mid,sid,d){const m=M(mid),i=m.stages.findIndex(s=>s.id===sid),cert=m.stages[i].cert;let j=i+d;while(j>=0&&j<m.stages.length&&m.stages[j].cert!==cert)j+=d;if(j<0||j>=m.stages.length)return;[m.stages[i],m.stages[j]]=[m.stages[j],m.stages[i]];save();rr()}
@@ -711,9 +827,9 @@ function saveStage(mid,sid){
   const li=m.stages.map(x=>x.cert).lastIndexOf(data.cert);if(li>=0)m.stages.splice(li+1,0,s);else m.stages.push(s)}
  save();closeModal();rr();toast('저장되었습니다.');
 }
-function openTplForm(mid,cert){const m=M(mid);if(!m.certs.length)return alert('먼저 모델 수정에서 받을 인증을 선택하세요.');
+function openTplForm(mid,cert){const m=M(mid);if(!m.certs.length)return alert('먼저 모델 수정에서 적용 프로세스을 선택하세요.');
  const c0=cert||(UI.stageCert!=='all'&&UI.stageCert?UI.stageCert:m.certs[0]);
- modal('인증 표준 단계 불러오기',`<div class="row2"><label>인증 종류<select id="t_cert" onchange="tplPrev()">${m.certs.map(c=>`<option value="${c}" ${c===c0?'selected':''}>${c} (${CERTS[c].region})</option>`).join('')}</select></label><label>시작일<input type="date" id="t_start" value="${esc(m.start||fmt(today()))}"></label></div>
+ modal('표준 단계 불러오기',`<div class="row2"><label>인증 종류<select id="t_cert" onchange="tplPrev()">${m.certs.map(c=>`<option value="${c}" ${c===c0?'selected':''}>${c} (${CERTS[c].region})</option>`).join('')}</select></label><label>시작일<input type="date" id="t_start" value="${esc(m.start||fmt(today()))}"></label></div>
  <div id="t_prev" class="note" style="margin-bottom:12px"></div>
  <div class="row3"><label>방식<select id="t_mode"><option value="append">기존 단계 뒤에 추가</option><option value="replace">이 인증의 기존 단계 교체</option></select></label><label>담당자<input id="t_as" list="peopleList" value="${esc(m.owner||'')}" onchange="document.getElementById('t_em').value='';fillEmail('t_as','t_em')"></label><label>이메일<input id="t_em" value="${esc(m.ownerEmail||'')}"></label></div>`,
  `<button class="btn" onclick="closeModal()">취소</button><button class="btn pri" onclick="applyTpl('${mid}')">생성</button>`);tplPrev()}
@@ -739,21 +855,21 @@ function delMemo(mid,sid,id){if(!confirm('메모를 삭제할까요?'))return;co
 /* ---------- 인증 프로세스 ---------- */
 function viewProcess(){
  if(UI.model==='all'){
-  const c=CERTS[UI.cert]?UI.cert:'CE';const st=steps(c);const ms=DB.models.filter(m=>m.certs.includes(c));
+  const c=CERTS[UI.cert]?UI.cert:'CE';const st=steps(c);const ms=VM().filter(m=>m.certs.includes(c));
   const head=st.map((p,i)=>`<th title="${esc(p.name)}">S${i+1}</th>`).join('');
   const rows=ms.map(m=>{const pi=procInfo(m,c);return `<tr class="click" onclick="openModel('${m.id}','process','${c}')"><td><b>${esc(m.name)}</b><div class="small muted">${pi.done}/${pi.total} 완료</div></td>${st.map(p=>{const s=m.proc[c][p.id],part=s.items.some(Boolean);let t=s.na?'<span class="n">N/A</span>':s.done?'<span class="y">✔</span>':part?'<span class="p">◐</span>':'<span class="n">–</span>';if(m.curStep[c]===p.id)t=`<span class="cur">★${s.done?'✔':''}</span>`;return `<td>${t}</td>`}).join('')}<td><div class="flexc"><div class="bar" style="flex:1"><i style="width:${pi.pct}%;background:${CERTS[c].color}"></i></div><span class="pct">${pi.pct}%</span></div></td></tr>`}).join('');
-  return ph('✅ 인증 프로세스','인증 종류를 선택하면 표준 절차와 모델별 체크 현황을 볼 수 있습니다')+certTabs(CERT_KEYS,c)+
+  return ph('✅ 프로세스 관리 (인증 · 개발)','인증 종류를 선택하면 표준 절차와 모델별 체크 현황을 볼 수 있습니다')+certTabs(CERT_KEYS,c)+
   `<div class="note" style="margin-bottom:14px">${ctag(c)} <b>${CERTS[c].region}</b> — ${esc(CERTS[c].desc)}</div>
   <div class="panel">${procFlow(null,null,c)}</div>
   <div class="panel"><h3>${ctag(c)} 모델 × 프로세스 체크 현황</h3><div style="overflow-x:auto">${ms.length?`<table class="mx"><thead><tr><th>모델</th>${head}<th style="min-width:140px">진행률</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="empty">${c} 인증을 선택한 모델이 없습니다. 모델 관리에서 인증을 선택하세요.</div>`}</div>
   <div class="legend" style="margin-top:10px"><span><b style="color:var(--ok)">✔</b> 완료</span><span><b style="color:var(--warn)">◐</b> 일부 체크</span><span><b style="color:var(--accent)">★</b> 현재 단계</span><span>N/A 해당없음</span></div></div>`;
  }
  const m=M(UI.model);
- if(!m.certs.length)return ph(`✅ ${esc(m.name)} – 인증 프로세스`,'')+`<div class="panel empty">받을 인증이 선택되지 않았습니다.<br><button class="btn pri" style="margin-top:10px" onclick="openModelForm('${m.id}')">인증 선택하기</button></div>`;
+ if(!m.certs.length)return ph(`✅ ${esc(m.name)} – 프로세스`,'')+`<div class="panel empty">적용 프로세스이 선택되지 않았습니다.<br><button class="btn pri" style="margin-top:10px" onclick="openModelForm('${m.id}')">인증 선택하기</button></div>`;
  const c=m.certs.includes(UI.cert)?UI.cert:m.certs[0];UI.cert=c;
  const sel=UI.procSel&&m.proc[c][UI.procSel]?UI.procSel:m.curStep[c];const pi=procInfo(m,c);
- return ph(`✅ ${esc(m.name)} – 인증 프로세스`,`${c} 완료 ${pi.done}/${pi.total} (${pi.pct}%) · 현재: ${esc(curStepName(m,c))}`,`<button class="btn" onclick="openModelForm('${m.id}')">인증 추가/변경</button><button class="btn" onclick="resetProc('${m.id}','${c}')">${c} 초기화</button>`)+certTabs(m.certs,c,m)+
- `<div class="panel"><h3>${ctag(c)} ${c} 인증 프로세스 도표 <span class="sp"></span><span class="small muted">□ 체크박스 클릭 = 단계 완료 체크 · 박스 클릭 = 상세/세부 항목</span></h3>${procFlow(m,sel,c)}</div>
+ return ph(`✅ ${esc(m.name)} – 프로세스`,`${c} 완료 ${pi.done}/${pi.total} (${pi.pct}%) · 현재: ${esc(curStepName(m,c))}`,`<button class="btn" onclick="openModelForm('${m.id}')">프로세스 추가/변경</button><button class="btn" onclick="resetProc('${m.id}','${c}')">${c} 초기화</button>`)+certTabs(m.certs,c,m)+
+ `<div class="panel"><h3>${ctag(c)} ${certLabel(c)} 프로세스 도표 <span class="sp"></span><span class="small muted">□ 체크박스 클릭 = 단계 완료 체크 · 박스 클릭 = 상세/세부 항목</span></h3>${procFlow(m,sel,c)}</div>
  <div class="panel">${procDetail(m,sel,c)}</div>`;
 }
 function procFlow(m,sel,c){
@@ -787,7 +903,7 @@ function resetProc(mid,c){if(!confirm(`이 모델의 ${c} 프로세스 체크를
 
 /* ---------- 타임라인 ---------- */
 function viewTimeline(){
- const ms=(UI.model==='all'?DB.models:[M(UI.model)]).filter(m=>m.stages.some(s=>s.start&&s.end));
+ const ms=(UI.model==='all'?VM():[M(UI.model)]).filter(m=>m.stages.some(s=>s.start&&s.end));
  const title=ph('📅 일정 타임라인',UI.model==='all'?'전체 모델':esc(M(UI.model).name));
  if(!ms.length)return title+'<div class="panel empty">기간이 입력된 단계가 없습니다.</div>';
  const all=ms.flatMap(m=>m.stages.filter(s=>s.start&&s.end));
@@ -808,7 +924,7 @@ function viewTimeline(){
 /* ---------- 메일 알림 ---------- */
 function mailText(m,s){const days=daysFromToday(s.start);const last=s.memos[s.memos.length-1];const cn=s.cert||'공통';
  return{subject:`[${cn} 인증 알림] ${m.name} - '${s.name}' 단계 시작 ${days>0?days+'일 전':'당일'} (${s.start})`,
- body:`${s.assignee||'담당자'}님, 제품 인증 일정 알림입니다.\n\n■ 모델: ${m.name}${m.code?' ('+m.code+')':''}\n■ 인증: ${cn}${s.cert?' ('+CERTS[s.cert].region+')':''}\n■ 단계: ${s.name}\n■ 기간: ${s.start} ~ ${s.end} (${diffDays(s.start,s.end)+1}일)\n■ 시작까지: ${dday(s.start)}\n■ 현재 상태: ${stStatus(s)} / 진행률 ${sProg(s)}%\n■ 모델 전체 진행률: ${mProg(m)}%${s.cert?'\n■ '+s.cert+' 프로세스 현재 단계: '+curStepName(m,s.cert):''}${last?'\n■ 최근 메모: '+last.text:''}\n\n일정에 맞춰 준비 부탁드립니다.\n- 제품 인증 관리 프로그램`}}
+ body:`${s.assignee||'담당자'}님, 제품 인증 일정 알림입니다.\n\n■ 모델: ${m.name}${m.code?' ('+m.code+')':''}\n■ 프로세스: ${cn}${s.cert?' ('+CERTS[s.cert].region+')':''}\n■ 단계: ${s.name}\n■ 기간: ${s.start} ~ ${s.end} (${diffDays(s.start,s.end)+1}일)\n■ 시작까지: ${dday(s.start)}\n■ 현재 상태: ${stStatus(s)} / 진행률 ${sProg(s)}%\n■ 모델 전체 진행률: ${mProg(m)}%${s.cert?'\n■ '+s.cert+' 프로세스 현재 단계: '+curStepName(m,s.cert):''}${last?'\n■ 최근 메모: '+last.text:''}\n\n일정에 맞춰 준비 부탁드립니다.\n- 리얼개발매니저`}}
 async function sendOne(mid,sid,silent){
  const m=M(mid),s=S(m,sid);if(!s.email){if(!silent)alert('이 단계에 담당자 이메일이 없습니다. 단계 수정에서 입력하세요.');return false}
  const {subject,body}=mailText(m,s);const c=DB.mail;
@@ -850,7 +966,7 @@ function viewAlerts(){
  <div class="panel"><h3>🗓️ 30일 내 시작 예정</h3>${up.length?`<div style="overflow-x:auto"><table class="rt"><thead><tr><th>시작일</th><th>모델</th><th>인증 / 단계</th><th>담당자</th><th>알림 예정일</th><th>알림</th></tr></thead><tbody>${upRows}</tbody></table></div>`:'<div class="empty">30일 내 시작 예정 일정이 없습니다.</div>'}</div>`;
 }
 function exportICS(){
- const ms=UI.model==='all'?DB.models:[M(UI.model)];const ie=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+ const ms=UI.model==='all'?VM():[M(UI.model)];const ie=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');let L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cert Manager//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH'];let n=0;
  ms.forEach(m=>m.stages.forEach(s=>{if(!s.start||!s.end||s.status==='완료')return;const nd=+(s.notifyDays??DB.mail.defaultDays);const {body}=mailText(m,s);const cn=s.cert||'공통';
   L.push('BEGIN:VEVENT','UID:'+s.id+'@cert-manager','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+s.start.replace(/-/g,''),'DTEND;VALUE=DATE:'+addDays(s.end,1).replace(/-/g,''),'SUMMARY:'+ie(`[${cn}] ${m.name} - ${s.name}`),'DESCRIPTION:'+ie(body),
@@ -861,21 +977,21 @@ function exportICS(){
 
 /* ---------- 모델 관리 ---------- */
 function viewModels(){
- const rows=DB.models.map(m=>{const p=mProg(m);return `<tr><td><b>${esc(m.name)}</b><div class="small muted">${esc(m.code||'')}</div></td><td>${esc(m.category||'')}</td><td>${m.certs.map(ctag).join('')||'<span class="muted small">없음</span>'}</td><td class="small">${esc(m.owner||'')}<div class="muted">${esc(m.ownerEmail||'')}</div></td><td class="small">${esc(m.start||'-')} ~ ${esc(m.target||'-')}</td><td>${chip(mState(m))}</td><td style="min-width:120px"><div class="flexc"><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="pct">${p}%</span></div></td>
+ const rows=VM().map(m=>{const p=mProg(m);return `<tr><td><b>${esc(m.name)}</b><div class="small muted">${esc(m.code||'')}</div></td><td>${esc(m.category||'')}</td><td>${m.certs.map(ctag).join('')||'<span class="muted small">없음</span>'}</td><td class="small">${esc(m.owner||'')}<div class="muted">${esc(m.ownerEmail||'')}</div></td><td class="small">${esc(m.start||'-')} ~ ${esc(m.target||'-')}</td><td>${chip(mState(m))}</td><td style="min-width:120px"><div class="flexc"><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="pct">${p}%</span></div></td>
  <td style="white-space:nowrap"><button class="ib" onclick="openModel('${m.id}')" title="열기">📂</button><button class="ib" onclick="openModelForm('${m.id}')" title="수정">✏️</button><button class="ib" onclick="dupModel('${m.id}')" title="복제">📑</button><button class="ib" onclick="delModel('${m.id}')" title="삭제">🗑️</button></td></tr>`}).join('');
- return ph('📦 모델 관리',`${DB.models.length}개 모델`,`<button class="btn" onclick="openAsanaImport()">📥 Asana 가져오기</button><button class="btn pri" onclick="openModelForm()">＋ 모델 추가</button>`)+
- `<div class="panel" style="overflow-x:auto">${DB.models.length?`<table class="rt"><thead><tr><th>모델명</th><th>제품군</th><th>받을 인증</th><th>책임자</th><th>기간</th><th>상태</th><th>진행률</th><th>관리</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="empty">등록된 모델이 없습니다.</div>'}</div>
- <div class="panel"><h3>🏷️ 지원 인증 종류</h3>${CERT_KEYS.map(c=>`<div class="ctrack"><div class="flexc">${ctag(c)}<b>${CERTS[c].region}</b><span class="small muted">· 프로세스 ${steps(c).length}단계 · 표준 일정 ${CERTS[c].tpl.length}단계</span></div><div class="small muted" style="margin-top:4px">${esc(CERTS[c].desc)}</div></div>`).join('')}</div>`;
+ return ph('📦 모델 관리',`${VM().length}개 모델`,`<button class="btn" onclick="openAsanaImport()">📥 Asana 가져오기</button><button class="btn pri" onclick="openModelForm()">＋ 모델 추가</button>`)+
+ `<div class="panel" style="overflow-x:auto">${VM().length?`<table class="rt"><thead><tr><th>모델명</th><th>제품군</th><th>적용 프로세스</th><th>책임자</th><th>기간</th><th>상태</th><th>진행률</th><th>관리</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="empty">등록된 모델이 없습니다.</div>'}</div>
+ <div class="panel"><h3>🏷️ 지원 프로세스 (인증 · 개발)</h3>${CERT_KEYS.map(c=>`<div class="ctrack"><div class="flexc">${ctag(c)}<b>${CERTS[c].region}</b><span class="small muted">· 프로세스 ${steps(c).length}단계 · 표준 일정 ${CERTS[c].tpl.length}단계</span></div><div class="small muted" style="margin-top:4px">${esc(CERTS[c].desc)}</div></div>`).join('')}</div>`;
 }
 function openModelForm(id){
  const m=id?M(id):{name:'',code:'',category:'',certs:['CE'],directives:['LVD','EMC','RoHS'],owner:'',ownerEmail:'',start:fmt(today()),target:'',status:'자동',note:''};
  modal(id?'모델 정보 · 인증 수정':'새 모델 추가',`<div class="row2"><label>모델명 *<input id="m_name" value="${esc(m.name)}" placeholder="예) CAM-X200"></label><label>모델 코드 / 품번<input id="m_code" value="${esc(m.code)}"></label></div>
- <label>받을 인증 선택 * <span class="small">(선택한 인증의 실제 프로세스가 자동 생성됩니다)</span>
- <div class="certpick">${CERT_KEYS.map(c=>`<label class="cp ${m.certs.includes(c)?'on':''}" style="--cc:${CERTS[c].color}"><input type="checkbox" class="m_cert" value="${c}" ${m.certs.includes(c)?'checked':''} onchange="this.parentElement.classList.toggle('on',this.checked);certPrev()"> <b style="color:${CERTS[c].color}">${c}</b><small>${CERTS[c].region}</small></label>`).join('')}</div></label>
+ <label>적용 프로세스 선택 * <span class="small">(선택한 인증·개발 프로세스가 자동 생성됩니다)</span>
+ <div class="certpick">${CERT_KEYS.map(c=>(c==='CE'?'<div class="cpsep">🏷️ 제품 인증</div>':c==='완제품'?'<div class="cpsep">🛠️ 개발 프로세스</div>':'')+`<label class="cp ${m.certs.includes(c)?'on':''}" style="--cc:${CERTS[c].color}"><input type="checkbox" class="m_cert" value="${c}" ${m.certs.includes(c)?'checked':''} onchange="this.parentElement.classList.toggle('on',this.checked);certPrev()"> <b style="color:${CERTS[c].color}">${c}</b><small>${CERTS[c].region}</small></label>`).join('')}</div></label>
  <div id="m_prev" class="cprev" style="margin-bottom:12px"></div>
- <label class="flexc" style="color:var(--text)"><input type="checkbox" id="m_tpl" checked> ${id?'새로 추가한 인증의 표준 일정 단계도 자동 생성':'선택한 인증별 표준 일정 단계 자동 생성 (생성 후 수정 가능)'}</label>
+ <label class="flexc" style="color:var(--text)"><input type="checkbox" id="m_tpl" checked> ${id?'새로 추가한 프로세스의 표준 일정 단계도 자동 생성':'선택한 프로세스별 표준 일정 단계 자동 생성 (생성 후 수정 가능)'}</label>
  <div class="row2"><label>제품군<input id="m_cat" value="${esc(m.category)}" placeholder="예) 네트워크 카메라"></label><label>상태<select id="m_st">${MSTATUS.map(x=>`<option ${m.status===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
- <div class="row2"><label>인증 시작일<input type="date" id="m_start" value="${esc(m.start)}"></label><label>목표 완료일<input type="date" id="m_target" value="${esc(m.target)}"></label></div>
+ <div class="row2"><label>시작일<input type="date" id="m_start" value="${esc(m.start)}"></label><label>목표 완료일<input type="date" id="m_target" value="${esc(m.target)}"></label></div>
  <div class="row2"><label>책임자<input id="m_owner" list="peopleList" value="${esc(m.owner)}" onchange="document.getElementById('m_mail').value='';fillEmail('m_owner','m_mail')"></label><label>책임자 이메일<input id="m_mail" value="${esc(m.ownerEmail)}"></label></div>
  <label>CE 적용 지침/규정 (CE 선택 시)<div class="dirs">${DIRECTIVES.map(d=>`<label><input type="checkbox" class="m_dir" value="${d}" ${(m.directives||[]).includes(d)?'checked':''}> ${d}</label>`).join('')}</div></label>
  <label>비고<textarea id="m_note" rows="2">${esc(m.note)}</textarea></label>`,
@@ -883,10 +999,10 @@ function openModelForm(id){
  certPrev();
 }
 function certPrev(){const sel=[...document.querySelectorAll('.m_cert:checked')].map(x=>x.value);const el=document.getElementById('m_prev');if(!el)return;
- el.innerHTML=sel.length?sel.map(c=>`<div style="--cc:${CERTS[c].color}">${ctag(c)}<b>${CERTS[c].region}</b> — 생성될 프로세스 ${steps(c).length}단계: ${steps(c).map((p,i)=>`${i+1}.${esc(p.name)}`).join(' → ')}</div>`).join(''):'<div style="--cc:#d64545">받을 인증을 하나 이상 선택하세요.</div>'}
+ el.innerHTML=sel.length?sel.map(c=>`<div style="--cc:${CERTS[c].color}">${ctag(c)}<b>${CERTS[c].region}</b> — 생성될 프로세스 ${steps(c).length}단계: ${steps(c).map((p,i)=>`${i+1}.${esc(p.name)}`).join(' → ')}</div>`).join(''):'<div style="--cc:#d64545">적용 프로세스을 하나 이상 선택하세요.</div>'}
 function saveModel(id){
  const name=v('m_name');if(!name)return alert('모델명을 입력하세요.');
- const certs=[...document.querySelectorAll('.m_cert:checked')].map(x=>x.value);if(!certs.length)return alert('받을 인증을 하나 이상 선택하세요.');
+ const certs=[...document.querySelectorAll('.m_cert:checked')].map(x=>x.value);if(!certs.length)return alert('적용 프로세스을 하나 이상 선택하세요.');
  if(v('m_start')&&v('m_target')&&pd(v('m_target'))<pd(v('m_start')))return alert('목표일이 시작일보다 빠릅니다.');
  const gen=document.getElementById('m_tpl').checked;
  const data={name,code:v('m_code'),category:v('m_cat'),status:v('m_st'),start:v('m_start'),target:v('m_target'),owner:v('m_owner'),ownerEmail:v('m_mail'),note:v('m_note'),directives:[...document.querySelectorAll('.m_dir:checked')].map(x=>x.value)};
@@ -897,16 +1013,16 @@ function saveModel(id){
   removed.forEach(c=>{delete m.proc[c];delete m.curStep[c]});m.stages=m.stages.filter(s=>!removed.includes(s.cert));
   added.forEach(c=>{ensureCert(m,c);if(gen)m.stages.push(...tplStages(c,data.start||fmt(today()),data.owner,data.ownerEmail,DB.mail.defaultDays))});
   if(added.length)msg=`${added.join(', ')} 인증 프로세스가 생성되었습니다.`;
- }else{const m=newModel(data,CERT_KEYS.filter(c=>certs.includes(c)),gen);DB.models.push(m);UI.model=m.id;if(UI.menu==='models'||UI.menu==='settings')UI.menu='dashboard';msg=`${certs.join(', ')} 인증 프로세스가 생성되었습니다.`}
+ }else{const m=newModel(data,CERT_KEYS.filter(c=>certs.includes(c)),gen);DB.models.push(m);grantNew(m.id);UI.model=m.id;if(UI.menu==='models'||UI.menu==='settings')UI.menu='dashboard';msg=`${certs.join(', ')} 인증 프로세스가 생성되었습니다.`}
  save();closeModal();render();toast(msg);
 }
-function dupModel(id){const m=JSON.parse(JSON.stringify(M(id)));m.id=uid();m.name+=' (복사본)';m.stages.forEach(s=>{s.id=uid();s.memos=[];s.notifiedAt=null;s.status='대기';s.progress=0});m.proc={};m.curStep={};m.certs.forEach(c=>ensureCert(m,c));DB.models.push(m);save();render();toast('모델을 복제했습니다.')}
+function dupModel(id){const m=JSON.parse(JSON.stringify(M(id)));m.id=uid();m.name+=' (복사본)';m.stages.forEach(s=>{s.id=uid();s.memos=[];s.notifiedAt=null;s.status='대기';s.progress=0});m.proc={};m.curStep={};m.certs.forEach(c=>ensureCert(m,c));DB.models.push(m);grantNew(m.id);save();render();toast('모델을 복제했습니다.')}
 function delModel(id){const m=M(id);if(!confirm(`'${m.name}' 모델과 모든 단계·메모를 삭제할까요?`))return;DB.models=DB.models.filter(x=>x.id!==id);if(UI.model===id)UI.model='all';save();render()}
 
 /* ---------- 엑셀 출력 ---------- */
 function buildSheets(scope){
- const ms=scope==='all'?DB.models:[M(scope)];
- const s1=[['모델명','모델코드','제품군','받을 인증','책임자','책임자 이메일','상태','실적 진행률(%)','계획 진행률(%)','시작일','목표일','D-day','현재 진행 단계','인증별 프로세스 현재 단계','인증별 진행률','CE 적용 지침','비고']];
+ const ms=scope==='all'?VM():[M(scope)];
+ const s1=[['모델명','모델코드','제품군','적용 프로세스','책임자','책임자 이메일','상태','실적 진행률(%)','계획 진행률(%)','시작일','목표일','D-day','현재 진행 단계','인증별 프로세스 현재 단계','인증별 진행률','CE 적용 지침','비고']];
  ms.forEach(m=>{const cs=curStage(m);s1.push([m.name,m.code||'',m.category||'',m.certs.join(', '),m.owner||'',m.ownerEmail||'',mState(m)+(mLate(m)?' (지연 있음)':''),mProg(m),mPlan(m)??'',m.start||'',m.target||'',m.target?dday(m.target):'',cs?`[${cs.cert||'공통'}] ${cs.name}`:'',m.certs.map(c=>`${c}: ${curStepName(m,c)}`).join('\n'),m.certs.map(c=>`${c} ${mProg(m,c)}%`).join(', '),m.certs.includes('CE')?(m.directives||[]).join(', '):'',m.note||''])});
  const s2=[['모델명','인증','No','단계명','시작일','종료일','기간(일)','담당자','이메일','상태','진행률(%)','알림(시작 N일 전)','알림 발송일시','메모 수','최근 메모']];
  ms.forEach(m=>{const cnt={};m.stages.forEach(s=>{const k=s.cert||'공통';cnt[k]=(cnt[k]||0)+1;const l=s.memos[s.memos.length-1];s2.push([m.name,k,cnt[k],s.name,s.start||'',s.end||'',s.start&&s.end?diffDays(s.start,s.end)+1:'',s.assignee||'',s.email||'',stStatus(s),sProg(s),s.notifyDays??DB.mail.defaultDays,s.notifiedAt||'',s.memos.length,l?l.text:''])})});
@@ -922,11 +1038,11 @@ function buildSheets(scope){
  const s7=[['인증','지역','개요','No','표준 일정 단계','기본 기간(일)']];
  used.forEach(c=>CERTS[c].tpl.forEach(([n,d],i)=>s7.push([i?'':c,i?'':CERTS[c].region,i?'':CERTS[c].desc,i+1,n,d])));
  return [{name:'모델 현황',rows:s1,cols:[16,10,16,16,10,22,14,12,12,12,12,8,26,40,24,22,30]},{name:'단계 일정',rows:s2,cols:[16,7,5,26,12,12,8,10,22,8,10,12,16,8,40]},{name:'메모 이력',rows:s3,cols:[16,7,26,10,10,16,60]},
- {name:'인증 프로세스 현황',rows:s4,cols:[16,7,6,7,32,10,9,12,9,36]},{name:'인증 프로세스 체크상세',rows:s5,cols:[16,7,6,7,32,50,6]},{name:'인증 프로세스(표준)',rows:s6,cols:[7,11,6,7,32,56,50]},{name:'인증 표준 일정',rows:s7,cols:[7,11,60,5,30,12]}];
+ {name:'프로세스 현황',rows:s4,cols:[16,7,6,7,32,10,9,12,9,36]},{name:'프로세스 체크상세',rows:s5,cols:[16,7,6,7,32,50,6]},{name:'프로세스(표준)',rows:s6,cols:[7,11,6,7,32,56,50]},{name:'표준 일정',rows:s7,cols:[7,11,60,5,30,12]}];
 }
 async function exportExcel(){
  const scope=v('x_scope')||'all';const sheets=buildSheets(scope);
- const nm=(scope==='all'?'전체':M(scope).name).replace(/[\\/:*?"<>|]/g,'_');const fname=`인증관리_${nm}_${fmt(today())}`;
+ const nm=(scope==='all'?'전체':M(scope).name).replace(/[\\/:*?"<>|]/g,'_');const fname=`리얼개발매니저_${nm}_${fmt(today())}`;
  try{if(!window.XLSX)await loadScript('xlsx.full.min.js').catch(()=>loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'));
   const wb=XLSX.utils.book_new();sheets.forEach(sh=>{const ws=XLSX.utils.aoa_to_sheet(sh.rows);ws['!cols']=sh.cols.map(w=>({wch:w}));ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:0,c:sh.rows[0].length-1}})};XLSX.utils.book_append_sheet(wb,ws,sh.name.slice(0,31))});
   const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});await download(fname+'.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));toast('엑셀(.xlsx) 파일을 만들었습니다.');
@@ -940,21 +1056,19 @@ function exportXML(sheets,fname){
 }
 function viewExport(){
  return ph('📤 엑셀 출력 · 백업','')+
- `<div class="panel"><h3>📗 엑셀 파일로 출력</h3><div class="row2" style="max-width:640px"><label>출력 범위<select id="x_scope"><option value="all">전체 모델</option>${DB.models.map(m=>`<option value="${m.id}" ${UI.model===m.id?'selected':''}>${esc(m.name)} (${m.certs.join(', ')})</option>`).join('')}</select></label><div style="padding-top:20px"><button class="btn pri" onclick="exportExcel()">📥 엑셀 다운로드</button></div></div>
- <div class="note">엑셀 파일에 다음 7개 시트가 포함됩니다.<br>① 모델 현황 ② 단계 일정 ③ 메모 이력 ④ 인증 프로세스 현황(모델·인증·단계별 상태) ⑤ 인증 프로세스 체크상세(세부 항목별 ☑/☐) ⑥ 인증 프로세스(표준 절차: CE·KC·FCC·CCC·UL) ⑦ 인증 표준 일정<br>인터넷 연결 시 .xlsx로, 오프라인이면 엑셀에서 열리는 .xls 형식으로 저장됩니다.</div></div>
+ `<div class="panel"><h3>📗 엑셀 파일로 출력</h3><div class="row2" style="max-width:640px"><label>출력 범위<select id="x_scope"><option value="all">전체 모델</option>${VM().map(m=>`<option value="${m.id}" ${UI.model===m.id?'selected':''}>${esc(m.name)} (${m.certs.join(', ')})</option>`).join('')}</select></label><div style="padding-top:20px"><button class="btn pri" onclick="exportExcel()">📥 엑셀 다운로드</button></div></div>
+ <div class="note">엑셀 파일에 다음 7개 시트가 포함됩니다.<br>① 모델 현황 ② 단계 일정 ③ 메모 이력 ④ 프로세스 현황(모델·프로세스·단계별 상태) ⑤ 프로세스 체크상세(세부 항목별 ☑/☐) ⑥ 프로세스(표준 절차: 인증 CE·KC·FCC·CCC·UL / 개발 완제품·기구·HW·SW) ⑦ 인증 표준 일정<br>인터넷 연결 시 .xlsx로, 오프라인이면 엑셀에서 열리는 .xls 형식으로 저장됩니다.</div></div>
  <div class="panel"><h3>💾 데이터 백업 / 복원</h3><div class="small muted" style="margin-bottom:12px">데이터는 이 PC의 브라우저에 저장됩니다. 다른 PC에서 이어서 쓰려면 백업 파일을 저장해 가져가서 <b>복원</b>하세요.</div>
  <div class="flexc" style="flex-wrap:wrap"><button class="btn" onclick="backup()">⬇ 백업 파일(.json) 저장</button><label class="btn" style="margin:0;color:var(--text)">⬆ 백업 파일 복원<input type="file" accept=".json" style="display:none" onchange="restore(this)"></label></div></div>`;
 }
-function backup(){download(`인증관리_백업_${fmt(today())}.json`,JSON.stringify(DB,null,1),'application/json');toast('백업 파일을 저장했습니다.')}
+function backup(){download(`리얼개발매니저_백업_${fmt(today())}.json`,JSON.stringify(DB,null,1),'application/json');toast('백업 파일을 저장했습니다.')}
 function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.models)throw 0;if(!confirm('현재 데이터를 백업 파일 내용으로 바꿀까요?'+(CLOUD.on?'\n(클라우드 연결 중: 모든 기기에 반영됩니다)':'')))return;localStorage.setItem(LS_KEY,JSON.stringify(d));load();UI.model='all';render();toast('복원되었습니다.')}catch(e){alert('올바른 백업 파일이 아닙니다.')}};r.readAsText(f)}
 
 /* ---------- 설정 ---------- */
 function viewSettings(){
  const c=DB.mail;
  return ph('⚙️ 설정','')+cloudPanel()+(IS_STANDALONE?'':`<div class="panel"><h3>📲 모바일 앱 설치</h3><div class="small muted" style="margin-bottom:10px">휴대폰 홈 화면에 설치하면 아이콘을 눌러 앱처럼 전체 화면으로 실행됩니다. (https 주소로 열었을 때)</div><button class="btn pri" onclick="installApp()">홈 화면에 앱 설치</button></div>`)+
- `<div class="panel"><h3>👥 담당자 관리 <span class="sp"></span><button class="btn sm pri" onclick="addPerson()">＋ 담당자 추가</button></h3>
- <table><thead><tr><th>이름</th><th>이메일</th><th>부서</th><th></th></tr></thead><tbody>${DB.people.map(p=>`<tr><td><input value="${esc(p.name)}" onchange="setPerson('${p.id}','name',this.value)"></td><td><input value="${esc(p.email)}" onchange="setPerson('${p.id}','email',this.value)"></td><td><input value="${esc(p.dept||'')}" onchange="setPerson('${p.id}','dept',this.value)"></td><td><button class="ib" onclick="delPerson('${p.id}')">🗑️</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">담당자가 없습니다.</td></tr>'}</tbody></table>
- <div class="small muted" style="margin-top:8px">등록된 담당자는 단계 입력 시 자동완성되고 이메일이 자동으로 채워집니다.</div></div>
+ `${peoplePanel()}
  <div class="panel"><h3>✉️ 메일 알림 설정</h3>
  <div class="row2" style="max-width:700px"><label>발송 방식<select id="c_method" onchange="document.getElementById('ejs').style.display=this.value==='emailjs'?'block':'none'"><option value="mailto" ${c.method==='mailto'?'selected':''}>메일 프로그램 열기 (Outlook 등, 설정 불필요)</option><option value="emailjs" ${c.method==='emailjs'?'selected':''}>EmailJS 자동 발송 (무료 계정 필요)</option></select></label>
  <label>기본 알림 시점 (시작 N일 전)<input type="number" id="c_days" min="0" max="60" value="${c.defaultDays}"></label></div>
@@ -964,12 +1078,12 @@ function viewSettings(){
  <div style="margin-top:12px" class="flexc"><button class="btn pri" onclick="saveMail()">메일 설정 저장</button><button class="btn" onclick="testMail()">테스트 메일</button></div></div>
  <div class="panel"><h3>🔐 계정 (로그인 정보)</h3><div class="row3" style="max-width:700px"><label>아이디<input id="a_id" value="${esc(DB.auth.id)}"></label><label>현재 비밀번호<input type="password" id="a_old"></label><label>새 비밀번호<input type="password" id="a_new" placeholder="변경 시에만 입력"></label></div>
  <div class="flexc" style="flex-wrap:wrap"><button class="btn pri" onclick="saveAuth()">계정 저장</button><button class="btn" onclick="resetPwIn()">기본값(camera / qwe123)으로 초기화</button></div></div>
- <div class="panel"><h3>🗑️ 데이터 초기화</h3><div class="small muted" style="margin-bottom:10px">모든 모델·단계·메모를 삭제합니다. 먼저 [엑셀 출력·백업]에서 백업하세요.</div><button class="btn red" onclick="resetAll()">전체 데이터 삭제</button></div>`;
+ ${isAdmin()?`<div class="panel"><h3>🗑️ 데이터 초기화</h3><div class="small muted" style="margin-bottom:10px">모든 모델·단계·메모를 삭제합니다. 먼저 [엑셀 출력·백업]에서 백업하세요.</div><button class="btn red" onclick="resetAll()">전체 데이터 삭제</button></div>`:''}${releaseNotes()}`;
 }
-function addPerson(){DB.people.push({id:uid(),name:'새 담당자',email:'',dept:''});save();rr()}
+function addPerson(){const p={id:uid(),name:'새 담당자',email:'',dept:''};if(restricted()){p.role='member';p.projects=[]}DB.people.push(p);save();rr()}
 function setPerson(id,k,val){DB.people.find(p=>p.id===id)[k]=val.trim();save();document.getElementById('peopleList').innerHTML=DB.people.map(p=>`<option value="${esc(p.name)}">${esc(p.email)}</option>`).join('')}
 function delPerson(id){if(!confirm('담당자를 삭제할까요? (단계에 입력된 담당자 정보는 유지됩니다)'))return;DB.people=DB.people.filter(p=>p.id!==id);save();rr()}
-function saveMail(){Object.assign(DB.mail,{method:v('c_method'),defaultDays:clamp(+v('c_days')||0,0,60),serviceId:v('c_sid'),templateId:v('c_tid'),publicKey:v('c_pk'),fromName:v('c_from')||'제품 인증 관리',autoSend:!!document.getElementById('c_auto')?.checked});save();rr();toast('메일 설정을 저장했습니다.')}
+function saveMail(){Object.assign(DB.mail,{method:v('c_method'),defaultDays:clamp(+v('c_days')||0,0,60),serviceId:v('c_sid'),templateId:v('c_tid'),publicKey:v('c_pk'),fromName:v('c_from')||'리얼개발매니저',autoSend:!!document.getElementById('c_auto')?.checked});save();rr();toast('메일 설정을 저장했습니다.')}
 async function testMail(){saveMail();const to=prompt('테스트 메일을 받을 주소를 입력하세요:',DB.people[0]?.email||'');if(!to)return;const c=DB.mail;
  if(c.method!=='emailjs'){location.href=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent('[인증 관리] 테스트 메일')}&body=${encodeURIComponent('메일 알림 테스트입니다.')}`;return}
  try{if(!window.emailjs)await loadScript('https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js');await emailjs.send(c.serviceId,c.templateId,{to_email:to,to_name:'',subject:'[인증 관리] 테스트 메일',message:'EmailJS 메일 알림 설정이 정상입니다.',from_name:c.fromName},{publicKey:c.publicKey});alert('테스트 메일을 발송했습니다.')}catch(e){alert('발송 실패: '+(e&&e.text||e&&e.message||e))}}
@@ -981,7 +1095,288 @@ function modal(title,body,foot,wide){document.getElementById('modal').innerHTML=
 function closeModal(){document.getElementById('modal').innerHTML=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
-const VIEWS={dashboard:viewDashboard,stages:viewStages,process:viewProcess,timeline:viewTimeline,alerts:viewAlerts,models:viewModels,export:viewExport,settings:viewSettings};
+const VIEWS={chat:viewChat,dashboard:viewDashboard,stages:viewStages,process:viewProcess,timeline:viewTimeline,alerts:viewAlerts,models:viewModels,export:viewExport,settings:viewSettings};
+/* ---------- 👤 사용자 · 권한 ---------- */
+const ME_KEY='ceMgr.chatMe', APP_VER='3.0';
+function curUser(){const em=(typeof CLOUD!=='undefined'&&CLOUD.user&&CLOUD.user.email)?CLOUD.user.email.toLowerCase():'';let p=em&&DB.people.find(x=>x.email&&x.email.toLowerCase()===em);if(p)return p;let id='';try{id=localStorage.getItem(ME_KEY)||''}catch(e){}return DB.people.find(x=>x.id===id)||null}
+function userLocked(){const em=(CLOUD.user&&CLOUD.user.email)?CLOUD.user.email.toLowerCase():'';return !!(em&&DB.people.some(x=>x.email&&x.email.toLowerCase()===em))}
+function restricted(){return DB.people.some(p=>p.role==='member')}
+function isAdmin(u){if(u===undefined)u=curUser();if(!u)return !restricted();return u.role!=='member'}
+function VM(){const u=curUser();if(isAdmin(u))return DB.models;const s=new Set((u&&u.projects)||[]);return DB.models.filter(m=>s.has(m.id))}
+function grantNew(mid){const u=curUser();if(u&&u.role==='member'){u.projects=u.projects||[];if(!u.projects.includes(mid))u.projects.push(mid)}}
+function pinHash(pin){let x=0x811c9dc5;const s='rdm:'+pin;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16)}
+function openUserPicker(force){
+ if(userLocked()&&force!==true){alert('Firebase 개인 계정('+CLOUD.user.email+')으로 로그인되어 있어 사용자가 자동으로 지정됩니다.');return}
+ modal('👤 사용자 선택',`<div class="small muted" style="margin-bottom:8px">이 기기를 사용하는 사람을 선택하세요.${restricted()?' 일반 사용자는 담당 프로젝트만 볼 수 있습니다.':''}</div>
+ ${DB.people.map(p=>`<div class="sheet-item" onclick="selectUser('${p.id}')"><span>👤</span><span style="flex:1">${esc(p.name)} <span class="small muted">${esc(p.dept||'')}</span></span>${p.role==='member'?'<span class="chip c-wait">일반</span>':'<span class="chip c-prog">관리자</span>'}${p.pinHash?' 🔒':''}</div>`).join('')||'<div class="empty">등록된 담당자가 없습니다. 설정 → 담당자 관리에서 추가하세요.</div>'}`,
+ force===true?'':`<button class="btn" onclick="closeModal()">닫기</button>`)}
+function selectUser(id){const p=DB.people.find(x=>x.id===id);if(!p)return;if(!p.pinHash){setUser(id);return}
+ modal(`🔒 ${esc(p.name)} – PIN 입력`,`<div class="small muted" style="margin-bottom:8px">4자리 PIN을 입력하세요.</div><input id="pk_pin" class="codein" type="password" inputmode="numeric" maxlength="4" autocomplete="off" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,4);if(this.value.length===4){if(pinHash(this.value)==='${p.pinHash}')setUser('${id}');else{document.getElementById('pk_msg').textContent='PIN이 올바르지 않습니다.';this.value=''}}"><div id="pk_msg" class="small" style="color:var(--bad);margin-top:8px;min-height:18px"></div>`,
+ `<button class="btn" onclick="openUserPicker(restricted()&&!curUser())">뒤로</button>`);setTimeout(()=>{const e=document.getElementById('pk_pin');if(e)e.focus()},60)}
+function setUser(id){try{localStorage.setItem(ME_KEY,id)}catch(e){}closeModal();chatStop();CHAT.started=false;chatStart();UI.model='all';UI.procSel=null;render();
+ const u=curUser();if(u)toast(`👤 ${u.name} · ${isAdmin(u)?'관리자 (전체 프로젝트)':'담당 프로젝트 '+VM().length+'개'}`)}
+function permSummary(p){if(p.role!=='member')return '<span class="chip c-prog">관리자 · 전체</span>'+(p.pinHash?' 🔒':'');
+ const n=(p.projects||[]).map(M).filter(Boolean);return `<span class="chip c-wait">일반 · ${n.length}개</span> <span class="small muted">${esc(n.map(m=>m.name).join(', ').slice(0,70))}</span>`+(p.pinHash?' 🔒':'')}
+function peoplePanel(){const adm=isAdmin(),u=curUser();
+ return `<div class="panel"><h3>👥 담당자 관리 · 권한 <span class="sp"></span>${adm?'<button class="btn sm pri" onclick="addPerson()">＋ 담당자 추가</button>':''}</h3>
+ <div class="small" style="margin-bottom:10px">현재 사용자: <b>${u?esc(u.name):'(선택 안 함)'}</b> ${u?(isAdmin(u)?'· 관리자 (전체 프로젝트)':'· 일반 (담당 프로젝트만)'):''} <button class="lnk" onclick="openUserPicker()">사용자 변경</button></div>
+ <div style="overflow-x:auto"><table class="rt"><thead><tr><th>이름</th><th>이메일</th><th>부서</th><th>권한 · 담당 프로젝트</th><th></th></tr></thead><tbody>
+ ${DB.people.map(p=>`<tr><td>${adm?`<input value="${esc(p.name)}" onchange="setPerson('${p.id}','name',this.value)">`:esc(p.name)}</td><td>${adm?`<input value="${esc(p.email)}" onchange="setPerson('${p.id}','email',this.value)">`:esc(p.email)}</td><td>${adm?`<input value="${esc(p.dept||'')}" onchange="setPerson('${p.id}','dept',this.value)">`:esc(p.dept||'')}</td>
+ <td><div class="flexc" style="flex-wrap:wrap">${permSummary(p)} ${adm?`<button class="btn sm" onclick="openPerm('${p.id}')">🔐 설정</button>`:''}</div></td><td>${adm?`<button class="ib" onclick="delPerson('${p.id}')">🗑️</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">담당자가 없습니다.</td></tr>'}</tbody></table></div>
+ <div class="note" style="margin-top:10px">🔐 <b>관리자</b>: 모든 프로젝트 + 담당자·권한 관리 &nbsp;·&nbsp; <b>일반</b>: [설정]에서 선택한 담당 프로젝트만 보고 수정<br>
+ 각 기기에서 <b>사용자 변경</b>으로 본인을 선택합니다. <b>PIN(4자리)</b>을 설정하면 본인만 선택할 수 있습니다.<br>등록된 담당자는 단계 입력 시 자동완성되고 이메일이 자동으로 채워집니다.${adm?'':'<br>※ 담당자·권한 변경은 관리자만 할 수 있습니다.'}</div></div>`}
+function openPerm(pid){if(!isAdmin())return;const p=DB.people.find(x=>x.id===pid);const mem=p.role==='member';const sel=new Set(p.projects||[]);
+ modal(`🔐 ${esc(p.name)} – 권한 · 담당 프로젝트`,`
+ <label class="pchk"><input type="radio" name="pm_role" value="admin" ${!mem?'checked':''} onchange="document.getElementById('pm_list').style.opacity=.45"> <b>관리자</b> <span class="small muted">모든 프로젝트 + 담당자·권한 관리</span></label>
+ <label class="pchk"><input type="radio" name="pm_role" value="member" ${mem?'checked':''} onchange="document.getElementById('pm_list').style.opacity=1"> <b>일반</b> <span class="small muted">아래에서 선택한 프로젝트만</span></label>
+ <div id="pm_list" style="margin-top:12px;opacity:${mem?1:.45}"><div class="flexc" style="margin-bottom:6px"><b class="small" style="flex:1">담당 프로젝트 선택</b><button class="lnk" onclick="document.querySelectorAll('.pm_m').forEach(x=>x.checked=true)">전체 선택</button><button class="lnk" onclick="document.querySelectorAll('.pm_m').forEach(x=>x.checked=false)">선택 해제</button></div>
+ <div style="max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:8px">${DB.models.map(m=>`<label class="pchk"><input type="checkbox" class="pm_m" value="${m.id}" ${sel.has(m.id)?'checked':''}> <span style="flex:1"><b>${esc(m.name)}</b> ${m.certs.map(ctag).join('')}</span>${chatParticipants(m.id).includes(p.id)?'<span class="tag">단계 담당</span>':''}</label>`).join('')||'<div class="empty">모델이 없습니다.</div>'}</div></div>
+ <label style="margin-top:12px">PIN 4자리 (사용자 선택 시 확인 · 선택 사항)${p.pinHash?' – 현재 설정됨 🔒':''}<input id="pm_pin" type="password" inputmode="numeric" maxlength="4" placeholder="${p.pinHash?'바꿀 때만 입력':'예) 1234'}"></label>
+ ${p.pinHash?`<label class="flexc" style="color:var(--text)"><input type="checkbox" id="pm_pinclear"> PIN 해제</label>`:''}`,
+ `<button class="btn" onclick="closeModal()">취소</button><button class="btn pri" onclick="savePerm('${pid}')">저장</button>`,true)}
+function savePerm(pid){const p=DB.people.find(x=>x.id===pid);const role=document.querySelector('input[name=pm_role]:checked').value;const projects=[...document.querySelectorAll('.pm_m:checked')].map(x=>x.value);
+ if(role==='member'&&!DB.people.some(x=>x.id!==pid&&x.role!=='member'))return alert('관리자가 최소 1명은 있어야 합니다.');
+ const pin=v('pm_pin');if(pin&&!/^\d{4}$/.test(pin))return alert('PIN은 숫자 4자리로 입력하세요.');
+ p.role=role;p.projects=projects;if(pin)p.pinHash=pinHash(pin);const pc=document.getElementById('pm_pinclear');if(pc&&pc.checked)delete p.pinHash;
+ save();closeModal();rr();toast(`${p.name}: ${role==='admin'?'관리자 (전체)':'담당 프로젝트 '+projects.length+'개'} 저장`)}
+const RELEASES=[
+ ['3.0','2026-12-21',['프로그램 이름 변경: 리얼개발매니저 (스케줄 관리 중심 메뉴 개편)','개발 프로세스 추가: 완제품 · 기구 · 하드웨어 · 소프트웨어','“인증 표준 단계 불러오기” → “표준 단계 불러오기”','담당자별 권한: 관리자/일반, 담당 프로젝트 지정(팝업), PIN','메신저: 방장이 참여자 내보내기, 새 참여자 이전 대화 전체 보기(더 보기)','설정 하단 릴리즈 노트']],
+ ['2.2','2026-12-21',['메신저: 프로젝트 채팅방, 초대 수락/거절, 4자리 코드 입장','사진 · 파일 · 동영상 전송 (100MB), 안 읽은 사람 수 표시']],
+ ['2.1','2026-12-18',['Asana 가져오기: 토큰 직접 연결 · CSV · JSON','클라우드 연결 시 담당자 목록이 덮어써지던 문제 수정']],
+ ['2.0','2026-12-18',['Firebase 클라우드 동기화: PC ↔ 모바일 실시간 · 오프라인 지원','다른 기기용 연결 코드']],
+ ['1.3','2026-12-16',['Android 앱(APK) 프로젝트 · GitHub 자동 빌드','앱에서 엑셀/백업 저장 · 공유, 뒤로가기 버튼']],
+ ['1.2','2026-12-16',['모바일 화면 · 홈 화면 설치(웹앱)','비밀번호 초기화, 로그인 상태 유지']],
+ ['1.1','2026-10-29',['CE · KC · FCC · CCC · UL 인증 선택 및 인증별 프로세스 자동 생성']],
+ ['1.0','2026-10-29',['최초 버전: 단계·일정 관리, 진행률 그래프, 메일 알림, 메모, CE 프로세스 체크, 엑셀 출력']]];
+function releaseNotes(){return `<div class="panel"><h3>📝 릴리즈 노트 <span class="sp"></span><span class="small muted">현재 버전 v${APP_VER}</span></h3>
+ ${RELEASES.map(([v,d,items],i)=>`<div style="padding:10px 0;${i?'border-top:1px solid #eef1f5':''}"><div class="flexc"><b>v${v}</b>${i===0?'<span class="chip c-prog">최신</span>':''}<span class="small muted">${d}</span></div><ul style="margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.7">${items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`}
+
+/* ---------- 💬 메신저 (Firebase Firestore + Storage) ---------- */
+const CHAT={limit:300,rooms:[],invites:[],open:null,msgs:[],unsubRooms:null,unsubInv:null,unsubMsgs:null,draft:{},uploads:{},started:false,firstRooms:true,firstInv:true,knownInv:new Set(),atBottom:true,lastRead:{}};
+const CHAT_ME_KEY='ceMgr.chatMe', MAX_FILE=100*1024*1024;
+const FV=()=>firebase.firestore.FieldValue;
+function chatMe(){return curUser()}
+function chatCol(n){return wsRef().collection(n)}
+function roomRef(id){return chatCol('chatRooms').doc(id)}
+function chatRoom(id){return CHAT.rooms.find(r=>r.id===(id||CHAT.open))}
+function roomUnread(r){const me=chatMe();if(!me||!r)return 0;return Math.max(0,(r.count||0)-((r.reads||{})[me.id]||0))}
+function chatUnreadTotal(){return CHAT.rooms.reduce((a,r)=>a+(CHAT.open===r.id&&UI.menu==='chat'?0:roomUnread(r)),0)+CHAT.invites.length}
+function hhmm(ms){if(!ms)return '';const d=new Date(ms),z=n=>String(n).padStart(2,'0');const t=`${d.getHours()<12?'오전':'오후'} ${(d.getHours()%12)||12}:${z(d.getMinutes())}`;return fmt(d)===fmt(new Date())?t:`${d.getMonth()+1}/${d.getDate()}`}
+function fsize(n){return n>=1048576?(n/1048576).toFixed(1)+'MB':n>=1024?Math.round(n/1024)+'KB':n+'B'}
+function chatStart(){
+ if(!CLOUD.on||!CLOUD.db)return;const me=chatMe();if(!me)return;if(CHAT.started===me.id)return;
+ chatStop();CHAT.started=me.id;CHAT.firstRooms=true;CHAT.firstInv=true;
+ CHAT.unsubRooms=chatCol('chatRooms').where('members','array-contains',me.id).onSnapshot(s=>{
+  const prev={};CHAT.rooms.forEach(r=>prev[r.id]=r);
+  CHAT.rooms=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.updatedAtMs||0)-(a.updatedAtMs||0));
+  if(!CHAT.firstRooms)CHAT.rooms.forEach(r=>{const p=prev[r.id],lm=r.lastMsg;
+   if(lm&&lm.by!==me.id&&lm.by!=='system'&&(!p||!p.lastMsg||(p.lastMsg.at||0)<lm.at)&&(CHAT.open!==r.id||UI.menu!=='chat'||document.hidden))chatNotify(r.name,`${lm.byName}: ${lm.text}`)});
+  CHAT.firstRooms=false;
+  if(!CHAT.firstRooms)Object.keys(prev).forEach(id=>{if(!CHAT.rooms.some(r=>r.id===id)&&CHAT.leaving!==id)toast(`'${prev[id].name}' 채팅방에서 내보내졌습니다.`)});CHAT.leaving=null;
+  if(CHAT.open&&!chatRoom()&&Date.now()>(CHAT.openGrace||0)){CHAT.open=null;CHAT.msgs=[];if(CHAT.unsubMsgs){CHAT.unsubMsgs();CHAT.unsubMsgs=null}}
+  chatRefresh();chatMarkRead();
+ },e=>console.warn('rooms',e));
+ CHAT.unsubInv=chatCol('chatInvites').where('toPid','==',me.id).where('status','==','pending').onSnapshot(s=>{
+  CHAT.invites=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.atMs||0)-(a.atMs||0));
+  if(!CHAT.firstInv)CHAT.invites.forEach(i=>{if(!CHAT.knownInv.has(i.id))chatNotify('채팅방 초대',`${i.fromName}님이 '${i.roomName}' 채팅방에 초대했습니다.`)});
+  CHAT.invites.forEach(i=>CHAT.knownInv.add(i.id));CHAT.firstInv=false;chatRefresh();
+ },e=>console.warn('invites',e));
+}
+function chatStop(){[CHAT.unsubRooms,CHAT.unsubInv,CHAT.unsubMsgs].forEach(f=>{try{f&&f()}catch(e){}});CHAT.unsubRooms=CHAT.unsubInv=CHAT.unsubMsgs=null;CHAT.started=false;CHAT.rooms=[];CHAT.invites=[];CHAT.open=null;CHAT.msgs=[]}
+function chatNotify(title,body){
+ if(!(UI.menu==='chat'&&!document.hidden&&CHAT.open&&chatRoom()&&chatRoom().name===title))toast(`💬 ${title} · ${String(body).slice(0,60)}`);
+ try{if('Notification' in window&&Notification.permission==='granted'&&(document.hidden||UI.menu!=='chat'))new Notification(title,{body:String(body).slice(0,120),icon:'icons/icon-192.png',tag:'chat-'+title})}catch(e){}}
+function chatRefresh(){
+ const n=chatUnreadTotal();document.querySelectorAll('.chatbdg').forEach(e=>{e.textContent=n;e.style.display=n?'':'none'});
+ document.title=(n?`(${n}) `:'')+'리얼개발매니저';
+ if(UI.menu!=='chat'||!loggedIn())return;
+ const wrap=document.querySelector('.chatwrap');if(wrap&&!!(CHAT.open&&chatRoom())!==!!document.getElementById('cmsgs')){laterRender();return}
+ const l=document.getElementById('clist');if(l)l.innerHTML=chatListHTML();
+ const h=document.getElementById('chead');if(h&&CHAT.open&&chatRoom())h.outerHTML=chatHeadHTML(chatRoom());
+ if(CHAT.open)renderMsgs();
+}
+function chatParticipants(modelId){const m=M(modelId);if(!m)return [];const names=new Set([m.owner,...m.stages.map(s=>s.assignee)].filter(Boolean));
+ return DB.people.filter(p=>names.has(p.name)||(m.ownerEmail&&p.email===m.ownerEmail)).map(p=>p.id)}
+/* 화면 */
+function viewChat(){
+ if(!cloudConf()||!CLOUD.user)return ph('💬 메신저','')+`<div class="panel empty" style="margin:16px">메신저는 <b>클라우드(Firebase) 연결</b>이 필요합니다.<br>PC·휴대폰 모두 같은 Firebase에 연결하면 프로젝트 참여자끼리 대화할 수 있습니다.<br><button class="btn pri" style="margin-top:12px" onclick="go('settings')">☁️ 클라우드 연결하기</button></div>`;
+ const me=chatMe();if(!me)return chatProfileView();
+ chatStart();
+ const r=chatRoom();
+ return `<div class="chatwrap ${r?'open':''}"><div class="clist" id="clist">${chatListHTML()}</div><div class="croom" id="croom">${r?chatRoomHTML(r):'<div class="empty" style="margin:auto;color:#3d4757">채팅방을 선택하거나 새로 만드세요.</div>'}</div></div>`;
+}
+function chatProfileView(){
+ return `<div style="padding:20px;max-width:560px">${ph('💬 메신저','')}<div class="panel"><h3>👤 메신저에서 사용할 내 이름</h3>
+ <div class="small muted" style="margin-bottom:10px">이 기기를 쓰는 사람을 선택하세요. (담당자 목록 기준 · 한 번만 선택)<br>※ 직원마다 Firebase 계정을 따로 만들고 담당자 이메일과 같게 하면 자동으로 선택됩니다.</div>
+ ${DB.people.map(p=>`<div class="sheet-item" onclick="chatSetMe('${p.id}')"><span>👤</span><span style="flex:1">${esc(p.name)} <span class="small muted">${esc(p.email||'')} ${esc(p.dept||'')}</span></span><span class="muted">›</span></div>`).join('')||'<div class="empty">담당자가 없습니다.</div>'}
+ <div class="flexc" style="margin-top:12px;align-items:flex-end;flex-wrap:wrap"><label style="flex:1;margin:0;min-width:120px">이름<input id="cp_name"></label><label style="flex:1;margin:0;min-width:160px">이메일<input id="cp_mail" type="email"></label><button class="btn pri" onclick="chatAddMe()">새로 등록</button></div></div></div>`}
+function chatSetMe(id){selectUser(id)}
+function chatAddMe(){const n=v('cp_name');if(!n)return alert('이름을 입력하세요.');const p={id:uid(),name:n,email:v('cp_mail'),dept:''};if(restricted()){p.role='member';p.projects=[]}DB.people.push(p);save();setUser(p.id)}
+function chatListHTML(){
+ const me=chatMe();if(!me)return '';const f=UI.model!=='all'?UI.model:null;
+ const rooms=CHAT.rooms.filter(r=>!f||r.modelId===f);
+ const perm=('Notification' in window)&&Notification.permission==='default'&&!window.AndroidApp;
+ return `<div class="clhead"><div class="flexc" style="margin-bottom:10px"><b style="font-size:17px;flex:1">💬 메신저</b><span class="small muted">👤 ${esc(me.name)}</span>${chatMe()&&!(CLOUD.user&&CLOUD.user.email&&me.email&&CLOUD.user.email.toLowerCase()===me.email.toLowerCase())?`<button class="lnk" onclick="chatChangeMe()">변경</button>`:''}</div>
+ <div class="flexc"><button class="btn pri sm" style="flex:1" onclick="chatNewRoom()">＋ 새 채팅방</button><button class="btn sm" style="flex:1" onclick="chatJoinCode()">🔢 코드로 입장</button>${perm?`<button class="btn sm" title="새 메시지 알림 받기" onclick="Notification.requestPermission().then(()=>chatRefresh())">🔔</button>`:''}</div>
+ ${f?`<div class="small muted" style="margin-top:8px">📦 ${esc((M(f)||{}).name||'')} 채팅방만 표시 · <button class="lnk" onclick="selModel('all')">전체 보기</button></div>`:''}</div>
+ ${CHAT.invites.map(i=>`<div class="inv">📩 <b>${esc(i.fromName)}</b>님이 <b>'${esc(i.roomName)}'</b> 채팅방에 초대했습니다.${i.modelName?`<div class="small muted">프로젝트: ${esc(i.modelName)}</div>`:''}<div class="flexc" style="margin-top:8px"><button class="btn sm pri" onclick="chatAccept('${i.id}')">수락</button><button class="btn sm" onclick="chatDecline('${i.id}')">거절</button></div></div>`).join('')}
+ ${rooms.map(r=>{const u=roomUnread(r),lm=r.lastMsg||{};return `<div class="rm ${CHAT.open===r.id?'on':''}" onclick="chatOpen('${r.id}')"><div class="av">${r.modelId?'📦':'💬'}</div><div class="rb"><div class="rn">${esc(r.name)} <span class="small muted" style="font-weight:400">${(r.members||[]).length}</span></div><div class="rp">${esc(lm.by==='system'?lm.text:(lm.byName?lm.byName+': ':'')+(lm.text||''))}</div></div><div class="rt"><span>${hhmm(lm.at||r.updatedAtMs)}</span>${u&&CHAT.open!==r.id?`<span class="ub">${u>99?'99+':u}</span>`:''}</div></div>`}).join('')||`<div class="empty">${f?'이 프로젝트의 채팅방이 없습니다.':'참여 중인 채팅방이 없습니다.'}<br>＋ 새 채팅방을 만들거나 초대 코드로 입장하세요.</div>`}`}
+function chatChangeMe(){openUserPicker()}
+function chatHeadHTML(r){return `<div class="chead" id="chead"><button class="cback" onclick="chatClose()">‹</button><div style="flex:1;min-width:0"><b>${esc(r.name)}</b> <span class="small muted">👥 ${(r.members||[]).length}명</span>${r.modelName?`<div class="small muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📦 ${esc(r.modelName)}</div>`:''}</div>
+ <button class="btn sm" onclick="chatInvite()">👥 초대</button><button class="btn sm" title="입장 코드" onclick="chatShowCode()">🔢 ${esc(r.code||'')}</button><button class="btn sm" onclick="chatRoomMenu()">⋯</button></div>`}
+function chatRoomHTML(r){
+ return chatHeadHTML(r)+`<div class="cmsgs" id="cmsgs" onscroll="CHAT.atBottom=this.scrollHeight-this.scrollTop-this.clientHeight<90"></div>
+ <div class="cin"><label class="attach" title="사진·동영상·파일 보내기">📎<input type="file" multiple style="display:none" onchange="chatFiles(this)"></label>
+ <textarea id="cinput" rows="1" placeholder="메시지 입력" oninput="CHAT.draft[CHAT.open]=this.value;this.style.height='auto';this.style.height=Math.min(this.scrollHeight,140)+'px'" onkeydown="chatKey(event)" onfocus="chatMarkRead()">${esc(CHAT.draft[r.id]||'')}</textarea>
+ <button class="btn pri send" onclick="chatSend()">전송</button></div>`}
+function renderMsgs(force){
+ const el=document.getElementById('cmsgs');const r=chatRoom();if(!el||!r)return;
+ const me=chatMe();const keep=force||CHAT.atBottom;let html='',lastDay='',lastBy='',lastMin='';
+ const readAt=r.readAt||{},mem=r.members||[];
+ if(CHAT.msgs.length>=CHAT.limit)html+=`<div class="sysmsg"><span style="cursor:pointer;background:rgba(40,50,70,.45)" onclick="chatMore()">⬆ 이전 대화 더 보기</span></div>`;
+ CHAT.msgs.forEach(m=>{
+  const d=new Date(m.clientAt||0),day=fmt(d);
+  if(day!==lastDay){html+=`<div class="sysmsg"><span>📅 ${day} (${'일월화수목금토'[d.getDay()]})</span></div>`;lastDay=day;lastBy=''}
+  if(m.type==='system'){html+=`<div class="sysmsg"><span>${esc(m.text)}</span></div>`;lastBy='';return}
+  const mine=m.by===me.id,min=hhmm(m.clientAt);const showWho=!mine&&lastBy!==m.by;lastBy=m.by;
+  const unread=mem.filter(p=>p!==m.by&&(readAt[p]||0)<(m.clientAt||0)).length;
+  let body;
+  if(m.deleted)body=`<div class="bub del">삭제된 메시지입니다.</div>`;
+  else if(m.type==='image'&&m.file)body=`<div class="bub media"><img src="${esc(m.file.url)}" loading="lazy" alt="${esc(m.file.name)}" onclick="chatViewImg('${m.id}')" onload="if(CHAT.atBottom){const c=document.getElementById('cmsgs');c.scrollTop=c.scrollHeight}"></div>`;
+  else if(m.type==='video'&&m.file)body=`<div class="bub media"><video src="${esc(m.file.url)}" controls preload="metadata" playsinline></video><a class="small" style="display:block;padding:4px 6px" href="${esc(m.file.url)}" target="_blank" rel="noopener" download="${esc(m.file.name)}">⬇ ${esc(m.file.name)} (${fsize(m.file.size||0)})</a></div>`;
+  else if(m.type==='file'&&m.file)body=`<div class="bub"><a class="fcard" href="${esc(m.file.url)}" target="_blank" rel="noopener" download="${esc(m.file.name)}"><span class="fi">${/pdf/i.test(m.file.mime||m.file.name)?'📕':/sheet|excel|xls|csv/i.test(m.file.mime||m.file.name)?'📗':/word|doc/i.test(m.file.mime||m.file.name)?'📘':/zip|rar|7z/i.test(m.file.name)?'🗜️':'📄'}</span><span>${esc(m.file.name)}<small>${fsize(m.file.size||0)} · 열기/저장</small></span></a></div>`;
+  else body=`<div class="bub">${esc(m.text||'').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</div>`;
+  const meta=`<div class="meta">${unread&&!m.deleted?`<span class="unr">${unread}</span>`:''}<span>${min}</span>${mine&&!m.deleted?`<button class="mdel" onclick="chatDelMsg('${m.id}')">삭제</button>`:''}</div>`;
+  html+=`<div class="msg ${mine?'me':''}">${mine?meta:''}<div class="col">${showWho?`<div class="who">${esc(m.byName||'')}</div>`:''}${body}</div>${mine?'':meta}</div>`;
+ });
+ Object.entries(CHAT.uploads).filter(([k,u])=>u.room===r.id).forEach(([k,u])=>{html+=`<div class="msg me"><div class="col"><div class="upl">⏫ ${esc(u.name)} (${fsize(u.size)})<div class="bar" style="margin-top:6px"><i style="width:${u.pct}%"></i></div><div class="small muted" style="margin-top:3px">${u.err?'<span style="color:var(--bad)">'+esc(u.err)+'</span>':'업로드 중 '+u.pct+'%'}</div></div></div></div>`});
+ if(!CHAT.msgs.length&&!html)html='<div class="sysmsg"><span>대화를 시작해 보세요.</span></div>';
+ el.innerHTML=html;if(keep)el.scrollTop=el.scrollHeight;
+}
+function chatOpen(id){
+ if(CHAT.unsubMsgs){CHAT.unsubMsgs();CHAT.unsubMsgs=null}
+ if(CHAT.open!==id)CHAT.limit=300;CHAT.open=id;CHAT.openGrace=Date.now()+8000;CHAT.msgs=[];CHAT.atBottom=true;
+ CHAT.unsubMsgs=roomRef(id).collection('messages').orderBy('clientAt').limitToLast(CHAT.limit).onSnapshot(s=>{
+  if(CHAT.open!==id)return;CHAT.msgs=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderMsgs();chatMarkRead()},e=>toast('메시지를 불러오지 못했습니다: '+fsMsg(e)));
+ rr();setTimeout(()=>{const t=document.getElementById('cinput');if(t&&!IS_MOBILE)t.focus()},50);
+}
+function chatClose(){if(CHAT.unsubMsgs){CHAT.unsubMsgs();CHAT.unsubMsgs=null}CHAT.open=null;CHAT.msgs=[];rr()}
+function chatMarkRead(){
+ const r=chatRoom(),me=chatMe();if(!r||!me||UI.menu!=='chat'||document.hidden)return;
+ const last=CHAT.msgs.length?(CHAT.msgs[CHAT.msgs.length-1].clientAt||0):0;
+ const rd=(r.reads||{})[me.id]||0,ra=(r.readAt||{})[me.id]||0;
+ if(rd>=(r.count||0)&&ra>=last)return;
+ const k=r.id+':'+(r.count||0)+':'+last;if(CHAT.lastRead[r.id]===k)return;CHAT.lastRead[r.id]=k;
+ roomRef(r.id).update({['reads.'+me.id]:r.count||0,['readAt.'+me.id]:Math.max(Date.now(),last)}).catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)chatMarkRead()});
+function chatKey(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&!IS_MOBILE){e.preventDefault();chatSend()}}
+function chatPost(roomId,msg,preview){
+ const me=chatMe(),now=Date.now();const mc=roomRef(roomId).collection('messages');const ref=msg.id?mc.doc(msg.id):mc.doc();
+ const data=Object.assign({by:me?me.id:'system',byName:me?me.name:'',clientAt:now,at:FV().serverTimestamp()},msg);delete data.id;
+ const b=CLOUD.db.batch();b.set(ref,data);
+ const up={count:FV().increment(1),updatedAtMs:now,lastMsg:{text:String(preview).slice(0,80),at:now,by:data.by,byName:data.byName}};
+ if(data.by!=='system'&&me){up['reads.'+me.id]=FV().increment(1);up['readAt.'+me.id]=now}
+ b.update(roomRef(roomId),up);return b.commit().catch(e=>toast('전송 실패: '+fsMsg(e)));
+}
+function chatSys(roomId,text){return chatPost(roomId,{type:'system',text,by:'system',byName:''},text)}
+function chatSend(){const t=document.getElementById('cinput');const text=(t.value||'').trim();if(!text||!CHAT.open)return;
+ chatPost(CHAT.open,{type:'text',text},text);t.value='';CHAT.draft[CHAT.open]='';t.style.height='auto';CHAT.atBottom=true;if(!IS_MOBILE)t.focus()}
+function chatFiles(inp){const files=[...inp.files];inp.value='';const rid=CHAT.open;if(!rid)return;
+ const cfg=(cloudConf()||{}).cfg||{};
+ if(!firebase.storage||!cfg.storageBucket)return alert('파일 전송을 하려면 Firebase Storage 설정이 필요합니다. (FIREBASE_SETUP.txt 7번 참고)');
+ files.forEach(f=>{
+  if(f.size>MAX_FILE)return alert(`'${f.name}'은(는) ${fsize(f.size)}입니다. 100MB 이하 파일만 보낼 수 있습니다.`);
+  const type=/^image\//.test(f.type)?'image':/^video\//.test(f.type)?'video':'file';
+  const mid=roomRef(rid).collection('messages').doc().id;const safe=f.name.replace(/[\\/#?\[\]*]/g,'_');
+  const path=`workspaces/${WS}/chat/${rid}/${mid}/${safe}`;
+  CHAT.uploads[mid]={room:rid,name:f.name,size:f.size,pct:0};renderMsgs(true);
+  const task=firebase.storage().ref(path).put(f,{contentType:f.type||'application/octet-stream'});
+  task.on('state_changed',s=>{const u=CHAT.uploads[mid];if(u){u.pct=Math.round(s.bytesTransferred/Math.max(1,s.totalBytes)*100);renderMsgs()}},
+   e=>{const u=CHAT.uploads[mid];if(u){u.err=storageMsg(e);renderMsgs();setTimeout(()=>{delete CHAT.uploads[mid];renderMsgs()},8000)}},
+   async()=>{try{const url=await task.snapshot.ref.getDownloadURL();delete CHAT.uploads[mid];
+     await chatPost(rid,{id:mid,type,text:'',file:{name:f.name,size:f.size,mime:f.type||'',url,path}},type==='image'?'📷 사진':type==='video'?'🎬 동영상':'📎 '+f.name);renderMsgs(true)}
+    catch(e){const u=CHAT.uploads[mid];if(u){u.err=storageMsg(e);renderMsgs()}}});
+ })}
+function storageMsg(e){const c=(e&&e.code)||'';if(/unauthorized/.test(c))return '권한 없음: Storage 보안 규칙을 확인하세요.';if(/quota|402|billing|project-not-found|bucket-not-found|no-default-bucket/.test(c+(e&&e.message||'')))return 'Firebase Storage가 준비되지 않았습니다 (Blaze 요금제·Storage 시작 필요).';if(/retry-limit|network/.test(c))return '네트워크 오류로 업로드하지 못했습니다.';return (e&&e.message)||String(e)}
+function chatViewImg(mid){const m=CHAT.msgs.find(x=>x.id===mid);if(!m||!m.file)return;
+ modal(esc(m.file.name),`<img src="${esc(m.file.url)}" style="max-width:100%;display:block;margin:auto;border-radius:8px">`,`<a class="btn" href="${esc(m.file.url)}" target="_blank" rel="noopener" download="${esc(m.file.name)}">⬇ 원본 저장</a><button class="btn pri" onclick="closeModal()">닫기</button>`,true)}
+function chatDelMsg(mid){if(!confirm('이 메시지를 삭제할까요? 모든 참여자에게서 삭제됩니다.'))return;const m=CHAT.msgs.find(x=>x.id===mid);
+ roomRef(CHAT.open).collection('messages').doc(mid).update({deleted:true,text:'',file:FV().delete()}).catch(e=>toast(fsMsg(e)));
+ if(m&&m.file&&m.file.path&&firebase.storage)firebase.storage().ref(m.file.path).delete().catch(()=>{})}
+async function chatUniqueCode(){for(let i=0;i<30;i++){const c=String(Math.floor(1000+Math.random()*9000));const q=await chatCol('chatRooms').where('code','==',c).limit(1).get();if(q.empty)return c}throw new Error('코드를 만들지 못했습니다. 다시 시도하세요.')}
+function chatPeoplePicker(exclude,pre){const me=chatMe();const list=DB.people.filter(p=>p.id!==me.id&&!exclude.includes(p.id));
+ return list.length?`<div style="max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px">${list.map(p=>`<label class="pchk"><input type="checkbox" class="ch_p" value="${p.id}" ${pre.includes(p.id)?'checked':''}> <b>${esc(p.name)}</b> <span class="small muted">${esc(p.email||'이메일 없음')} ${esc(p.dept||'')}</span>${pre.includes(p.id)?' <span class="tag">프로젝트 참여</span>':''}</label>`).join('')}</div>`:'<div class="empty">초대할 수 있는 담당자가 없습니다. 설정 → 담당자 관리에서 추가하세요.</div>'}
+function chatNewRoom(){const def=UI.model!=='all'?UI.model:'';
+ modal('＋ 새 채팅방',`<label>프로젝트(모델)<select id="nr_model" onchange="chatNrModel()"><option value="">(프로젝트 없음)</option>${VM().map(m=>`<option value="${m.id}" ${m.id===def?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>
+ <label>채팅방 이름<input id="nr_name" value="${esc(def?(M(def)||{}).name||'':'')}" placeholder="예) CAM-X100 CE 인증"></label>
+ <label>초대할 참여자 <span class="small">(초대받은 사람이 수락하면 입장합니다)</span></label><div id="nr_people">${chatPeoplePicker([],def?chatParticipants(def):[])}</div>
+ <label class="flexc" style="color:var(--text);margin-top:10px"><input type="checkbox" id="nr_mail"> 메일로도 초대 메시지 보내기</label>`,
+ `<button class="btn" onclick="closeModal()">취소</button><button class="btn pri" onclick="chatCreate()">만들기</button>`)}
+function chatNrModel(){const id=v('nr_model');const m=M(id);if(m&&!v('nr_name'))document.getElementById('nr_name').value=m.name;document.getElementById('nr_people').innerHTML=chatPeoplePicker([],id?chatParticipants(id):[])}
+async function chatCreate(){const me=chatMe();const name=v('nr_name');if(!name)return alert('채팅방 이름을 입력하세요.');
+ const mid=v('nr_model'),m=M(mid),pids=[...document.querySelectorAll('.ch_p:checked')].map(x=>x.value),mail=document.getElementById('nr_mail').checked;
+ try{const code=await chatUniqueCode();const now=Date.now();const ref=chatCol('chatRooms').doc();
+  await ref.set({name,modelId:mid||'',modelName:m?m.name:'',code,createdBy:me.id,createdByName:me.name,members:[me.id],memberNames:{[me.id]:me.name},count:0,reads:{[me.id]:0},readAt:{[me.id]:now},lastMsg:null,updatedAtMs:now,createdAtMs:now});
+  closeModal();await chatSys(ref.id,`${me.name}님이 채팅방을 만들었습니다.`);
+  if(pids.length)await chatSendInvites({id:ref.id,name,modelName:m?m.name:'',code},pids,mail);
+  UI.menu='chat';chatOpen(ref.id);toast('채팅방을 만들었습니다. 입장 코드: '+code)
+ }catch(e){alert('채팅방을 만들지 못했습니다: '+fsMsg(e))}}
+async function chatSendInvites(r,pids,mail){const me=chatMe(),now=Date.now();const b=CLOUD.db.batch();const ppl=pids.map(id=>DB.people.find(p=>p.id===id)).filter(Boolean);
+ ppl.forEach(p=>b.set(chatCol('chatInvites').doc(),{roomId:r.id,roomName:r.name,modelName:r.modelName||'',code:r.code,toPid:p.id,toName:p.name,toEmail:p.email||'',fromPid:me.id,fromName:me.name,status:'pending',atMs:now}));
+ await b.commit();await chatSys(r.id,`${me.name}님이 ${ppl.map(p=>p.name).join(', ')}님을 초대했습니다.`);
+ if(mail){const to=ppl.map(p=>p.email).filter(Boolean);if(to.length)location.href=`mailto:${to.map(encodeURIComponent).join(',')}?subject=${encodeURIComponent(`[리얼개발매니저 메신저] '${r.name}' 채팅방 초대`)}&body=${encodeURIComponent(chatInviteText(r))}`}}
+function chatInviteText(r){const me=chatMe();return `${me.name}님이 '${r.name}' 채팅방에 초대했습니다.${r.modelName?'\n프로젝트: '+r.modelName:''}\n\n입장 방법 (택 1)\n① 리얼개발매니저 앱 → 💬 메신저 → 초대 [수락]\n② 💬 메신저 → [🔢 코드로 입장] → 입장 코드 ${r.code} 입력`}
+function chatInvite(){const r=chatRoom();if(!r)return;
+ modal('👥 참여자 초대',`<div class="small muted">입장 코드</div><div class="codebox">${esc(r.code)}</div>
+ <label>초대할 사람 선택</label>${chatPeoplePicker(r.members||[],r.modelId?chatParticipants(r.modelId).filter(x=>!(r.members||[]).includes(x)):[])}
+ <label class="flexc" style="color:var(--text);margin-top:10px"><input type="checkbox" id="iv_mail"> 메일로도 초대 메시지 보내기</label>
+ <div class="small muted" style="margin-top:6px">담당자 목록에 없는 사람은 아래 [초대 문구 복사]로 카카오톡 등에 보내 코드로 입장하게 하세요.</div>`,
+ `<button class="btn" onclick="chatCopyInvite()">📋 초대 문구 복사</button><button class="btn pri" onclick="chatDoInvite()">초대 보내기</button>`)}
+async function chatDoInvite(){const r=chatRoom();const pids=[...document.querySelectorAll('.ch_p:checked')].map(x=>x.value);if(!pids.length)return alert('초대할 사람을 선택하세요.');
+ const mail=document.getElementById('iv_mail').checked;closeModal();try{await chatSendInvites(r,pids,mail);toast('초대를 보냈습니다.')}catch(e){alert('초대 실패: '+fsMsg(e))}}
+function chatCopyInvite(){const r=chatRoom();const t=chatInviteText(r);modal('📋 초대 문구',`<textarea id="iv_txt" rows="8" readonly onclick="this.select()">${esc(t)}</textarea>`,`<button class="btn" onclick="closeModal()">닫기</button><button class="btn pri" onclick="copyText('iv_txt')">복사</button>`)}
+function chatShowCode(){const r=chatRoom();if(!r)return;modal('🔢 입장 코드',`<div class="small muted">이 코드를 알려주면 [코드로 입장]으로 바로 들어올 수 있습니다.</div><div class="codebox" style="font-size:40px">${esc(r.code)}</div>`,`<button class="btn" onclick="chatNewCode()">코드 재발급</button><button class="btn" onclick="chatCopyInvite()">📋 초대 문구</button><button class="btn pri" onclick="closeModal()">확인</button>`)}
+async function chatNewCode(){if(!confirm('입장 코드를 새로 만들까요? 이전 코드로는 입장할 수 없게 됩니다.'))return;const r=chatRoom();try{const c=await chatUniqueCode();await roomRef(r.id).update({code:c});await chatSys(r.id,`${chatMe().name}님이 입장 코드를 변경했습니다.`);closeModal();setTimeout(chatShowCode,300)}catch(e){alert(fsMsg(e))}}
+function chatRoomMenu(){const r=chatRoom();if(!r)return;const names=Object.entries(r.memberNames||{}).filter(([k])=>(r.members||[]).includes(k)).map(([k,n])=>n);
+ const me=chatMe(),owner=r.createdBy===me.id;
+ modal(esc(r.name),`<div class="small muted" style="margin-bottom:6px">참여자 ${(r.members||[]).length}명${owner?' · 내가 방장입니다':''}</div><div style="margin-bottom:12px;border:1px solid var(--line);border-radius:8px">${(r.members||[]).map(pid=>`<div class="pchk" style="cursor:default"><span style="flex:1">👤 ${esc((r.memberNames||{})[pid]||'')}${pid===r.createdBy?' <span class="tag">👑 방장</span>':''}${pid===me.id?' <span class="small muted">(나)</span>':''}</span>${owner&&pid!==me.id?`<button class="btn sm red" onclick="chatKick('${pid}')">내보내기</button>`:''}</div>`).join('')}</div>
+ <div class="sheet-item" onclick="closeModal();chatInvite()"><span>👥</span><span style="flex:1">참여자 초대</span></div>
+ <div class="sheet-item" onclick="closeModal();chatShowCode()"><span>🔢</span><span style="flex:1">입장 코드 보기 / 재발급</span></div>
+ <div class="sheet-item" onclick="chatRename()"><span>✏️</span><span style="flex:1">채팅방 이름 변경</span></div>
+ <div class="sheet-item" style="color:var(--bad)" onclick="chatLeave()"><span>🚪</span><span style="flex:1">채팅방 나가기</span></div>`,`<button class="btn" onclick="closeModal()">닫기</button>`)}
+async function chatRename(){const r=chatRoom();const n=prompt('채팅방 이름',r.name);if(!n||n===r.name)return;closeModal();await roomRef(r.id).update({name:n.trim()}).catch(e=>alert(fsMsg(e)));chatSys(r.id,`채팅방 이름이 '${n.trim()}'(으)로 바뀌었습니다.`)}
+async function chatLeave(){const r=chatRoom(),me=chatMe();if(!confirm(`'${r.name}' 채팅방에서 나갈까요?\n다시 들어오려면 초대나 입장 코드가 필요합니다.`))return;closeModal();CHAT.leaving=r.id;
+ const others=(r.members||[]).filter(x=>x!==me.id);const up={members:FV().arrayRemove(me.id)};
+ if(r.createdBy===me.id&&others.length){up.createdBy=others[0];up.createdByName=(r.memberNames||{})[others[0]]||''}
+ await chatSys(r.id,`${me.name}님이 나갔습니다.`+(up.createdBy?` 방장이 ${up.createdByName}님으로 바뀌었습니다.`:''));await roomRef(r.id).update(up).catch(e=>alert(fsMsg(e)));chatClose()}
+function chatMore(){if(!CHAT.open)return;CHAT.limit+=300;CHAT.atBottom=false;const id=CHAT.open;if(CHAT.unsubMsgs)CHAT.unsubMsgs();
+ CHAT.unsubMsgs=roomRef(id).collection('messages').orderBy('clientAt').limitToLast(CHAT.limit).onSnapshot(s=>{if(CHAT.open!==id)return;CHAT.msgs=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderMsgs()},()=>{})}
+async function chatKick(pid){const r=chatRoom(),me=chatMe();if(!r||r.createdBy!==me.id||pid===me.id)return;const name=(r.memberNames||{})[pid]||'참여자';
+ if(!confirm(`${name}님을 채팅방에서 내보낼까요?\n내보낸 사람은 입장 코드로 다시 들어올 수 없고, 다시 초대해야 입장할 수 있습니다.`))return;closeModal();
+ try{await roomRef(r.id).update({members:FV().arrayRemove(pid),banned:FV().arrayUnion(pid)});await chatSys(r.id,`방장 ${me.name}님이 ${name}님을 내보냈습니다.`);toast(`${name}님을 내보냈습니다.`)}catch(e){alert('내보내기 실패: '+fsMsg(e))}}
+async function chatJoinRoom(roomId,via){const me=chatMe();
+ await roomRef(roomId).update({banned:FV().arrayRemove(me.id),members:FV().arrayUnion(me.id),['memberNames.'+me.id]:me.name,['reads.'+me.id]:0,['readAt.'+me.id]:0});
+ await chatSys(roomId,`${me.name}님이 ${via} 입장했습니다.`);
+ const q=await chatCol('chatInvites').where('toPid','==',me.id).where('status','==','pending').get();
+ const b=CLOUD.db.batch();q.docs.filter(d=>d.data().roomId===roomId).forEach(d=>b.update(d.ref,{status:'accepted',doneAtMs:Date.now()}));await b.commit()}
+async function chatAccept(iid){const i=CHAT.invites.find(x=>x.id===iid);if(!i)return;
+ try{const r=await roomRef(i.roomId).get();if(!r.exists){await chatCol('chatInvites').doc(iid).update({status:'expired'});return alert('채팅방이 더 이상 없습니다.')}
+  await chatJoinRoom(i.roomId,'초대를 수락하여');UI.menu='chat';chatOpen(i.roomId);toast(`'${i.roomName}' 채팅방에 입장했습니다.`)}catch(e){alert('입장 실패: '+fsMsg(e))}}
+async function chatDecline(iid){const i=CHAT.invites.find(x=>x.id===iid);if(!i||!confirm(`'${i.roomName}' 초대를 거절할까요?`))return;
+ try{await chatCol('chatInvites').doc(iid).update({status:'declined',doneAtMs:Date.now()});chatSys(i.roomId,`${chatMe().name}님이 초대를 거절했습니다.`)}catch(e){alert(fsMsg(e))}}
+function chatJoinCode(){modal('🔢 코드로 입장',`<div class="small muted" style="margin-bottom:8px">채팅방 참여자에게 받은 4자리 입장 코드를 입력하세요.</div><input id="jc_code" class="codein" inputmode="numeric" maxlength="4" autocomplete="off" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,4);if(this.value.length===4)chatDoJoin()"><div id="jc_msg" class="small" style="margin-top:8px;min-height:18px;color:var(--bad)"></div>`,
+ `<button class="btn" onclick="closeModal()">취소</button><button class="btn pri" onclick="chatDoJoin()">입장</button>`);setTimeout(()=>document.getElementById('jc_code').focus(),60)}
+let joining=false;
+async function chatDoJoin(){const c=v('jc_code');const msg=document.getElementById('jc_msg');if(!/^\d{4}$/.test(c)){msg.textContent='4자리 숫자를 입력하세요.';return}if(joining)return;joining=true;
+ try{const q=await chatCol('chatRooms').where('code','==',c).limit(1).get();
+  if(q.empty){msg.textContent='코드가 올바르지 않습니다. 다시 확인하세요.';return}
+  const d=q.docs[0],r=d.data(),me=chatMe();
+  if((r.banned||[]).includes(me.id)){msg.textContent='방장이 입장을 제한했습니다. 초대를 받아야 입장할 수 있습니다.';return}
+  if(!(r.members||[]).includes(me.id))await chatJoinRoom(d.id,'입장 코드로');
+  closeModal();UI.menu='chat';chatOpen(d.id);toast(`'${r.name}' 채팅방에 입장했습니다.`)
+ }catch(e){msg.textContent='입장 실패: '+fsMsg(e)}finally{joining=false}}
+
 /* ---------- 📥 Asana 가져오기 (토큰 직접 연결 · CSV · JSON) ---------- */
 const ASANA_API='https://app.asana.com/api/1.0', ASANA_KEY='ceMgr.asana';
 let ASN={projects:[],norm:null,target:null};
@@ -1089,12 +1484,12 @@ function asanaPreview(norm){
  const ds=top.flatMap(t=>[t.start,t.due]).filter(Boolean).sort();
  const ppl=[...new Set(top.map(t=>t.assignee&&t.assignee.name).filter(Boolean))];
  modal('📥 가져오기 확인',`
- ${ex?`<div class="note" style="margin-bottom:10px;border-color:#9fb8ef">🔄 기존 모델 <b>${esc(ex.name)}</b>을(를) Asana 내용으로 <b>갱신</b>합니다. 프로그램에서 직접 추가한 단계와 메모, 인증 프로세스 체크는 그대로 유지됩니다.</div>`:''}
+ ${ex?`<div class="note" style="margin-bottom:10px;border-color:#9fb8ef">🔄 기존 모델 <b>${esc(ex.name)}</b>을(를) Asana 내용으로 <b>갱신</b>합니다. 프로그램에서 직접 추가한 단계와 메모, 프로세스 체크는 그대로 유지됩니다.</div>`:''}
  <label>모델 이름<input id="ai_name" value="${esc(ex?ex.name:pj.name)}"></label>
  <div class="cards" style="grid-template-columns:repeat(4,1fr);margin-bottom:12px">${card('작업(단계)',top.length,'개','prog')}${card('완료',done,'개','ok')}${card('댓글→메모',cm,'개','')}${card('담당자',ppl.length,'명','')}</div>
  <div class="small muted" style="margin-bottom:10px;line-height:1.7">기간: ${ds[0]||'-'} ~ ${ds[ds.length-1]||'-'}${subs?` · 하위 작업 ${subs}개는 제외`:''}<br>담당자: ${esc(ppl.join(', ')||'-')}</div>
- <label>받을 인증 ${det.length?'<span class="small">(프로젝트 이름에서 자동 인식)</span>':'<span class="small" style="color:var(--warn)">(이름에서 인식되지 않음 – 선택하세요)</span>'}
- <div class="certpick">${CERT_KEYS.map(c=>`<label class="cp ${pre.includes(c)?'on':''}" style="--cc:${CERTS[c].color}"><input type="checkbox" class="ai_cert" value="${c}" ${pre.includes(c)?'checked':''} onchange="this.parentElement.classList.toggle('on',this.checked)"> <b style="color:${CERTS[c].color}">${c}</b><small>${CERTS[c].region}</small></label>`).join('')}</div></label>
+ <label>적용 프로세스 ${det.length?'<span class="small">(프로젝트 이름에서 자동 인식)</span>':'<span class="small" style="color:var(--warn)">(이름에서 인식되지 않음 – 선택하세요)</span>'}
+ <div class="certpick">${CERT_KEYS.map(c=>(c==='CE'?'<div class="cpsep">🏷️ 제품 인증</div>':c==='완제품'?'<div class="cpsep">🛠️ 개발 프로세스</div>':'')+`<label class="cp ${pre.includes(c)?'on':''}" style="--cc:${CERTS[c].color}"><input type="checkbox" class="ai_cert" value="${c}" ${pre.includes(c)?'checked':''} onchange="this.parentElement.classList.toggle('on',this.checked)"> <b style="color:${CERTS[c].color}">${c}</b><small>${CERTS[c].region}</small></label>`).join('')}</div></label>
  <div style="max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:4px"><table><thead><tr><th>작업</th><th>기간</th><th>담당</th><th>상태</th></tr></thead><tbody>${top.slice(0,80).map(t=>`<tr><td>${esc(t.name)}${t.section?`<div class="small muted">${esc(t.section)}</div>`:''}</td><td class="small">${esc(t.start||'')}${t.due?' ~ '+esc(t.due):''}</td><td class="small">${esc(t.assignee?t.assignee.name:'')}</td><td>${t.completed?chip('완료'):'<span class="small muted">미완료</span>'}</td></tr>`).join('')}${top.length>80?`<tr><td colspan="4" class="small muted">… 외 ${top.length-80}개</td></tr>`:''}</tbody></table></div>`,
  `<button class="btn" onclick="closeModal()">취소</button><button class="btn pri" onclick="asanaDoImport()">${ex?'갱신하기':'가져오기'}</button>`,true)}
 function asanaDoImport(){
@@ -1106,7 +1501,7 @@ function asanaDoImport(){
 function asanaApply(norm,certs,name){
  const pj=norm.project;
  let m=ASN.target||DB.models.find(x=>x.asana&&(x.asana.gid===pj.gid||x.asana.name===pj.name));const isNew=!m;
- if(!m){m=newModel({name,code:'',category:'',directives:[],owner:pj.owner?pj.owner.name:'',ownerEmail:pj.owner?pj.owner.email:'',start:'',target:pj.due_on||'',status:'자동',note:''},CERT_KEYS.filter(c=>certs.includes(c)),false);DB.models.push(m)}
+ if(!m){m=newModel({name,code:'',category:'',directives:[],owner:pj.owner?pj.owner.name:'',ownerEmail:pj.owner?pj.owner.email:'',start:'',target:pj.due_on||'',status:'자동',note:''},CERT_KEYS.filter(c=>certs.includes(c)),false);DB.models.push(m);grantNew(m.id)}
  else{m.name=name;certs.forEach(c=>{if(!m.certs.includes(c)){m.certs.push(c);ensureCert(m,c)}});m.certs=CERT_KEYS.filter(c=>m.certs.includes(c))}
  delete m.sample;
  const isApi=!String(pj.gid).startsWith('csv:');
@@ -1136,7 +1531,7 @@ function asanaApply(norm,certs,name){
 
 /* ---------- ☁️ 클라우드 동기화 (Firebase Firestore) ---------- */
 const CLOUD_KEY='ceMgr.cloud', WS='main';
-const CLOUD={on:false,db:null,auth:null,user:null,unsub:[],status:'off',msg:'',lastSent:{},metaSent:'',triedAuto:false,pendingRender:false,pendingRemote:null};
+const CLOUD={metaReady:false,pendingMeta:null,on:false,db:null,auth:null,user:null,unsub:[],status:'off',msg:'',lastSent:{},metaSent:'',triedAuto:false,pendingRender:false,pendingRemote:null};
 let fbInited=false;
 const CST={off:['☁️','클라우드 미연결','#8a93a6'],connecting:['⟳','연결 중…','#d98200'],ok:['☁️','동기화됨','#1f9d55'],sync:['⟳','동기화 중…','#2f6fed'],offline:['⚡','오프라인 (연결되면 자동 동기화)','#d98200'],login:['🔑','클라우드 로그인 필요','#d64545'],error:['⚠','동기화 오류','#d64545']};
 function cloudConf(){try{return JSON.parse(localStorage.getItem(CLOUD_KEY)||'null')}catch(e){return null}}
@@ -1176,13 +1571,15 @@ async function cloudFirstSync(){
  setCloud('sync');
  try{
   const c=cloudConf();if(!c)return;
+  CLOUD.metaReady=false;
   if(c.linked===c.cfg.projectId){cloudListen();return}
   const snap=await wsRef().collection('models').get();
   const remote=snap.docs.map(d=>Object.assign({id:d.id},d.data()));
   const localReal=DB.models.filter(m=>!m.sample);
-  if(!remote.length){DB.models=localReal;cloudLinked();cloudPush(true);cloudListen();toast('이 기기의 데이터를 클라우드에 올렸습니다.');return}
+  if(!remote.length){DB.models=localReal;cloudLinked();const md0=await wsRef().get();if(!(md0.exists&&md0.data().meta))CLOUD.metaReady=true;cloudPush(true);cloudListen();toast('이 기기의 데이터를 클라우드에 올렸습니다.');return}
   if(!localReal.length){cloudLinked();cloudListen();toast('클라우드 데이터를 받았습니다.');return}
   CLOUD.pendingRemote=remote;
+  try{const md=await wsRef().get();CLOUD.pendingMeta=md.exists&&md.data().meta?md.data().meta:null}catch(e){CLOUD.pendingMeta=null}
   modal('☁️ 클라우드 데이터 연결',`<div class="note" style="font-size:13px">클라우드에 모델 <b>${remote.length}개</b>, 이 기기에 모델 <b>${localReal.length}개</b>가 있습니다.<br><br><b>합치기</b>: 양쪽 모델을 모두 유지합니다. 같은 모델은 클라우드 내용을 따릅니다.<br><b>클라우드 데이터 받기</b>: 이 기기의 데이터를 클라우드 내용으로 바꿉니다.</div>`,
    `<button class="btn" onclick="cloudResolve('pull')">클라우드 데이터 받기</button><button class="btn pri" onclick="cloudResolve('merge')">합치기</button>`);
  }catch(e){setCloud('error',fsMsg(e))}
@@ -1192,17 +1589,19 @@ function cloudResolve(mode){closeModal();cloudLinked();
  if(mode==='merge'){const remote=CLOUD.pendingRemote||[];const rids=new Set(remote.map(r=>r.id));const merged=[];
   remote.sort((a,b)=>(a.order||0)-(b.order||0)).forEach(r=>{try{merged.push(normModel(JSON.parse(r.json)))}catch(e){}});
   DB.models.filter(m=>!m.sample&&!rids.has(m.id)).forEach(m=>merged.push(m));
-  DB.models=merged;CLOUD.lastSent={};remote.forEach((r,i)=>{});saveLocal();cloudPush(true);toast('데이터를 합쳤습니다.')}
+  DB.models=merged;CLOUD.lastSent={};
+  try{if(CLOUD.pendingMeta){const x=JSON.parse(CLOUD.pendingMeta);const rp=Array.isArray(x.people)?x.people:[];const names=new Set(rp.map(p=>p.name));DB.people=rp.concat(DB.people.filter(p=>!names.has(p.name)));if(x.mail)DB.mail=Object.assign(defaultDB().mail,x.mail)}}catch(e){}
+  CLOUD.metaReady=true;saveLocal();cloudPush(true);toast('데이터를 합쳤습니다.')}
  CLOUD.pendingRemote=null;cloudListen();rr()}
-function cloudStop(){CLOUD.unsub.forEach(f=>{try{f()}catch(e){}});CLOUD.unsub=[];CLOUD.on=false}
+function cloudStop(){CLOUD.unsub.forEach(f=>{try{f()}catch(e){}});CLOUD.unsub=[];CLOUD.on=false;if(typeof chatStop==='function')chatStop()}
 function cloudListen(){cloudStop();
  CLOUD.unsub.push(wsRef().collection('models').onSnapshot({includeMetadataChanges:true},snap=>{
   applyRemoteModels(snap.docs.map(d=>Object.assign({id:d.id},d.data())));
   setCloud(snap.metadata.hasPendingWrites?'sync':(snap.metadata.fromCache&&!navigator.onLine?'offline':'ok'));
  },e=>setCloud('error',fsMsg(e))));
- CLOUD.unsub.push(wsRef().onSnapshot(d=>{const x=d.exists?d.data():null;if(x&&x.meta)applyRemoteMeta(x.meta)},()=>{}));
+ CLOUD.unsub.push(wsRef().onSnapshot(d=>{const x=d.exists?d.data():null;if(x&&x.meta){CLOUD.metaReady=true;applyRemoteMeta(x.meta)}else{CLOUD.metaReady=true;cloudPushMeta()}},()=>{}));
  CLOUD.on=true;
- if(!CLOUD.metaSent)cloudPushMeta();
+ chatStart();if(UI.menu==='chat')laterRender();
 }
 function applyRemoteModels(list){
  list.sort((a,b)=>(a.order||0)-(b.order||0));
@@ -1215,7 +1614,7 @@ function applyRemoteModels(list){
  DB.models=next;saveLocal();laterRender();
 }
 function applyRemoteMeta(meta){if(meta===CLOUD.metaSent)return;CLOUD.metaSent=meta;
- try{const x=JSON.parse(meta);if(Array.isArray(x.people))DB.people=x.people;if(x.mail)DB.mail=Object.assign(defaultDB().mail,x.mail);saveLocal();laterRender()}catch(e){}}
+ try{const x=JSON.parse(meta);if(Array.isArray(x.people)){DB.people=x.people;chatStart()}if(x.mail)DB.mail=Object.assign(defaultDB().mail,x.mail);saveLocal();laterRender()}catch(e){}}
 function cloudPush(force){
  if(!CLOUD.db||!CLOUD.user||(!CLOUD.on&&!force))return;
  const col=wsRef().collection('models'),seen=new Set(),ts=firebase.firestore.FieldValue.serverTimestamp(),dev=deviceName();
@@ -1224,7 +1623,7 @@ function cloudPush(force){
  Object.keys(CLOUD.lastSent).forEach(id=>{if(!seen.has(id)){delete CLOUD.lastSent[id];col.doc(id).delete().catch(e=>setCloud('error',fsMsg(e)))}});
  cloudPushMeta();
 }
-function cloudPushMeta(){if(!CLOUD.db||!CLOUD.user)return;const meta=JSON.stringify({people:DB.people,mail:DB.mail});
+function cloudPushMeta(){if(!CLOUD.db||!CLOUD.user||!CLOUD.metaReady)return;const meta=JSON.stringify({people:DB.people,mail:DB.mail});
  if(meta===CLOUD.metaSent)return;CLOUD.metaSent=meta;wsRef().set({meta,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(e=>setCloud('error',fsMsg(e)))}
 function laterRender(){if(!loggedIn())return;const a=document.activeElement;
  if(a&&a.closest&&a.closest('#app')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!['range','checkbox','radio','button'].includes(a.type)){
